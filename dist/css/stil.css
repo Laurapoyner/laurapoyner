@@ -257,9 +257,10 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
 .med-webfilm .telefon .skaerm::after{width:36%;height:.38cqw;bottom:.6cqw}
 .med-webfilm .skaerm img,.med-webfilm .skaerm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;pointer-events:none}
 .med-webfilm .telefon .skaerm :is(img,video){top:2.3cqw;height:79.7%;border-radius:0}
-.west-coast-combat .telefon .skaerm :is(img,video){height:73.3%}
+:is(.west-coast-combat,.copenhagen-bowl) .telefon .skaerm :is(img,video){height:73.3%}
 .med-webfilm .telefon::after{position:absolute;content:"husethvs.dk";inset:auto 2.2cqw 2.55cqw;border-radius:2cqw;background:white;box-shadow:0 .12cqw .6cqw #0713271a;font:700 1.06cqw/2.65cqw "DM Sans",sans-serif;text-align:center;color:#25282e;pointer-events:none}
 .west-coast-combat .telefon::after{content:"westcoastcombat.dk";bottom:3.65cqw;font-size:1cqw}
+.copenhagen-bowl .telefon::after{content:"copenhagenbowl.com";bottom:3.65cqw;font-size:1cqw}
 .med-webfilm .skaerm video{opacity:0;transition:opacity .2s ease}
 .med-webfilm video.klar{opacity:1}
 .enheder.flagtraening{background:linear-gradient(137deg,#dde4dc,#92aaa2)}
@@ -270,7 +271,6 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
 .enheder .computer::after{inset:100% 42% auto;height:.85cqw;background:#8f979f;border-radius:0 0 1.2cqw 1.2cqw}
 .enheder .telefon{width:21%;right:5.4%;bottom:9%;padding:.88cqw;background:#101114;border-radius:3cqw;box-shadow:0 0 0 .23cqw #8a8e94,0 2cqw 4cqw #0d163750}
 .enheder .telefon img{border-radius:2.2cqw}
-.enheder.copenhagen-bowl .telefon{width:25%;right:4.7%;bottom:11%}
 .enheder img{width:100%;height:auto}
 .case-visual .web-par{aspect-ratio:1.48}
 .web-par a{cursor:zoom-in}

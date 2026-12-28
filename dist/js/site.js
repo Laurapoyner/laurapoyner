@@ -166,7 +166,7 @@ function videoforside(item, titel = item.titel, tid = item.tid) {
   </span>`;
 }
 
-const webfilm = new Set(['huset', 'west-coast-combat']);
+const webfilm = new Set(['huset', 'west-coast-combat', 'copenhagen-bowl']);
 const mindreBevaegelse = matchMedia('(prefers-reduced-motion: reduce)');
 
 // Start først ved stranden, og husk en pause, når man scroller væk og tilbage.
