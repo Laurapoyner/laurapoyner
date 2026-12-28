@@ -230,7 +230,6 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
 .lightbox figure img{height:min(66dvh,137vw);width:100%;object-fit:contain}
 .lightbox figcaption{text-align:center;margin:1rem auto 0}
 .about .intro{padding-block:3rem 5rem}
-.about .intro .about-title{width:clamp(14.5rem,24vw,22rem);max-width:90%;margin-left:-1%;transform:rotate(-4deg)}
 .about .intro .lead{max-width:45ch}
 .about .art{display:flex;align-items:end;justify-content:center}
 .about .code{top:12%;left:10%}
