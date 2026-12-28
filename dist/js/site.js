@@ -387,7 +387,7 @@ function enheder(item, aabn = false) {
     const foto = `<img loading="${aabn ? 'eager' : 'lazy'}" src="${tekst(fil)}" alt="${tekst(item.alt)} på ${navn.toLowerCase()}">`;
     const billede = film ? `<span class="skaerm">${foto}<video data-fil="video/${item.id}-${navn.toLowerCase()}.mp4" muted playsinline preload="none" aria-hidden="true"></video></span>` : foto;
     if (!aabn) return `<span class="${type}">${billede}</span>`;
-    return `<a class="${type}" href="${tekst(fil)}" target="_blank" rel="noopener" aria-label="${navn} i fuld størrelse">${billede}</a>`;
+    return `<a class="${type}" href="${tekst(fil)}" aria-haspopup="dialog" aria-label="${navn} i fuld størrelse">${billede}</a>`;
   }
   return `<div class="enheder ${tekst(item.id)}${film?' med-webfilm':''}">
     ${skaerm('computer', item.billede, 'Computer')}
@@ -650,8 +650,8 @@ function startOversigt() {
 
   function annonceeksempler(eksempler) {
     return `<div class="annoncepar">${eksempler.map(([sti,navn])=>
-      `<a href="${tekst(sti)}" target="_blank" rel="noopener" aria-label="Åbn annoncevisning for ${tekst(navn)} i fuld størrelse">
-        <img src="${tekst(sti)}" alt=""><span>${tekst(navn)}&nbsp;↗</span>
+      `<a href="${tekst(sti)}" aria-haspopup="dialog" aria-label="Åbn annoncevisning for ${tekst(navn)} i fuld størrelse">
+        <img src="${tekst(sti)}" alt="${tekst(navn)}"><span>${tekst(navn)}</span>
       </a>`).join('')}</div>`;
   }
 
@@ -671,17 +671,13 @@ function startOversigt() {
   function webVisning(item) {
     return `<div class="media web-par">${enheder(item, true)}
         ${webfilm.has(item.id) ? glasKnap() : ''}
-      </div>
-      <div class="web-links">
-        <a href="${tekst(item.billede)}" target="_blank" rel="noopener">Computer ↗</a>
-        <a href="${tekst(mobilfoto(item))}" target="_blank" rel="noopener">Mobil ↗</a>
       </div>`;
   }
 
   function caseMedie(item) {
-    if (item.format === 'livesalg') return `<a href="${tekst(item.billede)}" target="_blank" rel="noopener" class="original" style="grid-template-columns: minmax(0, 1fr)">
+    if (item.format === 'livesalg') return `<a href="${tekst(item.billede)}" aria-haspopup="dialog" class="original" style="grid-template-columns: minmax(0, 1fr)">
       <div class="media livefoto" style="width:100%">${motiv(item)}</div>
-      <span>Se livekommentarerne i større format ↗</span>
+      <span>Se livekommentarerne i større format</span>
     </a>`;
     if (item.format === 'annoncer') {
       const opslag = annonceeksempler([[item.billede, item.alt], ...item.serie]);
@@ -707,14 +703,16 @@ function startOversigt() {
       </div>`;
     }
     const fotoserie = [[item.billede, item.alt || item.titel], ...(item.serie || [])];
-    return `<a class="original${item.format==='opslag'?' grafik':item.format==='plukliste'?' plukfoto':''}" href="${tekst(item.billede)}" target="_blank" rel="noopener">
+    return `<a class="original${item.format==='opslag'?' grafik':item.format==='plukliste'?' plukfoto':''}" href="${tekst(item.billede)}" aria-haspopup="dialog">
         <img src="${tekst(item.billede)}" alt="${tekst(item.alt || item.titel)}">
-        <span>Åbn i fuld størrelse ↗</span>
+        <span>Åbn i fuld størrelse</span>
       </a>
       ${item.serie ? `<div class="miniaturer" role="group" aria-label="Vælg grafik">
         ${fotoserie.map(([fil,alt],n)=>`<button type="button" aria-pressed="${n===0}"><img src="${tekst(fil)}" alt="${tekst(alt)}"></button>`).join('')}
       </div><p class="grafiknavn" aria-live="polite">${tekst(item.alt || item.titel)}</p>` : ''}`;
   }
+  // Behold casen og dens læseposition, mens billedet vises ovenpå.
+  if (!erFoto) bindCasefoto(dialog);
   dialog.addEventListener('click', e=>{
     const start = e.target.closest('.afspil');
     if (start) {
@@ -779,7 +777,7 @@ function startOversigt() {
             ${item.analytics ? `<h3>Google Analytics 4</h3><p>${tekst(item.analytics)}</p>` : ''}
             ${item.film && item.serie ? annonceeksempler(item.serie) : ''}
             ${item.link?`<a class="button" href="${tekst(item.link)}" target="_blank" rel="noopener noreferrer">${tekst(item.linktekst||'Se mere')}</a>`:''}
-            ${item.relateret?`<p><a class="textlink" href="${tekst(item.relateret)}">${tekst(item.henvisning)} →</a></p>`:''}
+            ${item.relateret?`<p><a class="textlink" href="${tekst(item.relateret)}"${item.relateret.startsWith('billeder.html#')?' aria-haspopup="dialog"':''}>${tekst(item.henvisning)} →</a></p>`:''}
           </div>
         </article>`;
     bindWebfilm(dialog);
@@ -858,4 +856,58 @@ function startOversigt() {
   window.addEventListener('hashchange',fraAdresse);
   filtrer('Alle');
   fraAdresse();
+}
+
+function bindCasefoto(casen) {
+  const lag = document.createElement('dialog');
+  lag.className = 'casefoto lightbox';
+  lag.setAttribute('aria-label', 'Billedvisning');
+  lag.innerHTML = `<div class="viewer">
+    <div class="viewer-bar"><button type="button" autofocus>Luk billede ${ikon('luk')}</button></div>
+    <div class="fotofelt"><img alt=""></div>
+    <p role="status" hidden>Billedet kunne ikke indlæses.</p>
+  </div>`;
+  document.body.append(lag);
+  const img = lag.querySelector('img');
+  const fejl = lag.querySelector('p');
+  let kilde, position;
+  img.onerror = () => { img.hidden = true; fejl.hidden = false; };
+
+  function aabn(link) {
+    const foto = link.pathname.endsWith('/billeder.html') && fotos.find(f => f.id === link.hash.slice(1));
+    if (link.hash && !foto) return false;
+    kilde = link;
+    position = casen.scrollTop;
+    fejl.hidden = true;
+    img.hidden = false;
+    img.alt = foto?.alt || link.querySelector('img')?.alt || link.textContent.trim();
+    img.src = foto?.fil || link.href;
+    lag.showModal();
+    return true;
+  }
+  const links = 'a[aria-haspopup="dialog"]';
+  casen.addEventListener('click', e => {
+    const link = e.target.closest(links);
+    if (!link || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    if (!aabn(link)) return;
+    e.preventDefault();
+    // Tilbage på telefonen skal kun lukke billedet. Behold casens delbare adresse.
+    history.pushState({casefoto:link.href}, '');
+  });
+  lag.querySelector('button').onclick = () => lag.close();
+  lag.onclick = e => { if (e.target === lag) lag.close(); };
+  lag.onclose = () => {
+    if (!casen.open || !kilde.isConnected) return;
+    kilde.focus({preventScroll:true});
+    casen.scrollTop = position;
+    if (history.state?.casefoto) history.back();
+  };
+  window.addEventListener('popstate', e => {
+    if (!e.state?.casefoto) {
+      if (lag.open) lag.close();
+    } else if (casen.open && !lag.open) {
+      const link = [...casen.querySelectorAll(links)].find(a => a.href === e.state.casefoto);
+      if (link) aabn(link);
+    }
+  });
 }

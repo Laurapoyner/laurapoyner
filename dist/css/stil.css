@@ -304,8 +304,11 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
 .case-visual .web-par{aspect-ratio:1.48}
 .web-par a{cursor:zoom-in}
 .web-par a:focus-visible{outline:3px solid var(--navy);outline-offset:.25rem}
-.web-links{display:flex;justify-content:center;gap:clamp(1rem,3vw,2.4rem);margin-top:.65rem}
-.web-links a{display:flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.25em;font-weight:700}
+.casefoto{width:fit-content;max-width:96vw;max-height:96dvh}
+.casefoto .viewer{padding:0 .7rem .7rem;min-width:min(18rem,94vw)}
+.casefoto .viewer-bar{padding:.5rem 0}
+.casefoto img{max-width:calc(96vw - 1.4rem);max-height:calc(96dvh - 5rem);margin:auto;border-radius:.5rem}
+.casefoto p{padding:1rem}
 .viewer .web-par .vis-webfilm,.feature .vis-webfilm,.strandfelt .vis-webfilm{
   display:inline-flex;align-items:center;
   position:absolute;bottom:2.4cqw;left:2.8cqw;justify-content:center;
