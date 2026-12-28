@@ -169,12 +169,29 @@ if ($('#udvalg')) {
     </a>`).join('');
 }
 
+// Den aktuelle live-shopping-case og collagen vises sammen på SoMe-siden.
+const livesalg = {
+  id: 'huset-live',
+  titel: 'Live-shopping hos HUSET',
+  kategori: 'E-commerce',
+  kort: 'Jeg var vært på Facebook Live og stod for teknikken bag salget i Sprii og Shopify.',
+  format: 'livesalg',
+  billede: 'billeder/huset-live-collage.webp',
+  alt: 'Collage med Laura som vært på Facebook Live og en denimnederdel med bestillingskoden “ja tak 177”',
+  fag: ['Facebook Live', 'Værtsrolle', 'Sprii', 'Shopify'],
+  opgave: 'Hvordan sidder blusen, og hvilken størrelse skal jeg vælge? Vi ville give kunderne derhjemme mulighed for at se tøjet i bevægelse og stille de samme spørgsmål som i butikken.',
+  loesning: 'Jeg viste tøjet på Facebook Live og svarede på spørgsmål undervejs. For at bestille denimnederdelen på billedet kunne kunderne skrive “ja tak 177” og deres størrelse i kommentarfeltet. Efter udsendelsen delte vi en story om, at man stadig kunne bestille via optagelsen.',
+  rolle: 'Som medejer af HUSET Hvide Sande var jeg vært på udsendelserne. Jeg stod også for annonceringen og koblede Sprii til vores Shopify-webshop. Senere byggede jeg et filter i vores analyseværktøj, så vi kunne sammenligne salget fra live-shopping med det øvrige webshopsalg.',
+  relateret: 'projekter.html#lageranalyse',
+  henvisning: 'Læs om salgs- og lageranalysen'
+};
+
 // Delbare links som projekter.html#lageranalyse åbner den rigtige case.
 if ($('#oversigt')) startOversigt();
 
 function startOversigt() {
   const erFoto = side==='billeder';
-  const liste = erFoto ? fotos : side==='projekter' ? projekter : cases;
+  const liste = erFoto ? fotos : side==='projekter' ? projekter : cases.map(item => item.id === livesalg.id ? livesalg : item);
   const dialog = $('dialog');
   if (!liste.length) {
     $('#oversigt').textContent = erFoto ? 'Galleriet er på vej. Følg med på Instagram imens.' : 'Der er nye projekter på vej.';
@@ -246,6 +263,7 @@ function startOversigt() {
   }
 
   function caseMedie(item) {
+    if (item.format === 'livesalg') return `<div class="media livefoto">${motiv(item)}</div>`;
     if (item.format === 'annoncer') {
       const opslag = annonceeksempler([[item.billede, item.alt], ...item.serie]);
       return item.soegeeksempel ? opslag + soegeannonce(item.soegeeksempel) : opslag;
