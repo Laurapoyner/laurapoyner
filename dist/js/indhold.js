@@ -118,6 +118,23 @@ const cases = [
     rolle: 'Jeg designede opslagene i Canva og stod for kvindelandsholdets sociale medier under EM. Jeg spillede også selv med for Danmark.'
   },
   {
+    id: 'huset-annoncer',
+    titel: 'Annoncer for HUSET',
+    kategori: 'Annoncering',
+    ogsaa: ['SoMe', 'E-commerce'],
+    kort: 'To annoncer for HUSET Hvide Sande. Den ene inviterede til live-shopping, den anden viste efterårsjakker fra webshoppen.',
+    format: 'annoncer',
+    billede: 'billeder/huset-preblack.webp',
+    alt: 'Live-shopping',
+    serie: [['billeder/huset-jakker.webp', 'Efterårsjakker']],
+    fag: ['Meta Ads Manager', 'Live-shopping', 'E-commerce'],
+    opgave: 'Vi ville invitere kunderne til live-shopping før Black Friday og gøre det nemt at gå på opdagelse i webshoppens udvalg af efterårsjakker.',
+    loesning: 'Til Pre Black Friday samlede vi tidspunkt, tilbud og stylingtips i én annonce. Til efterårsjakkerne brugte vi en kort video, så kunderne kunne se jakken i bevægelse og klikke videre til webshoppen.',
+    rolle: 'Jeg satte annoncer op for HUSET Hvide Sande i Meta Ads Manager og justerede løbende udvalgte kampagner.',
+    relateret: 'some-cases.html#huset-live',
+    henvisning: 'Se, hvordan vi arbejdede med live-shopping'
+  },
+  {
     id: 'rookie-day',
     titel: 'Rookie Day · Flag Football Danmark',
     kategori: 'Video',
@@ -153,6 +170,23 @@ const cases = [
     opgave: 'Før turen vil gæsterne vide, hvor de kan køre, hvilke sprog guiden taler, og hvor lang tid turen tager. Efter turen skal det være nemt at give en anmeldelse.',
     loesning: 'Jeg lod en bølge skille strandbilledet fra de praktiske oplysninger. Ikonerne går igen på tværs af sprog, og QR-koden på takkekortet leder gæsten til Tripadvisor.',
     rolle: 'Jeg lavede layout, billedkomposition og de seks versioner på dansk, tysk og engelsk.'
+  },
+  {
+    id: 'dragons-proevetraening',
+    titel: 'Gratis prøvetræning hos Holstebro Dragons',
+    kategori: 'Video',
+    ogsaa: ['Annoncering', 'SoMe'],
+    kort: 'Jeg filmede ungdomsspillerne på min iPhone og brugte videoen i en annonce, der inviterede nye spillere med til træning.',
+    film: [
+      { titel: 'Bliv en Dragon', sport: 'Holstebro Dragons', tid: '0:38', video: 'video/dragons-proevetraening.mp4', billede: 'billeder/dragons-proevetraening.webp', alt: 'En ungdomsspiller i grå Dragons-trøje gør klar til at sætte bolden i spil' }
+    ],
+    serie: [['billeder/dragons-feed.webp', 'Facebook-feed'], ['billeder/dragons-story.webp', 'Instagram']],
+    fag: ['Meta Ads Manager', 'Video', 'Rekruttering'],
+    opgave: 'Hvordan ser en træning i amerikansk fodbold egentlig ud? Det ville vi vise børn og unge, før de meldte sig til en gratis prøvetræning hos Holstebro Dragons.',
+    loesning: 'Jeg lod en spiller stå klar med bolden lige foran kameraet. Derefter følger man spillerne gennem øvelserne på banen. Fra annoncen på Facebook og Instagram kunne man gå direkte til tilmeldingen.',
+    rolle: 'Jeg filmede træningen med min iPhone, klippede videoen og satte annoncen op i Meta Ads Manager.',
+    relateret: 'some-cases.html#holstebro-dragons',
+    henvisning: 'Se min grafik for Holstebro Dragons'
   },
   {
     id: 'aarhus-tigers',
@@ -194,6 +228,24 @@ const cases = [
     henvisning: 'Se hjemmesiden og integrationen med SportApp'
   },
   {
+    id: 'herrelandsholdet',
+    titel: 'Herrelandsholdet i flag football',
+    forside: 'Bag om holdet',
+    kategori: 'Video',
+    ogsaa: ['SoMe'],
+    kort: 'Fire korte videoer om trænerens arbejde, spillernes fysiske tests og livet som forsvarsspiller på landsholdet.',
+    film: [
+      { titel: 'Mød cheftræneren', tid: '1:19', video: 'video/herrer-0.mp4', billede: 'billeder/herrer-0.webp', alt: 'Herrelandsholdets cheftræner i sort landsholdstrøje' },
+      { titel: 'Fysiske tests', tid: '1:13', video: 'video/herrer-1.mp4', billede: 'billeder/herrer-1.webp', alt: 'En spiller med nummer 28 sprinter mod kameraet' },
+      { titel: 'Fart og retningsskift', tid: '0:59', video: 'video/herrer-2.mp4', billede: 'billeder/herrer-2.webp', alt: 'Sportsfysiolog Daniel Karkov fra Team Danmark' },
+      { titel: 'At spille safety', tid: '1:45', video: 'video/herrer-3.mp4', billede: 'billeder/herrer-3.webp', alt: 'Benjamin Boraghi i den røde landsholdstrøje' }
+    ],
+    fag: ['Interview', 'Videoklipning', 'Undertekster'],
+    opgave: 'Vi ville give et indblik i, hvordan herrelandsholdet i flag football træner. Hvad arbejder cheftræneren med, hvad tester man på banen, og hvordan oplever en spiller sin rolle på holdet?',
+    loesning: 'Jeg klippede interviews med cheftræneren, en sportsfysiolog fra Team Danmark og en spiller sammen med optagelser fra træningen. Når de fortæller om fart og retningsskift, kan man se spillerne udføre øvelserne.',
+    rolle: 'Det var min første opgave med videoklipning. Jeg klippede de fire videoer og lærte undervejs, hvor meget lyden betyder i et interview. Siden har jeg investeret i mikrofoner til mine optagelser.'
+  },
+  {
     id: 'holstebro-dragons',
     titel: 'Holstebro Dragons',
     kategori: 'SoMe',
@@ -211,7 +263,9 @@ const cases = [
     fag: ['Grafisk design', 'Klubkommunikation', 'SoMe'],
     opgave: 'Hvordan får man en nyhed om et lysanlæg og en optakt til en kamp til at ligne opslag fra den samme klub?',
     loesning: 'Jeg lod de røde felter, de store hvide bogstaver og dragen gå igen. Til kampdagen satte jeg to spillere i forgrunden. Til nyheden om lysanlægget brugte jeg et billede af klubbens skilt og gav beløbet en plads lige under overskriften.',
-    rolle: 'Jeg stod for Holstebro Dragons’ sociale medier og lavede grafikken til blandt andet kampe, spillerkåringer og rekruttering.'
+    rolle: 'Jeg stod for Holstebro Dragons’ sociale medier og lavede grafikken til blandt andet kampe, spillerkåringer og rekruttering.',
+    relateret: 'some-cases.html#dragons-proevetraening',
+    henvisning: 'Se videoannoncen for ungdomsholdet'
   },
   {
     id: 'stuttgart-scorpions',

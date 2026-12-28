@@ -96,7 +96,7 @@ function videoforside(item, titel = item.titel, tid = item.tid) {
   return `<span class="film">
     <img src="${tekst(item.billede)}" alt="${tekst(item.alt)}">
     <span class="film-tekst">
-      <span class="film-sport">Flag football</span>
+      <span class="film-sport">${tekst(item.sport || 'Flag football')}</span>
       <strong>${tekst(titel)}</strong>
       <span class="play"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4v16l13-8z"/></svg>${tekst(tid)}</span>
     </span>
@@ -121,7 +121,7 @@ function motiv(item) {
   if (item.fil) return `<img loading="lazy" class="photo" src="${tekst(item.fil)}" alt="${tekst(item.alt)}">`;
   if (item.film) return item.film.length === 1
     ? videoforside(item.film[0])
-    : videoforside(item.film[0], item.titel.split(' · ')[0], `${item.film.length} videoer`);
+    : videoforside(item.film[0], item.forside || item.titel.split(' · ')[0], `${item.film.length} videoer`);
   if (item.mobil) return enheder(item);
   if (item.billede) {
     const billeder = [item.billede, ...(item.serie || []).slice(0,2).map(([fil])=>fil)];
@@ -204,7 +204,15 @@ function startOversigt() {
     return `${n+1} af ${film.length} · ${film[n].titel}`;
   }
 
+  function annonceeksempler(eksempler) {
+    return `<div class="annoncepar">${eksempler.map(([sti,navn])=>
+      `<a href="${tekst(sti)}" target="_blank" rel="noopener" aria-label="Åbn annoncevisning for ${tekst(navn)} i fuld størrelse">
+        <img src="${tekst(sti)}" alt=""><span>${tekst(navn)}&nbsp;↗</span>
+      </a>`).join('')}</div>`;
+  }
+
   function caseMedie(item) {
+    if (item.format === 'annoncer') return annonceeksempler([[item.billede, item.alt], ...item.serie]);
     if (item.mobil) return `<div class="media web-par">${enheder(item, true)}</div>
       <div class="web-links">
         <a href="${tekst(item.billede)}" target="_blank" rel="noopener">Computer ↗</a>
@@ -285,6 +293,7 @@ function startOversigt() {
             <h3>Opgaven</h3><p>${tekst(item.opgave)}</p>
             <h3>Min løsning</h3><p>${tekst(item.loesning)}</p>
             <h3>Min rolle</h3><p>${tekst(item.rolle)}</p>
+            ${item.film && item.serie ? annonceeksempler(item.serie) : ''}
             ${item.link?`<a class="button" href="${tekst(item.link)}" target="_blank" rel="noopener noreferrer">${tekst(item.linktekst||'Se mere')}</a>`:''}
             ${item.relateret?`<p><a class="textlink" href="${tekst(item.relateret)}">${tekst(item.henvisning)} →</a></p>`:''}
           </div>
