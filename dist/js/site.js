@@ -37,8 +37,11 @@ $('#top').innerHTML = `<div class="wrap bar">
   <button type="button" class="menu-toggle" aria-label="Åbn menu" aria-controls="menu" aria-expanded="false">${ikon('menu')}</button>
 </div>`;
 
-$('#kontakt').innerHTML = `<div class="wrap">
-    <div class="contact-grid">
+$('#kontakt').innerHTML = `<div class="strandfelt">
+    <video class="strandfilm" muted playsinline loop preload="none" aria-hidden="true"
+      src="video/strandtur.mp4"></video>
+    ${glasKnap('Afspil strandvideo')}
+    <div class="wrap contact-grid">
       <div>
         <h2>Kontakt</h2>
         <p>Har du et projekt i tankerne eller lyst til at mødes over en kop kaffe?</p>
@@ -48,6 +51,8 @@ $('#kontakt').innerHTML = `<div class="wrap">
         <button type="button" id="kopier">${ikon('del')}<span aria-live="polite">Kopiér mailadresse</span></button>
       </div>
     </div>
+  </div>
+  <div class="wrap">
     <div class="colophon">
       <span>© ${new Date().getFullYear()} Laura Poyner</span>
       <span>${ikon('sted')}Hvide Sande, Danmark</span>
@@ -105,6 +110,48 @@ function videoforside(item, titel = item.titel, tid = item.tid) {
 
 const webfilm = new Set(['huset', 'west-coast-combat']);
 const mindreBevaegelse = matchMedia('(prefers-reduced-motion: reduce)');
+
+// Start først ved stranden, og husk en pause, når man scroller væk og tilbage.
+function strandvideo() {
+  const film = $('.strandfilm');
+  const knap = $('.strandfelt .vis-webfilm');
+  const plakat = 'billeder/strand-plakat.webp';
+  let synlig = false;
+  let automatisk = !mindreBevaegelse.matches && !navigator.connection?.saveData;
+  if (!automatisk) film.poster = plakat;
+  function opdater() {
+    if (!synlig || document.hidden || !automatisk) return film.pause();
+    film.play().catch(fejl => {
+      if (fejl.name !== 'AbortError') film.poster = plakat;
+      visStatus();
+    });
+  }
+  function visStatus() {
+    film.classList.toggle('spiller', !film.paused);
+    knap.setAttribute('aria-label', film.paused ? 'Afspil strandvideo' : 'Sæt strandvideo på pause');
+  }
+  film.addEventListener('playing', visStatus);
+  film.addEventListener('pause', visStatus);
+  film.addEventListener('error', () => {
+    film.poster = plakat;
+    knap.hidden = true;
+  });
+  knap.addEventListener('click', () => {
+    automatisk = film.paused;
+    opdater();
+  });
+  mindreBevaegelse.addEventListener('change', () => {
+    automatisk = !mindreBevaegelse.matches && !navigator.connection?.saveData;
+    opdater();
+  });
+  document.addEventListener('visibilitychange', opdater);
+  new IntersectionObserver(([entry]) => {
+    synlig = entry.isIntersecting;
+    opdater();
+  }).observe(film);
+}
+strandvideo();
+
 const mobilfoto = item => webfilm.has(item.id) ? `billeder/${item.id}-mobil-hel.webp` : item.mobil;
 const touchVisning = matchMedia('(hover: none) and (pointer: coarse)');
 let iFokus, vent, ramme;

@@ -93,8 +93,12 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-size:1.65rem;font-weight:400;line-height:1}
 details[open] summary::after{content:"−"}
 .accordions p{font-size:1.03rem;margin:.1rem 2rem 1.45rem 0}
-#kontakt{color:var(--cream);background:var(--blue);padding-block:clamp(3.5rem,5vw,5.5rem) 2rem}
-.contact-grid{align-items:center;margin-bottom:3.5rem}
+#kontakt{color:var(--cream);background:var(--blue);padding-bottom:2rem}
+.strandfelt{position:relative;isolation:isolate;padding-block:clamp(3.5rem,5vw,5.5rem) max(13rem,18vw);min-height:38vw}
+.strandfilm,.strandfelt::after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.strandfilm{background:var(--blue);object-fit:cover;object-position:50% 82%;z-index:-2}
+.strandfelt::after{content:"";background:linear-gradient(180deg,#234782a3,#24467fc9 30%,#3e5f9d57 61%,#3e5f9d4a 88%,var(--blue))}
+.contact-grid{align-items:center}
 .contact-grid p{margin-top:.85rem;font-size:1.11rem;max-width:37ch}
 .email{font-size:clamp(1.55rem,2.57vw,2.6rem);line-height:1.2;letter-spacing:-.055em;overflow-wrap:anywhere}
 .contact-right{display:grid;justify-items:start;gap:.9rem}
@@ -234,7 +238,7 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
 .web-par a:focus-visible{outline:3px solid var(--navy);outline-offset:.25rem}
 .web-links{display:flex;justify-content:center;gap:clamp(1rem,3vw,2.4rem);margin-top:.65rem}
 .web-links a{display:flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.25em;font-weight:700}
-.viewer .web-par .vis-webfilm,.feature .vis-webfilm{
+.viewer .web-par .vis-webfilm,.feature .vis-webfilm,.strandfelt .vis-webfilm{
   display:inline-flex;align-items:center;
   position:absolute;bottom:2.4cqw;left:2.8cqw;justify-content:center;
   width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;
@@ -250,6 +254,8 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
 .spiller+.vis-webfilm path+path{display:block}
 .feature .vis-webfilm{z-index:2;bottom:3%;left:3%}
 .feature .film+.vis-webfilm{bottom:6%;left:6.5%}
+.strandfelt .vis-webfilm{inset:1.25rem 1.25rem auto auto}
+.strandfelt .vis-webfilm:focus-visible{outline-color:var(--cream)}
 @media(hover:hover){.viewer .web-par .vis-webfilm:hover,.feature .vis-webfilm:hover{transform:scale(1.06);background-color:#16233799}}
 .film{display:block;position:relative;width:100%;height:100%;background:#0b1417;color:var(--cream);overflow:hidden;transition:transform .5s ease}
 .film img{position:absolute;right:-4%;top:0;width:61%;height:100%;object-fit:cover;object-position:50% 12%}
@@ -416,6 +422,8 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
   nav a::after{display:none}
 }
 @media(max-width:780px){
+  .strandfelt{padding-bottom:15rem}
+  .strandfelt::after{background:linear-gradient(#224682a6,#284b88d9 42%,#284b88d9 50%,#3e5f9d52 68%,#3e5f9d42 86%,var(--blue))}
   :root{--gutter:6vw}
   .intro .button{font-size:.96rem;padding:.74rem 1.1rem}
   .actions{gap:.65rem}
@@ -465,7 +473,7 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
   .feature h3{font-size:1.48rem;margin-top:1rem;gap:.6rem}
   .feature .media,.items:not(.gallery) .media{aspect-ratio:1.44}
   .skills,.life,.resume{padding-block:3.1rem}
-  .contact-grid{margin-bottom:2.4rem;gap:1.55rem}
+  .contact-grid{gap:1.55rem}
   .colophon{display:grid;gap:.95rem;justify-content:start;padding-top:1.7rem}
   .colophon span:first-child{margin-top:.6rem}
   .page-head .wrap{padding-block:2rem 2.4rem}
