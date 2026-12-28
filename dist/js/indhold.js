@@ -240,10 +240,12 @@ const cases = [
 
 // Første foto bruges også på forsiden. Kategorierne dannes automatisk.
 const fotos = [
-  { id: 'flag', fil: 'billeder/flag.webp', kategori: 'Sport', alt: 'En spiller løfter bolden, mens en forsvarer griber efter flaget' },
-  { id: 'smil', fil: 'billeder/smil.webp', kategori: 'Portræt', alt: 'Et smil over skulderen i lyset fra vinduet' },
+  { id: 'razorbacks', fil: 'billeder/razorbacks.webp', kategori: 'Sport', alt: 'En spiller fra Razorbacks springer over en tackling i kampen mod Tigers' },
+  { id: 'spillerportraet', fil: 'billeder/spillerportraet.webp', kategori: 'Portræt', alt: 'Flag football-spiller i gul trøje med bolden under armen' },
   { id: 'strandloeb', fil: 'billeder/strandloeb.webp', kategori: 'Dyr', alt: 'En hvid hund i fuldt løb langs vandkanten' },
   { id: 'sparring', fil: 'billeder/sparring.webp', kategori: 'Sport', alt: 'To udøvere træner spark og parader på måtten' },
+  { id: 'smil', fil: 'billeder/smil.webp', kategori: 'Portræt', alt: 'Et smil over skulderen i lyset fra vinduet' },
+  { id: 'flag', fil: 'billeder/flag.webp', kategori: 'Sport', alt: 'En spiller løfter bolden, mens en forsvarer griber efter flaget' },
   { id: 'klitter', fil: 'billeder/klitter.webp', kategori: 'Portræt', alt: 'To børn og en hund i modlys i klitterne' },
   { id: 'raptors', fil: 'billeder/raptors.webp', kategori: 'Sport', alt: 'En quarterback i nissehue gør klar til at kaste' },
   { id: 'kram', fil: 'billeder/kram.webp', kategori: 'Portræt', alt: 'Et tæt kram foran den mørke baggrund' },
@@ -251,6 +253,7 @@ const fotos = [
   { id: 'haekloeb', fil: 'billeder/haekloeb.webp', kategori: 'Sport', alt: 'En løber i lyserødt springer over en hæk' },
   { id: 'fokus', fil: 'billeder/fokus.webp', kategori: 'Portræt', alt: 'Koncentration under en pause i kampsportstræningen' },
   { id: 'strandtur', fil: 'billeder/strandtur.webp', kategori: 'Portræt', alt: 'To børn og en hund ved havet med vindmøller i baggrunden' },
+  { id: 'lyseroed', fil: 'billeder/lyseroed.webp', kategori: 'Portræt', alt: 'En smilende pige i lyserød trøje med hånden mod kinden på sort baggrund' },
   { id: 'forsvar', fil: 'billeder/forsvar.webp', kategori: 'Sport', alt: 'En forsvarsspiller springer op for at blokere et kast' },
   { id: 'hvalp', fil: 'billeder/hvalp.webp', kategori: 'Dyr', alt: 'En hvalp hviler i aftensolen med bolden bag sig' }
 ];
