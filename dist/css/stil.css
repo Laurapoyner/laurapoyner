@@ -93,11 +93,11 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-size:1.65rem;font-weight:400;line-height:1}
 details[open] summary::after{content:"−"}
 .accordions p{font-size:1.03rem;margin:.1rem 2rem 1.45rem 0}
-#kontakt{color:var(--cream);background:var(--blue);padding-bottom:2rem}
-.strandfelt{position:relative;isolation:isolate;padding-block:clamp(3.5rem,5vw,5.5rem) max(13rem,18vw);min-height:38vw}
+#kontakt{color:var(--cream);background:var(--blue);padding-bottom:1.35rem}
+.strandfelt{position:relative;isolation:isolate;padding-block:clamp(2rem,3vw,3rem) max(7.5rem,16vw - 4.5rem)}
 .strandfilm,.strandfelt::after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
 .strandfilm{background:var(--blue);object-fit:cover;object-position:50% 82%;z-index:-2}
-.strandfelt::after{content:"";background:linear-gradient(180deg,#234782a3,#24467fc9 30%,#3e5f9d57 61%,#3e5f9d4a 88%,var(--blue))}
+.strandfelt::after{content:"";background:linear-gradient(#234782b3,#24467fd6 48%,#3e5f9d57 60%,#3e5f9d54 90%,var(--blue))}
 .contact-grid{align-items:center}
 .contact-grid p{margin-top:.85rem;font-size:1.11rem;max-width:37ch}
 .email{font-size:clamp(1.55rem,2.57vw,2.6rem);line-height:1.2;letter-spacing:-.055em;overflow-wrap:anywhere}
@@ -105,7 +105,7 @@ details[open] summary::after{content:"−"}
 #kopier,.colophon span,.footer-link{display:inline-flex;gap:.5rem;align-items:center;line-height:1.6}
 #kopier .icon,.colophon .icon{width:1.15em;height:1.15em}
 #kopier,#kontakt a:not(.email){font-size:.985rem}
-.colophon{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding-top:1.5rem;border-top:1px solid var(--lightrule)}
+.colophon{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding-top:1.25rem;border-top:1px solid var(--lightrule)}
 #kontakt a:hover,#kopier:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
 /* Undersider */
 .page-head .wrap{padding-block:clamp(2.4rem,4.2vw,5rem) clamp(3rem,5vw,5.5rem);position:relative}
@@ -402,7 +402,7 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
   .feature p{font-size:1rem}
   .feature h3{margin-top:.95rem;gap:.45rem}
   .portfolio-sections{gap:1rem}
-  .colophon{justify-content:flex-start;gap:1.3rem 2rem}
+  .colophon{gap:.7rem 1rem}
   .colophon span:first-child{width:100%;order:2}
   .case-content{grid-template-columns:1fr}
   .case-visual{position:static}
@@ -422,8 +422,8 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
   nav a::after{display:none}
 }
 @media(max-width:780px){
-  .strandfelt{padding-bottom:15rem}
-  .strandfelt::after{background:linear-gradient(#224682a6,#284b88d9 42%,#284b88d9 50%,#3e5f9d52 68%,#3e5f9d42 86%,var(--blue))}
+  .strandfelt{padding-block:1.85rem 6.5rem}
+  .strandfelt::after{background:linear-gradient(#224682a6,#284b88d9 42%,#284b88cf 62%,#3e5f9d54 73%,#3e5f9d4d 88%,var(--blue))}
   :root{--gutter:6vw}
   .intro .button{font-size:.96rem;padding:.74rem 1.1rem}
   .actions{gap:.65rem}
@@ -450,7 +450,9 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
   .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
   .description p{font-size:1rem}
   .description{margin-top:1rem}
-  .colophon{gap:1rem 1.5rem}
+  .contact-grid{gap:1rem}
+  .contact-grid p{margin-top:.55rem}
+  .contact-right{gap:.4rem}
   .email{font-size:clamp(1.35rem,5.6vw,2.4rem)}
 }
 @media(max-width:690px){
@@ -473,9 +475,10 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
   .feature h3{font-size:1.48rem;margin-top:1rem;gap:.6rem}
   .feature .media,.items:not(.gallery) .media{aspect-ratio:1.44}
   .skills,.life,.resume{padding-block:3.1rem}
-  .contact-grid{gap:1.55rem}
-  .colophon{display:grid;gap:.95rem;justify-content:start;padding-top:1.7rem}
-  .colophon span:first-child{margin-top:.6rem}
+  .colophon{display:grid;grid-template-columns:1fr auto;gap:.65rem .5rem;padding-top:1rem}
+  .colophon span:first-child{grid-column:1/-1}
+  .colophon .footer-link{grid-column:1;grid-row:2}
+  .colophon a:not(.footer-link){justify-self:end}
   .page-head .wrap{padding-block:2rem 2.4rem}
   .page-head .lead{font-size:1.08rem}
   body[data-side="projekter"] h1{font-size:clamp(2.6rem,12.4vw,3.4rem)}
