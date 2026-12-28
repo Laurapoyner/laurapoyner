@@ -114,28 +114,38 @@ function bindWebfilm(rod) {
     const knap = felt.parentElement.querySelector('.vis-webfilm');
     const videoer = [...par.querySelectorAll('video')];
     let manuelt = false;
+    let skift;
     function stop() {
       manuelt = false;
+      clearTimeout(skift);
       par.classList.remove('spiller');
-      videoer.forEach(v => v.pause());
+      videoer.forEach(v => {
+        v.pause();
+        v.classList.remove('klar');
+      });
       if (knap) knap.textContent = '▶ Se video';
+    }
+    function afspil(v) {
+      if (!v.src) v.src = v.dataset.fil;
+      v.muted = true;
+      v.currentTime = 0;
+      v.play().catch(err => {
+        if (err.name !== 'AbortError') stop();
+      });
     }
     function start() {
       if (par.classList.contains('spiller')) return;
       par.classList.add('spiller');
       if (knap) knap.textContent = '■ Stop video';
-      for (const v of videoer) {
-        if (!v.src) v.src = v.dataset.fil;
-        v.muted = true;
-        v.currentTime = 0;
-        v.play().catch(err => {
-          if (err.name !== 'AbortError') stop();
-        });
-      }
+      afspil(videoer[0]);
     }
-    videoer.forEach(v => {
-      v.onplaying = () => v.classList.add('klar');
-      v.onpause = () => { if (v.paused) v.classList.remove('klar'); };
+    // Hold sidste billede stille, mens den anden skærm spiller.
+    videoer.forEach((v, i) => {
+      v.onplaying = () => { if (!v.paused) v.classList.add('klar'); };
+      v.onended = () => {
+        if (!v.ended || !par.classList.contains('spiller')) return;
+        skift = setTimeout(() => afspil(videoer[1 - i]), i === 0 ? 350 : 900);
+      };
     });
     felt.onpointerenter = e => {
       if (e.pointerType === 'mouse' && !mindreBevaegelse.matches) start();
@@ -160,7 +170,7 @@ function enheder(item, aabn = false) {
   const film = webfilm.has(item.id);
   function skaerm(type, fil, navn) {
     const foto = `<img loading="${aabn ? 'eager' : 'lazy'}" src="${tekst(fil)}" alt="${tekst(item.alt)} på ${navn.toLowerCase()}">`;
-    const billede = film ? `<span class="skaerm">${foto}<video data-fil="video/${item.id}-${navn.toLowerCase()}.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></span>` : foto;
+    const billede = film ? `<span class="skaerm">${foto}<video data-fil="video/${item.id}-${navn.toLowerCase()}.mp4" muted playsinline preload="none" aria-hidden="true"></video></span>` : foto;
     if (!aabn) return `<span class="${type}">${billede}</span>`;
     return `<a class="${type}" href="${tekst(fil)}" target="_blank" rel="noopener" aria-label="${navn} i fuld størrelse">${billede}</a>`;
   }

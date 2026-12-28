@@ -180,11 +180,17 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
 .enheder{height:100%;width:100%;position:relative;background:linear-gradient(137deg,#d0dcf1,#819cc6);transition:transform .5s ease}
 .enheder.huset{background:linear-gradient(137deg,#ece6dd,#bbada0)}
 .enheder.west-coast-combat{background:linear-gradient(137deg,#e1efec,#80a9ac)}
-.enheder.med-webfilm .telefon{width:23.5%;right:4.5%;bottom:8%}
+.enheder.med-webfilm .telefon{width:20%;right:5%;bottom:8%;padding:.69cqw;border-radius:3.1cqw}
 .enheder.med-webfilm .skaerm{position:relative;display:block;overflow:hidden;aspect-ratio:828/408}
-.med-webfilm .telefon .skaerm{aspect-ratio:286/490;border-radius:2.2cqw}
-.west-coast-combat .telefon .skaerm{aspect-ratio:304/482}
+.med-webfilm .telefon .skaerm{aspect-ratio:9/19.5;border-radius:2.45cqw;background:#f4f4f5}
+.med-webfilm .telefon .skaerm::before,.med-webfilm .telefon .skaerm::after{content:"";position:absolute;background:#101114;left:50%;transform:translateX(-50%);border-radius:1cqw}
+.med-webfilm .telefon .skaerm::before{width:28%;height:1.28cqw;top:.5cqw}
+.med-webfilm .telefon .skaerm::after{width:36%;height:.38cqw;bottom:.6cqw}
 .med-webfilm .skaerm img,.med-webfilm .skaerm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;pointer-events:none}
+.med-webfilm .telefon .skaerm :is(img,video){top:2.3cqw;height:79.7%;border-radius:0}
+.west-coast-combat .telefon .skaerm :is(img,video){height:73.3%}
+.med-webfilm .telefon::after{position:absolute;content:"husethvs.dk";inset:auto 2.2cqw 2.55cqw;border-radius:2cqw;background:white;box-shadow:0 .12cqw .6cqw #0713271a;font:700 1.06cqw/2.65cqw "DM Sans",sans-serif;text-align:center;color:#25282e;pointer-events:none}
+.west-coast-combat .telefon::after{content:"westcoastcombat.dk";bottom:3.65cqw;font-size:1cqw}
 .med-webfilm .skaerm video{opacity:0;transition:opacity .2s ease}
 .med-webfilm.spiller video.klar{opacity:1}
 .enheder.flagtraening{background:linear-gradient(137deg,#dde4dc,#92aaa2)}
