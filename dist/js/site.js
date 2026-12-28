@@ -151,11 +151,14 @@ function bindWebfilm(rod) {
   rod.querySelectorAll('.med-webfilm').forEach(par => {
     const felt = par.closest('.item, .feature, .web-par');
     const knap = felt.querySelector('.vis-webfilm');
+    const forside = felt.classList.contains('feature');
+    let valgtManuelt = false;
     const videoer = [...par.querySelectorAll('video')];
     let aktiv = 0;
     let skift;
     function stop() {
       aktiv = 0;
+      valgtManuelt = false;
       clearTimeout(skift);
       par.classList.remove('spiller');
       videoer.forEach(v => {
@@ -176,7 +179,7 @@ function bindWebfilm(rod) {
       if (par.classList.contains('spiller')) return;
       par.classList.add('spiller');
       knap?.setAttribute('aria-label', 'Sæt video på pause');
-      if (!knap) videoer.forEach(v => { if (v.src) v.currentTime = 0; });
+      if (!par.querySelector('.klar')) videoer.forEach(v => { if (v.src) v.currentTime = 0; });
       afspil(videoer[aktiv]);
     }
     // Hold sidste billede stille, mens den anden skærm spiller.
@@ -184,7 +187,7 @@ function bindWebfilm(rod) {
       v.onplaying = () => { if (!v.paused) v.classList.add('klar'); };
       v.onended = () => {
         if (!v.ended || !par.classList.contains('spiller')) return;
-        if (i === 1 && !knap && touchVisning.matches) {
+        if (i === 1 && (!knap || forside) && touchVisning.matches) {
           skift = setTimeout(stop, 900);
           return;
         }
@@ -194,18 +197,20 @@ function bindWebfilm(rod) {
     });
     if (knap) {
       knap.onclick = () => {
+        valgtManuelt = true;
         if (!par.classList.contains('spiller')) return start();
         clearTimeout(skift);
         videoer.forEach(v => v.pause());
         par.classList.remove('spiller');
         knap.setAttribute('aria-label', 'Fortsæt video');
       };
-    } else {
+    }
+    if (!knap || forside) {
       felt.onpointerenter = e => {
-        if (e.pointerType === 'mouse' && !touchVisning.matches && !mindreBevaegelse.matches) start();
+        if (e.pointerType === 'mouse' && !valgtManuelt && !touchVisning.matches && !mindreBevaegelse.matches) start();
       };
-      felt.onpointerleave = () => { if (!touchVisning.matches) stop(); };
-      par.addEventListener('start-webfilm', start);
+      felt.onpointerleave = () => { if (!valgtManuelt && !touchVisning.matches) stop(); };
+      par.addEventListener('start-webfilm', () => { if (!valgtManuelt) start(); });
     }
     par.addEventListener('stop-webfilm', stop);
   });
@@ -274,19 +279,72 @@ function motiv(item) {
   }
 }
 
+function glasKnap(navn = 'Afspil video') {
+  return `<button type="button" class="vis-webfilm" aria-label="${tekst(navn)}">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M6 4.9a1.6 1.6 0 0 1 2.4-1.4l12 7.1a1.6 1.6 0 0 1 0 2.8l-12 7.1A1.6 1.6 0 0 1 6 19.1Z"/>
+      <path d="M5 5a2 2 0 0 1 5 0v14a2 2 0 0 1-5 0ZM14 5a2 2 0 0 1 5 0v14a2 2 0 0 1-5 0Z"/>
+    </svg>
+  </button>`;
+}
+
+function filmvisning(klip) {
+  return `<video controls playsinline preload="none" poster="${tekst(klip.billede)}"
+    aria-label="${tekst(klip.titel)}" src="${tekst(klip.video)}"></video>`;
+}
+
 if ($('#udvalg')) {
+  const reel = cases.find(c => c.id === 'talentcamp');
   const felter = [
     ['web','Hjemmesider & webapps','Webudvikling, integrationer og automatisering',projekter[0],'projekter'],
-    ['video','SoMe & grafik','Video, kampagner og grafisk design',cases[0],'some-cases'],
-    ['foto','Billeder','Fotografering og billedredigering',fotos[0],'billeder']
+    ['video','SoMe & grafik','Video, kampagner og grafisk design',reel,'some-cases'],
+    ['foto','Billeder','Fotografering, billedredigering og video',fotos[0],'billeder']
   ];
   $('#udvalg').innerHTML = felter.filter(f=>f[3]).map(([icon,titel,beskrivelse,item,url]) =>
-    `<a href="${url}.html" class="feature">
-      <div class="media">${motiv(item)}</div>
-      <h3>${ikon(icon)}${tekst(titel)}</h3>
+    `<article class="feature">
+      <div class="media">${motiv(item)}${item.film || webfilm.has(item.id) ? glasKnap('Afspil ' + item.titel) : ''}</div>
+      <h3><a href="${url}.html">${ikon(icon)}${tekst(titel)}</a></h3>
       <p>${beskrivelse}</p>
-    </a>`).join('');
+    </article>`).join('');
   bindWebfilm($('#udvalg'));
+  if (reel) {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'forside-film';
+    dialog.setAttribute('aria-label', reel.titel);
+    dialog.innerHTML = `<button type="button" autofocus>Luk ${ikon('luk')}</button>
+      ${filmvisning(reel.film[0])}
+      <a class="textlink" href="some-cases.html#talentcamp">Læs om videoen →</a>`;
+    document.body.append(dialog);
+    const film = dialog.querySelector('video');
+    $('#udvalg .film + button').onclick = () => {
+      stopWebfilm();
+      dialog.showModal();
+      film.play().catch(() => {});
+    };
+    dialog.querySelector('button').onclick = () => dialog.close();
+    dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
+    dialog.onclose = () => { film.pause(); planlaegFokus(); };
+  }
+}
+
+if (side === 'billeder') {
+  const klip = cases.find(c => c.id === 'rookie-day')?.film[2];
+  if (klip) {
+    $('#foto-profil').insertAdjacentHTML('beforeend', '<a class="textlink" href="#rookie-video">Se video fra Rookie Day ↓</a>');
+    $('.collection').insertAdjacentHTML('afterend', `<section class="foto-film wrap" id="rookie-video" aria-labelledby="film-titel">
+      ${filmvisning(klip)}
+      <div>
+        <p class="film-type">${ikon('video')} Flag Football Danmark · ${tekst(klip.tid)}</p>
+        <h2 id="film-titel">Rookie Day</h2>
+        <p>Hvordan spiller man flag football? Til Rookie Day lod jeg spillerne forklare det. Jeg klippede deres svar sammen med nærbilleder fra banen og droneoptagelser, så man kan følge både bolden og spillernes løb.</p>
+        <p>Jeg filmede, klippede og udgav alle fire videoer i serien.</p>
+        <a class="textlink" href="some-cases.html#videoer">Se flere videoer under SoMe &amp; grafik →</a>
+      </div>
+    </section>`);
+    const film = $('.foto-film video');
+    $('dialog').addEventListener('beforetoggle', () => film.pause());
+    if (location.hash === '#rookie-video') $('#rookie-video').scrollIntoView();
+  }
 }
 
 // Den aktuelle live-shopping-case og collagen vises sammen på SoMe-siden.
@@ -339,7 +397,11 @@ function startOversigt() {
 
   $('.filters').innerHTML = kategorier.map(k => `<button type="button" aria-pressed="false">${tekst(k)}</button>`).join('');
   $('.filters').addEventListener('click', e => {
-    if (e.target.matches('button')) filtrer(e.target.textContent);
+    if (!e.target.matches('button')) return;
+    if (location.hash === '#videoer' && e.target.textContent !== 'Video') {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+    filtrer(e.target.textContent);
   });
 
   function filtrer(kategori) {
@@ -388,12 +450,7 @@ function startOversigt() {
 
   function webVisning(item) {
     return `<div class="media web-par">${enheder(item, true)}
-        ${webfilm.has(item.id) ? `<button type="button" class="vis-webfilm" aria-label="Afspil video">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M6 4.9a1.6 1.6 0 0 1 2.4-1.4l12 7.1a1.6 1.6 0 0 1 0 2.8l-12 7.1A1.6 1.6 0 0 1 6 19.1Z"/>
-            <path d="M5 5a2 2 0 0 1 5 0v14a2 2 0 0 1-5 0ZM14 5a2 2 0 0 1 5 0v14a2 2 0 0 1-5 0Z"/>
-          </svg>
-        </button>` : ''}
+        ${webfilm.has(item.id) ? glasKnap() : ''}
       </div>
       <div class="web-links">
         <a href="${tekst(item.billede)}" target="_blank" rel="noopener">Computer ↗</a>
@@ -515,6 +572,13 @@ function startOversigt() {
 
   function fraAdresse() {
     const id = location.hash.slice(1);
+    if (side === 'some-cases' && id === 'videoer') {
+      if (dialog.open) dialog.close();
+      aabnetHer = false;
+      filtrer('Video');
+      $('.toolbar').scrollIntoView({behavior:'instant'});
+      return;
+    }
     if (!liste.some(i=>i.id===id)) {
       if (dialog.open) dialog.close();
       aabnetHer = false;
