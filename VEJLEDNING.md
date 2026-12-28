@@ -22,11 +22,11 @@
 { id: 'kamp-i-valby', fil: 'billeder/kamp-i-valby.webp', kategori: 'Sport', alt: 'En spiller griber bolden i endzonen i Valby' },
 ```
 
-Du kan frit blande høj- og bredformat. Galleriet beskærer forhåndsvisningerne og viser hele billedet, når man åbner det. Kategorierne dannes ud fra listen. Billedfilerne med navne, der begynder med `demo-`, bruges også i nogle af projektillustrationerne. Behold dem, så længe de indgår i CSS-filen.
+Du kan frit blande høj- og bredformat. Galleriet beskærer forhåndsvisningerne og viser hele billedet, når man åbner det. Kategorierne dannes ud fra listen.
 
 ### Del en ny case
 
-Kopiér et objekt i `projekter` eller `cases` i samme fil. Ret titel og tekster, og giv casen et kort, unikt `id` uden mellemrum. Feltet `billede` kan indeholde en sti som `billeder/butik.webp`. Så erstatter det din illustration. Brug helst et bredt skærmbillede uden kundeoplysninger eller interne nøgletal. I en SoMe-case kan du også bruge et opslag i højformat.
+Kopiér et objekt i `projekter` eller `cases` i samme fil. Ret titel og tekster, og giv casen et kort, unikt `id` uden mellemrum. Feltet `billede` kan indeholde en sti som `billeder/butik.webp`. Til en mobil plukliste kan du bruge formatet `plukliste`. I Salg & lager indeholder `ekstra` den anden visning, som har sit eget billedpar og sin egen forklaring. Brug helst et bredt skærmbillede uden kundeoplysninger eller interne nøgletal. I en SoMe-case kan du også bruge et opslag i højformat.
 
 Hvis en case passer under flere filtre, kan du sætte `kategori: 'SoMe'` og `ogsaa: ['Grafisk design']` på samme case. Den vises én gang i oversigten og kan findes under begge filtre.
 

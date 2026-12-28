@@ -1,5 +1,5 @@
 // Her redigerer du tekst og billeder. Filstier tager udgangspunkt i dist/.
-// Angiv en billedsti i "billede", hvis et skærmbillede skal erstatte en illustration.
+// Billeder og videoer ligger i dist/billeder og dist/video.
 // Tilføj en case ved at kopiere et helt objekt. Brug et unikt id uden mellemrum.
 const kontakt = {
   email: 'laurapoyner@hotmail.com',
@@ -44,25 +44,38 @@ const projekter = [
     id: 'lageranalyse',
     titel: 'Salg & lager',
     kategori: 'Systemer',
-    kort: 'Et analyseværktøj, der samler salgs- og lagerdata fra forskellige kassesystemer.',
-    illustration: 'lager',
-    billede: '',
-    fag: ['Dataanalyse', 'Dataintegration', 'UX'],
-    opgave: 'Hvilke varer skal vi købe hjem igen, og hvad ligger der for meget af på lageret? Et skift af kassesystem gjorde det svært at sammenligne tallene med tidligere sæsoner.',
-    loesning: 'Jeg samlede historiske og aktuelle tal i ét værktøj. Man kan gå fra et overblik over en kollektion til én farve og størrelse, så indkøberen kan se, om det er hele modellen eller kun en bestemt variant, der sælger.',
-    rolle: 'Jeg kortlagde behovene i butikken, sammenholdt data fra de to systemer og udviklede analysevisningen.'
+    kort: 'Hvilke varer skal vi bestille igen? Jeg koblede data fra kassesystemets API med tidligere sæsoners salg og lager.',
+    billede: 'billeder/salg-computer.webp',
+    mobil: 'billeder/salg-mobil.webp',
+    alt: 'Salgsoverblik med valg af butik, periode og salgstype',
+    visning: 'Salg',
+    indsigt: 'Sammenlign omsætning, antal solgte varer og bruttoavance med samme periode sidste år. Se forskellen på butikker, mærker og varegrupper, eller adskil live-shopping fra øvrigt webshopsalg.',
+    ekstra: {
+      visning: 'Lager',
+      billede: 'billeder/lager-computer.webp',
+      mobil: 'billeder/lager-mobil.webp',
+      alt: 'Lageranalyse med filtre for salgshastighed og lagerbinding',
+      indsigt: 'Se, hvor længe en vare har ligget på lager, hvor meget kapital den binder, og hvor stor en andel der er solgt. Sammenhold lageret med 3, 6 eller 12 måneders salg, og find fx varer helt uden salg.'
+    },
+    fag: ['API-integration', 'Dataanalyse', 'Indkøb'],
+    opgave: 'Da HUSET skiftede kassesystem, blev det svært at sammenligne nye salgstal med tidligere sæsoner. Før næste indkøb skulle vi kunne se, hvad der solgte godt, og hvor vi havde købt for meget hjem.',
+    loesning: 'Systemet henter automatisk salgs- og lagerdata via kassesystemets API og samler dem med historiske data fra det tidligere system. Indkøberen kan gå fra et mærke til en enkelt model og se, om den sorte trøje skal genbestilles i alle størrelser eller kun i medium.',
+    rolle: 'Jeg byggede integrationen og udviklede begge visninger. I lageranalysen sørgede jeg for, at også varer uden salg kommer med. De er nemme at overse, hvis man kun tager udgangspunkt i det, der er gået gennem kassen.',
+    relateret: 'projekter.html#opfyldning',
+    henvisning: 'Se, hvordan salget bliver til en plukliste'
   },
   {
     id: 'opfyldning',
     titel: 'Fra salg til opfyldning',
     kategori: 'Systemer',
     kort: 'En digital plukliste til de varer, der skal fra lageret ud i butikken.',
-    illustration: 'mobil',
-    billede: '',
+    format: 'plukliste',
+    billede: 'billeder/opfyldning.webp',
+    alt: 'HUSETs opfyldningsliste på mobilen med dagens status, produktfoto, farve, størrelse og antal',
     fag: ['REST API', 'Automatisering', 'Mobildesign'],
     opgave: 'Når den sidste trøje i en bestemt størrelse er solgt fra stativet, skal en ny findes på lageret. I en travl butik er den slags let at overse.',
-    loesning: 'Jeg koblede kassens salgsdata til en digital opfyldningsliste. Medarbejderne kan se præcis hvilken model, farve og størrelse de skal finde, og krydse varerne af undervejs.',
-    rolle: 'Jeg fandt muligheden for at hente data via et API og udviklede arbejdsgangen fra salg til færdig liste.'
+    loesning: 'Systemet henter automatisk dagens salg via kassesystemets API. På mobilen kan medarbejderne vælge afdeling, se et billede af varen og finde den rigtige farve og størrelse. De registrerer hver vare, efterhånden som de finder den.',
+    rolle: 'Jeg udviklede integrationen og den mobile plukliste. Jeg gjorde det også muligt at se, hvad der stadig mangler, og hvilke varer der skal kontrolleres, fordi lageret står til nul.'
   },
   {
     id: 'flagtraening',
@@ -122,15 +135,15 @@ const cases = [
     titel: 'Annoncer for HUSET',
     kategori: 'Annoncering',
     ogsaa: ['SoMe', 'E-commerce'],
-    kort: 'To annoncer for HUSET Hvide Sande. Den ene inviterede til live-shopping, den anden viste efterårsjakker fra webshoppen.',
+    kort: 'Facebook-annoncer for HUSET Hvide Sande med fokus på trafik, salg, retargeting og live-shopping.',
     format: 'annoncer',
     billede: 'billeder/huset-preblack.webp',
     alt: 'Live-shopping',
     serie: [['billeder/huset-jakker.webp', 'Efterårsjakker']],
-    fag: ['Meta Ads Manager', 'Live-shopping', 'E-commerce'],
-    opgave: 'Vi ville invitere kunderne til live-shopping før Black Friday og gøre det nemt at gå på opdagelse i webshoppens udvalg af efterårsjakker.',
-    loesning: 'Til Pre Black Friday samlede vi tidspunkt, tilbud og stylingtips i én annonce. Til efterårsjakkerne brugte vi en kort video, så kunderne kunne se jakken i bevægelse og klikke videre til webshoppen.',
-    rolle: 'Jeg satte annoncer op for HUSET Hvide Sande i Meta Ads Manager og justerede løbende udvalgte kampagner.',
+    fag: ['Facebook', 'Meta Ads Manager', 'Retargeting'],
+    opgave: 'Nogle kunder skulle opdage vores nye varer, andre kendte allerede webshoppen. Op til en liveudsendelse skulle vi også give folk en grund til at se med på et bestemt tidspunkt.',
+    loesning: 'Til efterårsjakkerne brugte vi en kort video og en karrusel, så kunderne kunne se pasformen og klikke videre til webshoppen. Til Pre Black Friday samlede vi tidspunkt, tilbud og stylingtips i én invitation.',
+    rolle: 'I Meta Ads Manager satte jeg nye Facebook-annoncer op og justerede eksisterende kampagner. Jeg arbejdede med trafik til webshoppen, salg og retargeting, hvor vi viste annoncer til folk, der allerede havde vist interesse. Jeg promoverede også Reels og opslag om live-shopping.',
     relateret: 'some-cases.html#huset-live',
     henvisning: 'Se, hvordan vi arbejdede med live-shopping'
   },
@@ -289,13 +302,17 @@ const cases = [
     id: 'huset-live',
     titel: 'Live fra HUSET',
     kategori: 'E-commerce',
-    kort: 'Live-shopping, hvor kunderne kan se tøjet i bevægelse og stille spørgsmål.',
-    illustration: 'live',
-    billede: '',
+    kort: 'Fra invitationen på Facebook til salget i Shopify. Her er et eksempel fra vores live-shopping før Black Friday.',
+    format: 'livesalg',
+    billede: 'billeder/live-invitation.webp',
+    alt: 'Invitation til Pre Black Friday med stylingtips og live-shopping',
+    serie: [['billeder/live-filter.webp', 'Salgsoverblik med live-shopping fra Sprii valgt som salgstype']],
     fag: ['Live-shopping', 'Sprii', 'Shopify'],
-    opgave: 'I den fysiske butik kan kunden mærke et materiale eller spørge, hvordan en skjorte sidder. Det er sværere at vurdere ud fra et enkelt produktbillede.',
-    loesning: 'Med live-shopping kunne vi vise tøjet på, kombinere styles og svare på spørgsmål, mens kunderne så med. Jeg arbejdede med koblingen mellem det indhold, vi delte, og de produkter, kunderne kunne købe.',
-    rolle: 'Som medejer havde jeg ansvar for webshop og digital markedsføring og arbejdede med både indhold og den tekniske opsætning.'
+    opgave: 'Hvordan falder jakken, når man har den på? Og hvad kan man sætte den sammen med? Vi ville give kunderne mulighed for at stille de samme spørgsmål hjemmefra, som de ville stille i butikken.',
+    loesning: 'Før Black Friday inviterede vi til live-shopping på Facebook. Under udsendelsen viste vi tøjet i bevægelse, satte det sammen på forskellige måder og svarede på spørgsmål. Med Sprii kunne vi knytte de viste varer til vores Shopify-webshop.',
+    rolle: 'Jeg arbejdede med indholdet, annonceringen og den tekniske opsætning. Da jeg senere byggede vores analyseværktøj, lavede jeg et filter, så vi kunne se salget fra Sprii for sig og sammenligne det med resten af webshoppens salg.',
+    relateret: 'projekter.html#lageranalyse',
+    henvisning: 'Se analyseværktøjet til salg og lager'
   }
 ];
 

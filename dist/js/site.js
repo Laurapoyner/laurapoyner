@@ -116,30 +116,19 @@ function enheder(item, aabn = false) {
   </div>`;
 }
 
-// Illustrationerne er små, statiske eksempler. De viser ingen interne butikstal.
 function motiv(item) {
   if (item.fil) return `<img loading="lazy" class="photo" src="${tekst(item.fil)}" alt="${tekst(item.alt)}">`;
   if (item.film) return item.film.length === 1
     ? videoforside(item.film[0])
     : videoforside(item.film[0], item.forside || item.titel.split(' · ')[0], `${item.film.length} videoer`);
   if (item.mobil) return enheder(item);
+  if (item.format === 'plukliste') return `<div class="plukliste"><img loading="lazy" src="${tekst(item.billede)}" alt="${tekst(item.alt)}"></div>`;
   if (item.billede) {
     const billeder = [item.billede, ...(item.serie || []).slice(0,2).map(([fil])=>fil)];
     return `<div class="cover ${tekst(item.format)}">
       ${billeder.map((fil,n)=>`<img loading="lazy" src="${tekst(fil)}" alt="${n?'':tekst(item.alt || item.titel)}">`).join('')}
     </div>`;
   }
-  const stock = `<div class="stock"><strong>Salg & lager</strong><div><b>Omsætning<br>178.430 kr.</b><b>Varer solgt<br>462</b><b>Lager<br>1.085 stk.</b></div>
-    <svg viewBox="0 0 280 60"><path d="M0 10H280M0 30H280 M0 50H280" stroke="#e2e8f4"/><path d="M0 52L24 45 47 48 78 22 110 33 130 23 165 27 210 8 233 16 268 6" stroke="#3e5f9d" stroke-width="2.5" fill="none"/></svg>
-    <div class="columns"><span>Modeller</span><span>Solgt</span><span>På lager</span><span>Skjorter</span><span>147</span><span>276</span></div></div>`;
-  const mobile = `<div class="list-ui"><b>HUSET</b><strong>Opfyldning</strong>8 af 12 varer fundet<hr>${['Lys skjorte','Mørke jeans','Grå strik'].map((titel,i)=>`<div><i></i><span>${titel}<br>${['M','32','L'][i]} &nbsp; 1 stk.</span>＋</div>`).join('')}</div>`;
-  const post = '<div class="post"><small>HUSET MEN & WOMEN</small><strong>Live fra<br>butikken</strong></div>';
-  const visninger = {
-    lager: `<div class="laptop">${stock}</div>`,
-    mobil: `<div class="phone">${mobile}</div>`,
-    live: `<div class="phone">${post}</div>`
-  };
-  return `<div aria-hidden="true" class="mock ${item.illustration}">${visninger[item.illustration] || ''}</div>`;
 }
 
 if ($('#udvalg')) {
@@ -190,7 +179,7 @@ function startOversigt() {
     $('.result').textContent = antal+' '+navne[antal===1?0:1];
     note.hidden = true;
     grid.innerHTML = synlige.map(i=>`<a href="#${i.id}" class="item" aria-haspopup="dialog">
-      <div class="media">${motiv(i)}${i.illustration?'<span class="sample">Illustration</span>':''}</div>
+      <div class="media">${motiv(i)}</div>
       ${erFoto?'':`<div class="description"><span>${tekst(kategorierFor(i).join(' · '))}</span><h2>${tekst(i.titel)}</h2><p>${tekst(i.kort)}</p><span class="read">${side==='projekter'?'Se projekt':'Læs case'}</span></div>`}
     </a>`).join('');
   }
@@ -211,13 +200,28 @@ function startOversigt() {
       </a>`).join('')}</div>`;
   }
 
-  function caseMedie(item) {
-    if (item.format === 'annoncer') return annonceeksempler([[item.billede, item.alt], ...item.serie]);
-    if (item.mobil) return `<div class="media web-par">${enheder(item, true)}</div>
+  function webVisning(item) {
+    return `<div class="media web-par">${enheder(item, true)}</div>
       <div class="web-links">
         <a href="${tekst(item.billede)}" target="_blank" rel="noopener">Computer ↗</a>
         <a href="${tekst(item.mobil)}" target="_blank" rel="noopener">Mobil ↗</a>
-      </div>`;
+      </div>${item.indsigt ? `<p class="indsigt">${tekst(item.indsigt)}</p>` : ''}`;
+  }
+
+  function caseMedie(item) {
+    if (item.format === 'annoncer') return annonceeksempler([[item.billede, item.alt], ...item.serie]);
+    if (item.format === 'livesalg') {
+      const fotos = [[item.billede,item.alt], ...item.serie];
+      return `<div class="live-fotos">${fotos.map(([fil,alt],n)=>`
+        <a href="${tekst(fil)}" target="_blank" rel="noopener">
+          <img src="${tekst(fil)}" alt="${tekst(alt)}">
+          <span>${n?'Filter til salg fra Sprii':'Invitationen på Facebook'}&nbsp;↗</span>
+        </a>`).join('')}</div>`;
+    }
+    if (item.ekstra) return `<div class="analysevalg" role="group" aria-label="Vælg analyse">
+      ${[item,item.ekstra].map((v,n)=>`<button type="button" aria-pressed="${n===0}" data-analyse="${n}">${tekst(v.visning)}</button>`).join('')}
+      </div><div class="analysevisning" aria-live="polite">${webVisning(item)}</div>`;
+    if (item.mobil) return webVisning(item);
     if (item.film) {
       const film = item.film;
       const player = `<div class="film-player">${afspiller(film[0])}</div>`;
@@ -231,9 +235,8 @@ function startOversigt() {
         <p class="grafiknavn" aria-live="polite">${tekst(filmnavn(film,0))}</p>
       </div>`;
     }
-    if (!item.billede) return `<div class="media">${motiv(item)}</div><p class="example-caption">Designillustration</p>`;
     const fotoserie = [[item.billede, item.alt || item.titel], ...(item.serie || [])];
-    return `<a class="original${item.format==='opslag'?' grafik':''}" href="${tekst(item.billede)}" target="_blank" rel="noopener">
+    return `<a class="original${item.format==='opslag'?' grafik':item.format==='plukliste'?' plukfoto':''}" href="${tekst(item.billede)}" target="_blank" rel="noopener">
         <img src="${tekst(item.billede)}" alt="${tekst(item.alt || item.titel)}">
         <span>Åbn i fuld størrelse ↗</span>
       </a>
@@ -242,6 +245,14 @@ function startOversigt() {
       </div><p class="grafiknavn" aria-live="polite">${tekst(item.alt || item.titel)}</p>` : ''}`;
   }
   dialog.addEventListener('click', e=>{
+    const valg = e.target.closest('[data-analyse]');
+    if (valg) {
+      const item = synlige[index];
+      const visning = valg.dataset.analyse === '1' ? {...item.ekstra, id:item.id} : item;
+      dialog.querySelectorAll('[data-analyse]').forEach(b=>b.setAttribute('aria-pressed', b===valg));
+      dialog.querySelector('.analysevisning').innerHTML = webVisning(visning);
+      return;
+    }
     const start = e.target.closest('.afspil');
     if (start) {
       const film = dialog.querySelector('video');
