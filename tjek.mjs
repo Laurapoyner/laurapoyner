@@ -42,7 +42,17 @@ for (const [type, liste] of Object.entries(data)) {
       }
       assert(Array.isArray(i.fag), 'Mangler fag i ' + i.id);
       if (i.billede) tjekFil(i.billede);
-      else assert(['web','reel','lager','mobil','playbook','live','bowl'].includes(i.illustration), 'Ukendt illustration i ' + i.id);
+      else assert(['lager','mobil','playbook','live','paris'].includes(i.illustration), 'Ukendt illustration i ' + i.id);
+      if (i.video) tjekFil(i.video);
+      for (const [fil, alt] of i.serie || []) {
+        assert(alt?.trim(), 'Mangler billedtekst i ' + i.id);
+        tjekFil(fil);
+      }
+      if (i.relateret) {
+        const [sti, id] = i.relateret.split('#');
+        tjekFil(sti);
+        assert((sti === 'projekter.html' ? data.projekter : data.cases).some(j=>j.id===id));
+      }
       if (i.link) assert.equal(new URL(i.link).protocol, 'https:', 'Brug HTTPS i ' + i.id);
     }
   }

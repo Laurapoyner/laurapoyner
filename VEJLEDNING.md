@@ -16,7 +16,7 @@
 
 1. Læg dine fotos i `dist/billeder/`. Brug f.eks. WebP eller JPG og filnavne med små bogstaver og bindestreger. En lang side på 1.600–2.000 pixel er et godt udgangspunkt.
 2. Åbn `dist/js/indhold.js`. Tilføj en linje i listen `fotos` for hvert billede. Angiv en kort beskrivelse af motivet i `alt`.
-3. Slet de midlertidige poster, når de er erstattet. Feltet `demo: true` er kun til AI-genererede eksempler. Det første billede i listen vises også på forsiden.
+3. Det første billede i listen vises også på forsiden.
 
 ```js
 { id: 'kamp-i-valby', fil: 'billeder/kamp-i-valby.webp', kategori: 'Sport', alt: 'En spiller griber bolden i endzonen i Valby' },
@@ -27,6 +27,8 @@ Du kan frit blande høj- og bredformat. Galleriet beskærer forhåndsvisningerne
 ### Del en ny case
 
 Kopiér et objekt i `projekter` eller `cases` i samme fil. Ret titel og tekster, og giv casen et kort, unikt `id` uden mellemrum. Feltet `billede` kan indeholde en sti som `billeder/butik.webp`. Så erstatter det din illustration. Brug helst et bredt skærmbillede uden kundeoplysninger eller interne nøgletal. I en SoMe-case kan du også bruge et opslag i højformat.
+
+For en serie skal du angive første grafik i `billede` med en beskrivelse i `alt`. Tilføj resten i `serie` som par af filsti og beskrivelse. Se Segway for brede kort og Copenhagen Bowl for lodrette opslag. Videoer ligger i `dist/video`. I talentcampen viser feltet `video` vej til en MP4-fil med H.264 og AAC, mens `billede` bruges som videoens forside.
 
 Angiv felterne `link` og `linktekst` for at linke til en hjemmeside, en reel eller et opslag. Udelad dem ved interne projekter. Åbn casen og kopiér adressen for at dele den. Bevar eksisterende id’er, så tidligere delte links stadig virker.
 

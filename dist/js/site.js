@@ -5,7 +5,7 @@ const side = document.body.dataset.side;
 const menu = [
   ['forside', 'Forside', 'index.html'],
   ['projekter', 'Projekter', 'projekter.html'],
-  ['some-cases', 'SoMe-cases', 'some-cases.html'],
+  ['some-cases', 'SoMe & grafik', 'some-cases.html'],
   ['billeder', 'Billeder', 'billeder.html'],
   ['om', 'Om mig', 'om-mig.html']
 ];
@@ -93,24 +93,25 @@ $('#kopier').addEventListener('click', async () => {
 
 // Illustrationerne er små, statiske eksempler. De viser ingen interne butikstal.
 function motiv(item) {
-  if (item.fil || item.billede) {
-    return `<img loading="lazy" class="photo" src="${tekst(item.fil||item.billede)}" alt="${tekst(item.alt||item.titel)}">`;
+  if (item.fil) return `<img loading="lazy" class="photo" src="${tekst(item.fil)}" alt="${tekst(item.alt)}">`;
+  if (item.billede) {
+    const billeder = [item.billede, ...(item.serie || []).slice(0,2).map(([fil])=>fil)];
+    return `<div class="cover ${item.video?'film':tekst(item.format)}">
+      ${billeder.map((fil,n)=>`<img loading="lazy" src="${tekst(fil)}" alt="${n?'':tekst(item.alt || item.titel)}">`).join('')}
+      ${item.video?'<span class="play">▶ &nbsp; 0:38</span>':''}
+    </div>`;
   }
-  const shop = `<div class="shop-head"><b>HUSET</b><span>DAME &nbsp; HERRE &nbsp; BRANDS</span><i></i></div>
-    <div class="fashion"><div><small>MEN & WOMEN</small><strong>Ny sæson</strong><span>Se kollektionen</span></div></div>`;
   const stock = `<div class="stock"><strong>Salg & lager</strong><div><b>Omsætning<br>178.430 kr.</b><b>Varer solgt<br>462</b><b>Lager<br>1.085 stk.</b></div>
     <svg viewBox="0 0 280 60"><path d="M0 10H280M0 30H280 M0 50H280" stroke="#e2e8f4"/><path d="M0 52L24 45 47 48 78 22 110 33 130 23 165 27 210 8 233 16 268 6" stroke="#3e5f9d" stroke-width="2.5" fill="none"/></svg>
     <div class="columns"><span>Modeller</span><span>Solgt</span><span>På lager</span><span>Skjorter</span><span>147</span><span>276</span></div></div>`;
   const mobile = `<div class="list-ui"><b>HUSET</b><strong>Opfyldning</strong>8 af 12 varer fundet<hr>${['Lys skjorte','Mørke jeans','Grå strik'].map((titel,i)=>`<div><i></i><span>${titel}<br>${['M','32','L'][i]} &nbsp; 1 stk.</span>＋</div>`).join('')}</div>`;
   const plan = `<div class="training">TRÆNINGSPLAN<strong>Flag football</strong><div>12:00</div>${['Opvarmning','Ruter i par','5 mod 5'].map(x=>`<span>${x}</span>`).join('')}</div>`;
-  const post = `<div class="post"><small>${item.illustration==='live'?'HUSET MEN & WOMEN':'FLAG FOOTBALL'}</small><strong>${item.illustration==='live'?'Live fra<br>butikken':'Klar til<br>landsholdet?'}</strong></div>`;
+  const post = '<div class="post"><small>HUSET MEN & WOMEN</small><strong>Live fra<br>butikken</strong></div>';
   const visninger = {
-    web: `<div class="laptop">${shop}</div>`,
     lager: `<div class="laptop">${stock}</div>`,
     mobil: `<div class="phone">${mobile}</div>`,
     playbook: `<div class="phone">${plan}</div>`,
-    reel: `<div class="phone">${post}</div>`,
-    bowl: '<div class="poster"><b>COPENHAGEN<br>BOWL</b><span>FLAG FOOTBALL</span></div>',
+    paris: '<div class="em"><span>Danmark &nbsp; / &nbsp; Flag football</span><strong>Paris</strong><b>EM &nbsp; 2025</b></div>',
     live: `<div class="phone">${post}</div>`
   };
   return `<div aria-hidden="true" class="mock ${item.illustration}">${visninger[item.illustration] || ''}</div>`;
@@ -119,12 +120,12 @@ function motiv(item) {
 if ($('#udvalg')) {
   const felter = [
     ['web','Projekter','Hjemmesider og interne systemer',projekter[0],'projekter'],
-    ['video','SoMe-cases','Kampagner, reels og events',cases[0],'some-cases'],
-    ['foto','Billeder','Sport, portrætter og natur',fotos[0],'billeder']
+    ['video','SoMe & grafik','Video, kampagner og grafisk design',cases[0],'some-cases'],
+    ['foto','Billeder','Sport, portrætter og dyr',fotos[0],'billeder']
   ];
   $('#udvalg').innerHTML = felter.filter(f=>f[3]).map(([icon,titel,beskrivelse,item,url]) =>
     `<a href="${url}.html" class="feature">
-      <div class="media">${motiv(item)}${item.demo?'<span class="sample">AI-eksempel</span>':''}</div>
+      <div class="media">${motiv(item)}</div>
       <h3>${ikon(icon)}${titel}</h3>
       <p>${beskrivelse}</p>
     </a>`).join('');
@@ -161,26 +162,45 @@ function startOversigt() {
     const antal = synlige.length;
     const navne = erFoto ? ['billede','billeder'] : side==='projekter' ? ['projekt','projekter'] : ['case','cases'];
     $('.result').textContent = antal+' '+navne[antal===1?0:1];
-    const demo = synlige.filter(i=>i.demo).length;
-    note.textContent = erFoto ? (demo===antal
-      ? 'Galleriet viser foreløbig AI-genererede eksempler.'
-      : 'Billeder mærket “Eksempel” er AI-genererede.') : 'Illustrationerne viser eksempler på design og indhold.';
-    note.hidden = erFoto ? !demo : synlige.every(i=>i.billede);
+    note.hidden = true;
     grid.innerHTML = synlige.map(i=>`<a href="#${i.id}" class="item" aria-haspopup="dialog">
-      <div class="media">${motiv(i)}${i.demo && demo!==antal?'<span class="sample">Eksempel</span>':''}</div>
+      <div class="media">${motiv(i)}${i.illustration?'<span class="sample">Illustration</span>':''}</div>
       ${erFoto?'':`<div class="description"><span>${tekst(i.kategori)}</span><h2>${tekst(i.titel)}</h2><p>${tekst(i.kort)}</p><span class="read">${side==='projekter'?'Se projekt':'Læs case'}</span></div>`}
     </a>`).join('');
   }
+
+  function caseMedie(item) {
+    if (item.video) return `<video class="film-player" controls playsinline preload="none" poster="${tekst(item.billede)}" aria-label="${tekst(item.titel)}" src="${tekst(item.video)}"></video>`;
+    if (!item.billede) return `<div class="media">${motiv(item)}</div><p class="example-caption">Designillustration</p>`;
+    const fotoserie = [[item.billede, item.alt || item.titel], ...(item.serie || [])];
+    return `<a class="original" href="${tekst(item.billede)}" target="_blank" rel="noopener">
+        <img src="${tekst(item.billede)}" alt="${tekst(item.alt || item.titel)}">
+        <span>Åbn i fuld størrelse ↗</span>
+      </a>
+      ${item.serie ? `<div class="miniaturer" role="group" aria-label="Vælg grafik">
+        ${fotoserie.map(([fil,alt],n)=>`<button type="button" aria-pressed="${n===0}"><img src="${tekst(fil)}" alt="${tekst(alt)}"></button>`).join('')}
+      </div><p class="grafiknavn" aria-live="polite">${tekst(item.alt || item.titel)}</p>` : ''}`;
+  }
+  dialog.addEventListener('click', e=>{
+    const knap = e.target.closest('.miniaturer button');
+    if (!knap) return;
+    const billede = knap.querySelector('img');
+    dialog.querySelectorAll('.miniaturer button').forEach(b=>b.setAttribute('aria-pressed', b===knap));
+    $('.original').href = billede.src;
+    $('.original img').src = billede.src;
+    $('.original img').alt = billede.alt;
+    $('.grafiknavn').textContent = billede.alt;
+  });
+  dialog.addEventListener('close', ()=>dialog.querySelector('video')?.pause());
 
   function vis(n) {
     index = (n+synlige.length)%synlige.length;
     const item = synlige[index];
     $('#visning').innerHTML = erFoto
       ? `<figure><img src="${tekst(item.fil)}" alt="${tekst(item.alt)}">
-        <figcaption id="modal-heading">${tekst(item.alt)}${item.demo?' · AI-genereret eksempel':''}</figcaption></figure>`
+        <figcaption id="modal-heading">${tekst(item.alt)}</figcaption></figure>`
       : `<article class="case-content">
-          <div class="case-visual"><div class="media">${motiv(item)}</div>
-          ${item.billede?'':'<p class="example-caption">Designillustration</p>'}</div>
+          <div class="case-visual">${caseMedie(item)}</div>
           <div class="case-text">
             <h2 id="modal-heading">${tekst(item.titel)}</h2>
             <ul class="tags">${item.fag.map(f=>`<li>${tekst(f)}</li>`).join('')}</ul>
@@ -188,6 +208,7 @@ function startOversigt() {
             <h3>Min løsning</h3><p>${tekst(item.loesning)}</p>
             <h3>Min rolle</h3><p>${tekst(item.rolle)}</p>
             ${item.link?`<a class="button" href="${tekst(item.link)}" target="_blank" rel="noopener noreferrer">${tekst(item.linktekst||'Se mere')}</a>`:''}
+            ${item.relateret?`<p><a class="textlink" href="${tekst(item.relateret)}">${tekst(item.henvisning)} →</a></p>`:''}
           </div>
         </article>`;
     $('#nummer').textContent=`${index+1} af ${synlige.length}`;
@@ -231,6 +252,16 @@ function startOversigt() {
   dialog.addEventListener('cancel',e=>{ e.preventDefault(); luk(); });
   dialog.addEventListener('click',e=>{ if(e.target===dialog) luk(); });
   dialog.addEventListener('keydown',e=>{
+    if (e.target.closest('video')) return;
+    if (e.target.closest('.miniaturer') && ['ArrowLeft','ArrowRight'].includes(e.key)) {
+      e.preventDefault();
+      const knapper = [...dialog.querySelectorAll('.miniaturer button')];
+      const n = knapper.indexOf(e.target.closest('button')) + (e.key==='ArrowLeft'?-1:1);
+      const knap = knapper[(n+knapper.length)%knapper.length];
+      knap.focus();
+      knap.click();
+      return;
+    }
     if (e.key==='ArrowLeft') skift(-1);
     if (e.key==='ArrowRight') skift(1);
   });

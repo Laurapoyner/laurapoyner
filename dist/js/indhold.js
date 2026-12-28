@@ -9,17 +9,35 @@ const kontakt = {
 
 const projekter = [
   {
-    id: 'huset',
-    titel: 'HUSET Men & Women',
+    id: 'copenhagen-bowl',
+    titel: 'Copenhagen Bowl',
     kategori: 'Hjemmesider',
-    kort: 'En hjemmeside, hvor butikken selv kan skifte billeder, brands og åbningstider.',
-    illustration: 'web',
-    billede: '',
-    fag: ['Nuxt', 'Vue.js', 'MongoDB', 'CMS'],
-    opgave: 'I en tøjbutik skifter både sortimentet og åbningstiderne med sæsonen. Jeg ville gøre det lige så nemt at opdatere hjemmesiden som at skifte et skilt i vinduet.',
-    loesning: 'Jeg byggede et administrationsmodul, hvor medarbejderne kan sammensætte sider af tekst, billeder og gallerier. De kan ændre åbningstider og brands ét sted og se ændringerne på hjemmesiden uden at skulle redigere i koden.',
-    rolle: 'Jeg stod for brugerflade, udvikling, database og opsætning af domænet.',
-    link: 'https://husethvs-cms.onrender.com/',
+    kort: 'Kampprogram, livescore og livestreams samlet på turneringens hjemmeside.',
+    billede: 'billeder/bowl-web.webp',
+    alt: 'Copenhagen Bowls forside med tilmelding, kampprogram og livestreams',
+    format: 'skaerm',
+    fag: ['Webudvikling', 'SportApp API', 'Livestreaming'],
+    opgave: 'Hvem spiller vi mod om lidt? Hvad står der på nabobanen? Og hvordan ser familien med hjemmefra? Det er de spørgsmål, hjemmesiden skal kunne svare på, når turneringen er i gang.',
+    loesning: 'Jeg har koblet hjemmesiden til SportApps API, så spillere og tilskuere kan følge kampprogram, resultater og stillinger. I oversigten over livestreams kan man finde de kampe, der bliver sendt, og se med direkte.',
+    rolle: 'Jeg står for hjemmesiden og integrationen med SportApp. Som en del af det frivillige team står jeg også for turneringens sociale medier.',
+    link: 'https://copenhagenbowl.com/',
+    linktekst: 'Besøg Copenhagen Bowl',
+    relateret: 'some-cases.html#copenhagen-bowl',
+    henvisning: 'Se grafikken til Instagram'
+  },
+  {
+    id: 'huset',
+    titel: 'HUSET Hvide Sande',
+    kategori: 'Hjemmesider',
+    kort: 'Én hjemmeside på tre sprog til HUSET Men & Women og HUSET Outlet.',
+    billede: 'billeder/huset-web.webp',
+    alt: 'HUSET Men & Women med sprogvalg og modebilleder på forsiden',
+    format: 'butik',
+    fag: ['Webdesign', 'Webudvikling', 'Flere sprog'],
+    opgave: 'Som tidligere medejer af HUSET kender jeg de spørgsmål, vi ofte fik i butikken. Hvilke mærker fører I? Og hvor ligger jeres outlet?',
+    loesning: 'Jeg har samlet begge butikker på én hjemmeside. Her kan man se tøjet, gå på opdagelse i mærkerne og få rutevejledning til den rigtige butik. Gæsterne kan skifte mellem dansk, tysk og engelsk.',
+    rolle: 'Jeg har designet og udviklet hjemmesiden og stået for at få den online på butikkens eget domæne.',
+    link: 'https://www.husethvs.dk/',
     linktekst: 'Besøg HUSET'
   },
   {
@@ -65,27 +83,67 @@ const projekter = [
 const cases = [
   {
     id: 'talentcamp',
-    titel: 'Kvindelandsholdet i flag football',
-    kategori: 'Rekruttering',
-    kort: 'En reel, der inviterer nye spillere med til en åben landsholdstræning.',
-    illustration: 'reel',
-    billede: '',
-    fag: ['Instagram Reels', 'Videoredigering', 'Tekst'],
-    opgave: 'Hvordan får man en atlet, der aldrig har spillet flag football, til at overveje at prøve kræfter med landsholdet?',
-    loesning: 'Jeg klippede en personlig fortælling sammen med spilsekvenser og billeder fra EM. Jeg gav budskabet om, at alle kan begynde, en central plads. Tid og sted står i en diskret grafik, så man stadig kan se spillerne og deres reaktioner.',
+    titel: 'Fra nybegynder til landsholdet',
+    kategori: 'Video',
+    kort: 'En personlig invitation til kvindelandsholdets åbne træning i flag football.',
+    billede: 'billeder/talentcamp.webp',
+    video: 'video/talentcamp.mp4',
+    alt: 'Flag football-spiller med bolden i et klip fra talentcampens reel',
+    fag: ['Instagram Reels', 'Videoklipning', 'Undertekster'],
+    opgave: 'Hvordan får man nogen til at møde op til en landsholdstræning i en sport, de aldrig har prøvet? Jeg startede med at fortælle, hvor skeptisk jeg selv var første gang.',
+    loesning: 'Jeg klippede interviewet sammen med træning, kampsituationer og billeder fra landsholdet. Man kan følge historien uden lyd, og dato og sted står i bunden af billedet hele vejen igennem.',
     rolle: 'Jeg medvirkede selv, klippede videoen og skrev opslaget på dansk og engelsk.'
+  },
+  {
+    id: 'segway',
+    titel: 'Segway Hvide Sande',
+    kategori: 'Grafisk design',
+    kort: 'Fra den første tur på stranden til en anmeldelse på Tripadvisor. To kort på tre sprog.',
+    billede: 'billeder/segway-tur-da.webp',
+    alt: 'Guidede Segway-ture på dansk',
+    format: 'kort',
+    serie: [
+      ['billeder/segway-tak-da.webp', 'Tak for turen på dansk'],
+      ['billeder/segway-tur-de.webp', 'Guidede Segway-ture på tysk'],
+      ['billeder/segway-tak-de.webp', 'Tak for turen på tysk'],
+      ['billeder/segway-tur-en.webp', 'Guidede Segway-ture på engelsk'],
+      ['billeder/segway-tak-en.webp', 'Tak for turen på engelsk']
+    ],
+    fag: ['Layout', 'Billedbehandling', 'QR-koder'],
+    opgave: 'Før turen vil gæsterne vide, hvor de kan køre, hvilke sprog guiden taler, og hvor lang tid turen tager. Efter turen skal det være nemt at give en anmeldelse.',
+    loesning: 'Jeg lod en bølge skille strandbilledet fra de praktiske oplysninger. Ikonerne går igen på tværs af sprog, og QR-koden på takkekortet leder gæsten til Tripadvisor.',
+    rolle: 'Jeg lavede layout, billedkomposition og de seks versioner på dansk, tysk og engelsk.'
   },
   {
     id: 'copenhagen-bowl',
     titel: 'Copenhagen Bowl',
-    kategori: 'Event',
-    kort: 'Kommunikation på tværs af sociale medier og turneringens hjemmeside.',
-    illustration: 'bowl',
-    billede: '',
-    fag: ['Sociale medier', 'Web', 'Eventkommunikation'],
-    opgave: 'Når spillere og hold samles til en international turnering, er der både praktiske spørgsmål og forventninger til oplevelsen på banen.',
-    loesning: 'Jeg arbejder med samspillet mellem hjemmesiden og de sociale medier. På hjemmesiden kan deltagerne finde information igen. På sociale medier kan jeg fortælle om holdene og vise glimt fra turneringen.',
-    rolle: 'Jeg har ansvar for sociale medier og web i det frivillige team bag Copenhagen Bowl.'
+    kategori: 'SoMe',
+    kort: 'Instagram-grafik til de internationale hold ved Copenhagen Bowl 2026.',
+    billede: 'billeder/bowl-elite.webp',
+    alt: 'Deltagende hold i Elite',
+    format: 'opslag',
+    serie: [
+      ['billeder/bowl-competitive.webp', 'Deltagende hold i Competitive'],
+      ['billeder/bowl-puljer.webp', 'Competitive · pulje A til D'],
+      ['billeder/bowl-leisure.webp', 'Leisure · pulje D til F']
+    ],
+    fag: ['Instagram', 'Grafisk design', 'Turnering'],
+    opgave: 'Med 110 hold til Copenhagen Bowl skulle deltagerne hurtigt kunne finde deres eget hold og se, hvem de skulle møde.',
+    loesning: 'Jeg delte opslagene op efter division. På holdlisterne viser flag, hvor holdene kommer fra. Da puljerne var klar, fik hver pulje sin egen boks, så man kan aflæse den på en telefon.',
+    rolle: 'Jeg står for turneringens sociale medier og har lavet grafikken til både holdpræsentationer og puljeinddeling.',
+    relateret: 'projekter.html#copenhagen-bowl',
+    henvisning: 'Se hjemmesiden og integrationen med SportApp'
+  },
+  {
+    id: 'em-paris',
+    titel: 'EM i flag football · Paris 2025',
+    kategori: 'SoMe',
+    kort: 'Til EM i Paris var jeg både spiller og SoMe-ansvarlig for kvindelandsholdet.',
+    illustration: 'paris',
+    fag: ['Landsholdet', 'SoMe', 'Eventdækning'],
+    opgave: 'Hvordan giver man dem derhjemme en fornemmelse af at være med til EM, når de ikke selv står på sidelinjen?',
+    loesning: 'Jeg delte oplevelser fra slutrunden set med en spillers øjne. På den måde kunne de derhjemme følge både kampene og livet på holdet mellem kampene.',
+    rolle: 'Jeg stod for kvindelandsholdets sociale medier under EM i Paris i 2025 og spillede selv med for Danmark.'
   },
   {
     id: 'huset-live',
@@ -101,13 +159,19 @@ const cases = [
   }
 ];
 
-// Tilføj dine fotos her. Slet demo-felterne på de fotos, du selv har taget.
-// Det første billede bruges også på forsiden. Kategorierne dannes automatisk.
+// Første foto bruges også på forsiden. Kategorierne dannes automatisk.
 const fotos = [
-  { id: 'strandportraet', fil: 'billeder/demo-portraet.webp', kategori: 'Portræt', alt: 'Sort-hvidt portræt i vinden ved havet', demo: true },
-  { id: 'kamp', fil: 'billeder/demo-loeb.webp', kategori: 'Sport', alt: 'Flag football-spiller i løb med bolden', demo: true },
-  { id: 'klitter', fil: 'billeder/demo-kyst.webp', kategori: 'Natur', alt: 'En sti gennem klitterne i aftenlys', demo: true },
-  { id: 'hold', fil: 'billeder/demo-hold.webp', kategori: 'Sport', alt: 'Spillere i røde trøjer samlet før kampstart', demo: true },
-  { id: 'mode', fil: 'billeder/demo-mode.webp', kategori: 'Portræt', alt: 'Mand i lys skjorte i skarpt sollys', demo: true },
-  { id: 'detalje', fil: 'billeder/demo-bold.webp', kategori: 'Sport', alt: 'En hånd om en amerikansk fodbold i sort-hvid', demo: true }
+  { id: 'flag', fil: 'billeder/flag.webp', kategori: 'Sport', alt: 'En spiller løfter bolden, mens en forsvarer griber efter flaget' },
+  { id: 'smil', fil: 'billeder/smil.webp', kategori: 'Portræt', alt: 'Et smil over skulderen i lyset fra vinduet' },
+  { id: 'strandloeb', fil: 'billeder/strandloeb.webp', kategori: 'Dyr', alt: 'En hvid hund i fuldt løb langs vandkanten' },
+  { id: 'sparring', fil: 'billeder/sparring.webp', kategori: 'Sport', alt: 'To udøvere træner spark og parader på måtten' },
+  { id: 'klitter', fil: 'billeder/klitter.webp', kategori: 'Portræt', alt: 'To børn og en hund i modlys i klitterne' },
+  { id: 'raptors', fil: 'billeder/raptors.webp', kategori: 'Sport', alt: 'En quarterback i nissehue gør klar til at kaste' },
+  { id: 'kram', fil: 'billeder/kram.webp', kategori: 'Portræt', alt: 'Et tæt kram foran den mørke baggrund' },
+  { id: 'hvalp-i-graes', fil: 'billeder/hvalp-i-graes.webp', kategori: 'Dyr', alt: 'En hvid hvalp står med spidsede ører i græsset' },
+  { id: 'haekloeb', fil: 'billeder/haekloeb.webp', kategori: 'Sport', alt: 'En løber i lyserødt springer over en hæk' },
+  { id: 'fokus', fil: 'billeder/fokus.webp', kategori: 'Portræt', alt: 'Koncentration under en pause i kampsportstræningen' },
+  { id: 'strandtur', fil: 'billeder/strandtur.webp', kategori: 'Portræt', alt: 'To børn og en hund ved havet med vindmøller i baggrunden' },
+  { id: 'forsvar', fil: 'billeder/forsvar.webp', kategori: 'Sport', alt: 'En forsvarsspiller springer op for at blokere et kast' },
+  { id: 'hvalp', fil: 'billeder/hvalp.webp', kategori: 'Dyr', alt: 'En hvalp hviler i aftensolen med bolden bag sig' }
 ];
