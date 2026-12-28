@@ -45,9 +45,15 @@ for (const [type, liste] of Object.entries(data)) {
         assert(i.billede && i.mobil && i.alt && i.billede !== i.mobil, 'Tjek computer- og mobilbillede i ' + i.id);
         tjekFil(i.mobil);
       }
-      if (i.billede) tjekFil(i.billede);
+      if (i.kategori === 'Video') {
+        assert(i.film?.length && new Set(i.film.map(k=>k.video)).size === i.film.length, 'Manglende eller gentaget video i ' + i.id);
+        for (const k of i.film) {
+          assert(k.titel?.trim() && k.alt?.trim() && /^\d+:[0-5]\d$/.test(k.tid), 'Tjek videotekst og tid i ' + i.id);
+          tjekFil(k.video);
+          tjekFil(k.billede);
+        }
+      } else if (i.billede) tjekFil(i.billede);
       else assert(['lager','mobil','live'].includes(i.illustration), 'Ukendt illustration i ' + i.id);
-      if (i.video) tjekFil(i.video);
       for (const [fil, alt] of i.serie || []) {
         assert(alt?.trim(), 'Mangler billedtekst i ' + i.id);
         tjekFil(fil);

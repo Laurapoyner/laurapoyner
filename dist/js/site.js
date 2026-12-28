@@ -92,13 +92,13 @@ $('#kopier').addEventListener('click', async () => {
 });
 
 // Samme portræt på forsiden og i afspilleren. Teksten forbliver skarp i alle størrelser.
-function videoforside(item) {
+function videoforside(item, titel = item.titel, tid = item.tid) {
   return `<span class="film">
     <img src="${tekst(item.billede)}" alt="${tekst(item.alt)}">
     <span class="film-tekst">
       <span class="film-sport">Flag football</span>
-      <strong>Fra nybegynder<br>til landsholdet</strong>
-      <span class="play"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4v16l13-8z"/></svg>0:38</span>
+      <strong>${tekst(titel)}</strong>
+      <span class="play"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4v16l13-8z"/></svg>${tekst(tid)}</span>
     </span>
   </span>`;
 }
@@ -119,7 +119,9 @@ function enheder(item, aabn = false) {
 // Illustrationerne er små, statiske eksempler. De viser ingen interne butikstal.
 function motiv(item) {
   if (item.fil) return `<img loading="lazy" class="photo" src="${tekst(item.fil)}" alt="${tekst(item.alt)}">`;
-  if (item.video) return videoforside(item);
+  if (item.film) return item.film.length === 1
+    ? videoforside(item.film[0])
+    : videoforside(item.film[0], item.titel.split(' · ')[0], `${item.film.length} videoer`);
   if (item.mobil) return enheder(item);
   if (item.billede) {
     const billeder = [item.billede, ...(item.serie || []).slice(0,2).map(([fil])=>fil)];
@@ -192,16 +194,34 @@ function startOversigt() {
     </a>`).join('');
   }
 
+  function afspiller(klip) {
+    return `<video hidden controls playsinline preload="none" aria-label="${tekst(klip.titel)}" src="${tekst(klip.video)}"></video>
+      <button class="afspil" type="button" aria-label="Afspil video · ${tekst(klip.titel)}">${videoforside(klip)}</button>`;
+  }
+
+  function filmnavn(film,n) {
+    return `${n+1} af ${film.length} · ${film[n].titel}`;
+  }
+
   function caseMedie(item) {
     if (item.mobil) return `<div class="media web-par">${enheder(item, true)}</div>
       <div class="web-links">
         <a href="${tekst(item.billede)}" target="_blank" rel="noopener">Computer ↗</a>
         <a href="${tekst(item.mobil)}" target="_blank" rel="noopener">Mobil ↗</a>
       </div>`;
-    if (item.video) return `<div class="film-player">
-      <video hidden controls playsinline preload="none" aria-label="${tekst(item.titel)}" src="${tekst(item.video)}"></video>
-      <button class="afspil" type="button" aria-label="Afspil video · ${tekst(item.titel)}">${videoforside(item)}</button>
-    </div>`;
+    if (item.film) {
+      const film = item.film;
+      const player = `<div class="film-player">${afspiller(film[0])}</div>`;
+      if (film.length === 1) return player;
+      return `<div class="filmserie">${player}
+        <div class="miniaturer" role="group" aria-label="Vælg video">
+          ${film.map((klip,n)=>`<button type="button" data-klip="${n}" aria-pressed="${n===0}" aria-label="Vælg video ${tekst(filmnavn(film,n))}">
+            <img src="${tekst(klip.billede)}" alt=""><span>${tekst(klip.tid)}</span>
+          </button>`).join('')}
+        </div>
+        <p class="grafiknavn" aria-live="polite">${tekst(filmnavn(film,0))}</p>
+      </div>`;
+    }
     if (!item.billede) return `<div class="media">${motiv(item)}</div><p class="example-caption">Designillustration</p>`;
     const fotoserie = [[item.billede, item.alt || item.titel], ...(item.serie || [])];
     return `<a class="original${item.format==='opslag'?' grafik':''}" href="${tekst(item.billede)}" target="_blank" rel="noopener">
@@ -232,8 +252,16 @@ function startOversigt() {
     }
     const knap = e.target.closest('.miniaturer button');
     if (!knap) return;
-    const billede = knap.querySelector('img');
     dialog.querySelectorAll('.miniaturer button').forEach(b=>b.setAttribute('aria-pressed', b===knap));
+    if (knap.hasAttribute('data-klip')) {
+      const film = synlige[index].film;
+      const n = Number(knap.dataset.klip);
+      dialog.querySelector('video').pause();
+      $('.film-player').innerHTML = afspiller(film[n]);
+      $('.grafiknavn').textContent = filmnavn(film,n);
+      return;
+    }
+    const billede = knap.querySelector('img');
     $('.original').href = billede.src;
     $('.original img').src = billede.src;
     $('.original img').alt = billede.alt;

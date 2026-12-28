@@ -216,7 +216,7 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
 .film-sport,.play{display:flex;align-items:center;font-size:3cqw;font-weight:bold}
 .film-sport{text-transform:uppercase;letter-spacing:.13em;gap:2cqw}
 .film-sport::before{content:"";width:6.4cqw;height:4.7cqw;background:linear-gradient(90deg,transparent 30%,white 30% 42%,transparent 42%),linear-gradient(#cf1736 42%,white 42% 58%,#cf1736 58%)}
-.film-tekst strong{display:block;margin:4cqw 0 6cqw;font-size:6.5cqw;letter-spacing:-.055em;line-height:1.04}
+.film-tekst strong{display:block;max-width:48cqw;text-wrap:balance;margin:4cqw 0 6cqw;font-size:6.5cqw;letter-spacing:-.055em;line-height:1.04}
 .play{gap:2cqw;font-size:3.6cqw;letter-spacing:.03em}
 .play svg{width:9cqw;padding:1.8cqw;border-radius:50%;background:var(--cream);color:#15213b}
 .kort{background:linear-gradient(120deg,#ece6dd,#c4b8aa)}
@@ -251,7 +251,12 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
 .afspil .film-tekst{top:auto;bottom:7%;transform:none;left:9%}
 .afspil .film-sport{font-size:4cqw;gap:3cqw}
 .afspil .film-sport::before{width:8cqw;height:6cqw}
-.afspil .film-tekst strong{font-size:10cqw;margin:4cqw 0 8cqw}
+.afspil .film-tekst strong{max-width:83cqw;font-size:10cqw;margin:4cqw 0 8cqw}
+.filmserie .film-player{max-width:29dvh}
+.filmserie .afspil .film-tekst strong{font-size:9cqw}
+.filmserie .miniaturer button{position:relative}
+.filmserie .miniaturer img{width:100%;max-height:4rem;object-fit:cover;object-position:50% 20%}
+.filmserie .miniaturer span{position:absolute;bottom:.22rem;right:.22rem;padding:.04rem .25rem;background:#0b1417e6;color:#fff;font-size:.73rem;border-radius:.2rem;font-variant-numeric:tabular-nums}
 .afspil .play{font-size:5.5cqw;gap:4cqw}
 .afspil .play svg{width:16cqw;padding:3cqw;transition:transform .2s ease}
 .afspil:hover .play svg,.afspil:focus-visible .play svg{transform:scale(1.1)}

@@ -30,7 +30,9 @@ Kopiér et objekt i `projekter` eller `cases` i samme fil. Ret titel og tekster,
 
 Brug et bredt skærmbillede i `billede` og et højformat i `mobil` til alle projekter i kategorien `Hjemmesider`. Udfyld `alt` med en kort beskrivelse af motivet. Se Copenhagen Bowl som eksempel. Begge visninger vises på projektkortet og kan åbnes i fuld størrelse inde i casen.
 
-For en serie skal du angive første grafik i `billede` med en beskrivelse i `alt`. Tilføj resten i `serie` som par af filsti og beskrivelse. Se Segway for brede kort og Copenhagen Bowl for lodrette opslag. Videoer ligger i `dist/video`. I talentcampen viser feltet `video` vej til en MP4-fil med H.264 og AAC, mens `billede` er et stillbillede uden undertekster. `videoforside()` i `dist/js/site.js` viser titel og varighed hen over billedet. Ret dem også, hvis du udskifter videoen.
+For en serie skal du angive første grafik i `billede` med en beskrivelse i `alt`. Tilføj resten i `serie` som par af filsti og beskrivelse. Se Segway for brede kort og Copenhagen Bowl for lodrette opslag.
+
+Til en videocase vælger du kategorien `Video` og udfylder listen `film`. Hvert klip har en `titel`, en varighed i `tid` (m:ss), en sti til `video` (MP4 med H.264 og AAC i `dist/video`) samt et `billede` uden undertekster med en beskrivelse i `alt`. Første klip leverer forsidebilledet. Ved flere klip vises en videovælger som i Rookie Day.
 
 Angiv felterne `link` og `linktekst` for at linke til en hjemmeside, en reel eller et opslag. Udelad dem ved interne projekter. Åbn casen og kopiér adressen for at dele den. Bevar eksisterende id’er, så tidligere delte links stadig virker.
 

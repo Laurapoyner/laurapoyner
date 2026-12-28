@@ -87,9 +87,9 @@ const cases = [
     titel: 'Fra nybegynder til landsholdet',
     kategori: 'Video',
     kort: 'Jeg filmede og klippede en reel om min egen vej til kvindelandsholdet i flag football.',
-    billede: 'billeder/landsholdet.webp',
-    video: 'video/talentcamp.mp4',
-    alt: 'Laura smiler i sin røde landsholdstrøje',
+    film: [
+      { titel: 'Fra nybegynder til landsholdet', tid: '0:38', video: 'video/talentcamp.mp4', billede: 'billeder/landsholdet.webp', alt: 'Laura smiler i sin røde landsholdstrøje' }
+    ],
     fag: ['Optagelse', 'Videoklipning', 'Instagram Reels'],
     opgave: 'Hvordan får man nogen til at møde op til en åben landsholdstræning i en sport, de aldrig har prøvet?',
     loesning: 'Jeg fortalte, hvor skeptisk jeg selv var, første gang nogen foreslog mig at prøve flag football. Jeg klippede min fortælling sammen med glimt fra træning og kamp, så nye spillere også kunne se, hvad de gik ind til.',
@@ -116,6 +116,22 @@ const cases = [
     rolle: 'Jeg designede opslagene i Canva og stod for kvindelandsholdets sociale medier under EM. Jeg spillede også selv med for Danmark.'
   },
   {
+    id: 'rookie-day',
+    titel: 'Rookie Day · Flag Football Danmark',
+    kategori: 'Video',
+    kort: 'Kan jeg komme alene? Skal jeg have spillet før? Jeg filmede, klippede og udgav fire videoer til Rookie Day for Flag Football Danmark.',
+    film: [
+      { titel: 'Man behøver ikke kende nogen', tid: '0:34', video: 'video/rookie-1.mp4', billede: 'billeder/rookie-1.webp', alt: 'En spiller springer op og griber bolden med begge hænder' },
+      { titel: 'Ingen erfaring nødvendig', tid: '0:29', video: 'video/rookie-2.mp4', billede: 'billeder/rookie-2.webp', alt: 'En spiller i en hvid Tigers-trøje fortæller om flag football' },
+      { titel: 'Sådan fungerer det', tid: '0:26', video: 'video/rookie-3.mp4', billede: 'billeder/rookie-3.webp', alt: 'Spillere i bevægelse på en flag football-bane set fra oven' },
+      { titel: 'Fællesskab og mix', tid: '0:28', video: 'video/rookie-4.mp4', billede: 'billeder/rookie-4.webp', alt: 'En spiller løber med bolden forbi to modspillere i rødt' }
+    ],
+    fag: ['Optagelse', 'Videoklipning', 'Udgivelse'],
+    opgave: 'Det kan være svært at møde op til sin første træning, især hvis man kommer alene. Til Rookie Day ville vi give nye spillere en idé om, hvem de ville møde, og hvad der skulle ske på banen.',
+    loesning: 'Jeg klippede spillernes egne fortællinger sammen med optagelser fra banen. I de første to videoer fortæller de om at starte uden at kende nogen eller have spillet før. De næste to viser, hvordan spillet fungerer, og hvordan det er at spille på et mixhold.',
+    rolle: 'Jeg stod selv for alle optagelserne, klippede alle fire videoer og udgav dem på Flag Football Danmarks sociale medier.'
+  },
+  {
     id: 'segway',
     titel: 'Segway Hvide Sande',
     kategori: 'Grafisk design',
@@ -139,19 +155,18 @@ const cases = [
     id: 'aarhus-tigers',
     titel: 'Aarhus Tigers Flag Football',
     kategori: 'SoMe',
-    kort: 'Fem opslag om rekruttering, kampdage og DM i klubbens grønne farver.',
-    billede: 'billeder/tigers-dm.webp',
-    alt: 'Optakt til DM i Valby',
+    kort: 'Fire opslag om kampdage, resultater og rekruttering i klubbens grønne farver.',
+    billede: 'billeder/tigers-gameweek.webp',
+    alt: 'Kampuge · modstandere og spilletider i Odense',
     format: 'opslag',
     serie: [
-      ['billeder/tigers-gameweek.webp', 'Kampuge · modstandere og spilletider i Odense'],
       ['billeder/tigers-trup.webp', 'Holdopstilling · 11. april'],
       ['billeder/tigers-resultat.webp', 'Resultater fra to kampe'],
       ['billeder/tigers-rekruttering.webp', 'Spillere søges til Copenhagen Bowl']
     ],
     fag: ['Canva', 'Sportsgrafik', 'Rekruttering'],
     opgave: 'Hvem er med på holdet, hvor spiller vi, og hvordan gik det? De spørgsmål går igen, hver gang Aarhus Tigers skal i kamp.',
-    loesning: 'Jeg brugte spillere i bevægelse og klubbens grønne farve som gennemgående elementer. På kampdagen er der plads til navne og spilletider. I optakten til DM lod jeg én spiller og den store overskrift fylde.',
+    loesning: 'Jeg lavede en serie skabeloner med klubbens grønne farve og billeder af spillerne i aktion. Før kampene fremhævede jeg modstandere, spilletider og holdopstilling. Bagefter fik resultaterne den største plads.',
     rolle: 'Jeg designede grafikken i Canva til Aarhus Tigers Flag Football. Jeg lavede også et opslag for at finde ekstra spillere til Copenhagen Bowl.'
   },
   {
