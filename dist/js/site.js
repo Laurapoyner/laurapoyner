@@ -177,7 +177,7 @@ const livesalg = {
   kort: 'Jeg var vært på Facebook Live og stod for teknikken bag salget i Sprii og Shopify.',
   format: 'livesalg',
   billede: 'billeder/huset-live-collage.webp',
-  alt: 'Collage med Laura som vært på Facebook Live og en denimnederdel med bestillingskoden “ja tak 177”',
+  alt: 'Laura viser tøj på Facebook Live. Ved siden af nederdelen med koden “ja tak 177” ses HUSETs svar om en udsolgt top og to seere, der skriver “Goodiebag”.',
   fag: ['Facebook Live', 'Værtsrolle', 'Sprii', 'Shopify'],
   opgave: 'Hvordan sidder blusen, og hvilken størrelse skal jeg vælge? Vi ville give kunderne derhjemme mulighed for at se tøjet i bevægelse og stille de samme spørgsmål som i butikken.',
   loesning: 'Jeg viste tøjet på Facebook Live og svarede på spørgsmål undervejs. For at bestille denimnederdelen på billedet kunne kunderne skrive “ja tak 177” og deres størrelse i kommentarfeltet. Efter udsendelsen delte vi en story om, at man stadig kunne bestille via optagelsen.',
@@ -263,7 +263,10 @@ function startOversigt() {
   }
 
   function caseMedie(item) {
-    if (item.format === 'livesalg') return `<div class="media livefoto">${motiv(item)}</div>`;
+    if (item.format === 'livesalg') return `<a href="${tekst(item.billede)}" target="_blank" rel="noopener" class="original" style="grid-template-columns: minmax(0, 1fr)">
+      <div class="media livefoto" style="width:100%">${motiv(item)}</div>
+      <span>Se livekommentarerne i større format ↗</span>
+    </a>`;
     if (item.format === 'annoncer') {
       const opslag = annonceeksempler([[item.billede, item.alt], ...item.serie]);
       return item.soegeeksempel ? opslag + soegeannonce(item.soegeeksempel) : opslag;
