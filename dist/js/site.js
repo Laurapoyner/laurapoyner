@@ -330,14 +330,9 @@ if ($('#udvalg')) {
 if (side === 'billeder') {
   const klip = cases.find(c => c.id === 'rookie-day')?.film[2];
   if (klip) {
-    const titel = $('.page-head h1');
-    const top = document.createElement('div');
-    top.className = 'foto-titel';
-    titel.before(top);
-    top.append(titel);
-    top.insertAdjacentHTML('beforeend', `<a class="button" href="#rookie-video" aria-label="Se video fra Rookie Day">
+    $('#foto-profil').insertAdjacentHTML('beforeend', `<a class="button" href="#rookie-video" aria-label="Videoeksempel fra Rookie Day">
       <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.4a1 1 0 0 1 1.5-.86l9.3 5.6a1 1 0 0 1 0 1.72l-9.3 5.6A1 1 0 0 1 3 13.6Z"/></svg>
-      Se video
+      Videoeksempel
     </a>`);
     $('.collection').insertAdjacentHTML('afterend', `<section class="foto-film wrap" id="rookie-video" aria-labelledby="film-titel">
       ${filmvisning(klip)}
