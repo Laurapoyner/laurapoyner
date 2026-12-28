@@ -165,6 +165,7 @@ strandvideo();
 const mobilfoto = item => webfilm.has(item.id) ? `billeder/${item.id}-mobil-hel.webp` : item.mobil;
 const touchVisning = matchMedia('(hover: none) and (pointer: coarse)');
 let iFokus, vent, ramme;
+const eksempler = '.item .med-webfilm, .feature .med-webfilm, .feature .med-glimt';
 
 // På touch får kun det projekt, man dvæler ved, en lydløs forhåndsvisning.
 function opdaterFokus() {
@@ -173,11 +174,12 @@ function opdaterFokus() {
   if (touchVisning.matches && !mindreBevaegelse.matches && !document.hidden &&
       !document.querySelector('dialog[open]') && !navigator.connection?.saveData) {
     let afstand = innerHeight * .28;
-    for (const par of document.querySelectorAll('.item .med-webfilm, .feature .med-webfilm')) {
-      const {top, bottom, height} = par.getBoundingClientRect();
+    for (const par of document.querySelectorAll(eksempler)) {
+      const {top, bottom, height} = par.closest('.media').getBoundingClientRect();
       const synlig = Math.min(innerHeight, bottom) - Math.max(0, top);
       const fraMidten = Math.abs((top + bottom - innerHeight) / 2);
-      if (height && synlig >= Math.min(height, innerHeight) * .65 && fraMidten < afstand) {
+      if (height && synlig >= Math.min(height, innerHeight) * .65 &&
+          (fraMidten < afstand || (valgt && fraMidten === afstand && par === iFokus))) {
         valgt = par;
         afstand = fraMidten;
       }
@@ -185,11 +187,11 @@ function opdaterFokus() {
   }
   if (iFokus === valgt) return;
   clearTimeout(vent);
-  iFokus?.dispatchEvent(new Event('stop-webfilm'));
+  iFokus?.dispatchEvent(new Event('stop-eksempel'));
   iFokus = valgt;
   if (valgt) vent = setTimeout(() => {
     if (valgt.isConnected && !document.hidden && !document.querySelector('dialog[open]')) {
-      valgt.dispatchEvent(new Event('start-webfilm'));
+      valgt.dispatchEvent(new Event('start-eksempel'));
     }
   }, 250);
 }
@@ -201,6 +203,30 @@ if ($('#udvalg') || side === 'projekter') {
   window.addEventListener('resize', planlaegFokus);
   window.addEventListener('pageshow', planlaegFokus);
   touchVisning.addEventListener('change', planlaegFokus);
+}
+
+// På en tablet kan alle tre felter ligge på samme række. Vis ét ad gangen.
+function naesteEksempel(felt) {
+  const kort = felt.closest('.feature');
+  if (!touchVisning.matches || !kort || iFokus !== felt) return;
+  const naeste = kort.nextElementSibling?.querySelector('.med-glimt');
+  if (!naeste || naeste.closest('.feature').offsetTop !== kort.offsetTop) return;
+  vent = setTimeout(() => {
+    if (iFokus === felt && !document.hidden && !document.querySelector('dialog[open]')) {
+      iFokus = naeste;
+      naeste.dispatchEvent(new Event('start-eksempel'));
+    }
+  }, 650);
+}
+
+function bindEksempel(motiv, start, stop) {
+  const kort = motiv.closest('.item, .feature');
+  kort.onpointerenter = e => {
+    if (e.pointerType === 'mouse' && !touchVisning.matches && !mindreBevaegelse.matches &&
+        !navigator.connection?.saveData && !document.hidden && !document.querySelector('dialog[open]')) start();
+  };
+  kort.onpointerleave = () => { if (!touchVisning.matches) stop(); };
+  motiv.addEventListener('start-eksempel', start);
 }
 
 // Hent først optagelserne, når nogen vil se dem.
@@ -245,7 +271,7 @@ function bindWebfilm(rod) {
       v.onended = () => {
         if (!v.ended || !par.classList.contains('spiller')) return;
         if (i === 1 && (!knap || forside) && touchVisning.matches) {
-          skift = setTimeout(stop, 900);
+          skift = setTimeout(() => { stop(); naesteEksempel(par); }, 900);
           return;
         }
         aktiv = 1 - i;
@@ -263,24 +289,20 @@ function bindWebfilm(rod) {
       };
     }
     if (!knap || forside) {
-      felt.onpointerenter = e => {
-        if (e.pointerType === 'mouse' && !valgtManuelt && !touchVisning.matches && !mindreBevaegelse.matches) start();
-      };
-      felt.onpointerleave = () => { if (!valgtManuelt && !touchVisning.matches) stop(); };
-      par.addEventListener('start-webfilm', () => { if (!valgtManuelt) start(); });
+      bindEksempel(par, () => { if (!valgtManuelt) start(); }, () => { if (!valgtManuelt) stop(); });
     }
-    par.addEventListener('stop-webfilm', stop);
+    par.addEventListener('stop-eksempel', stop);
   });
   planlaegFokus();
 }
 
-function stopWebfilm() {
+function stopEksempler() {
   clearTimeout(vent);
   iFokus = null;
-  document.querySelectorAll('.med-webfilm').forEach(par => par.dispatchEvent(new Event('stop-webfilm')));
+  document.querySelectorAll('.med-webfilm, .med-glimt').forEach(par => par.dispatchEvent(new Event('stop-eksempel')));
 }
-document.addEventListener('visibilitychange', () => document.hidden ? stopWebfilm() : planlaegFokus());
-mindreBevaegelse.addEventListener('change', () => { stopWebfilm(); planlaegFokus(); });
+document.addEventListener('visibilitychange', () => document.hidden ? stopEksempler() : planlaegFokus());
+mindreBevaegelse.addEventListener('change', () => { stopEksempler(); planlaegFokus(); });
 
 // Samme skærmbilleder i oversigten og i casen. Kun i casen er de selvstændige links.
 function enheder(item, aabn = false) {
@@ -350,6 +372,61 @@ function filmvisning(klip) {
     aria-label="${tekst(klip.titel)}" src="${tekst(klip.video)}"></video>`;
 }
 
+// Selve afspilleren er uafhængig af det korte, lydløse klip på forsiden.
+function bindFilmglimt(felt) {
+  felt.classList.add('med-glimt');
+  felt.insertAdjacentHTML('beforeend', '<video class="glimt" muted playsinline preload="none" aria-hidden="true"></video>');
+  const klip = felt.querySelector('.glimt');
+  function start() {
+    if (!klip.src) klip.src = 'video/talentcamp-glimt.mp4';
+    klip.currentTime = 0;
+    klip.muted = true;
+    klip.play().catch(() => {}); // Behold forsiden, hvis automatisk afspilning er slået fra.
+  }
+  function stop() {
+    klip.pause();
+    klip.classList.remove('vis');
+  }
+  klip.onplaying = () => { if (!klip.paused) klip.classList.add('vis'); };
+  klip.onended = () => { stop(); naesteEksempel(felt); };
+  bindEksempel(felt, start, stop);
+  felt.addEventListener('stop-eksempel', stop);
+}
+
+function bindFotoglimt(felt) {
+  felt.classList.add('med-glimt');
+  const serie = ['spillerportraet', 'strandloeb'].map(id => fotos.find(f => f.id === id)).filter(Boolean).map(foto => {
+    const img = new Image();
+    img.className = 'glimt ' + foto.id;
+    img.alt = '';
+    img.dataset.fil = foto.fil;
+    felt.append(img);
+    return img;
+  });
+  let skift;
+  function stop() {
+    clearTimeout(skift);
+    serie.forEach(img => {
+      img.onload = null;
+      img.classList.remove('vis');
+    });
+  }
+  function vis(n) {
+    const img = serie[n];
+    if (!img) return stop();
+    function klar() {
+      img.classList.add('vis');
+      skift = setTimeout(() => vis(n + 1), 2100);
+    }
+    if (img.complete && img.naturalWidth) return klar();
+    img.onload = klar;
+    img.onerror = stop;
+    img.src = img.dataset.fil;
+  }
+  bindEksempel(felt, () => vis(0), stop);
+  felt.addEventListener('stop-eksempel', stop);
+}
+
 if ($('#udvalg')) {
   const reel = cases.find(c => c.id === 'talentcamp');
   const felter = [
@@ -364,7 +441,10 @@ if ($('#udvalg')) {
       <p>${beskrivelse}</p>
     </article>`).join('');
   bindWebfilm($('#udvalg'));
+  const foto = $('#udvalg .photo');
+  if (foto) bindFotoglimt(foto.parentElement);
   if (reel) {
+    bindFilmglimt($('#udvalg .film').parentElement);
     const dialog = document.createElement('dialog');
     dialog.className = 'forside-film';
     dialog.setAttribute('aria-label', reel.titel);
@@ -374,7 +454,7 @@ if ($('#udvalg')) {
     document.body.append(dialog);
     const film = dialog.querySelector('video');
     $('#udvalg .film + button').onclick = () => {
-      stopWebfilm();
+      stopEksempler();
       dialog.showModal();
       film.play().catch(() => {});
     };
@@ -464,7 +544,7 @@ function startOversigt() {
   });
 
   function filtrer(kategori) {
-    stopWebfilm();
+    stopEksempler();
     document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed', b.textContent===kategori));
     synlige = liste.filter(i=>kategori==='Alle' || kategorierFor(i).includes(kategori));
     const antal = synlige.length;
@@ -590,13 +670,13 @@ function startOversigt() {
     $('.grafiknavn').textContent = billede.alt;
   });
   dialog.addEventListener('close', ()=>{
-    stopWebfilm();
+    stopEksempler();
     dialog.querySelector('video')?.pause();
     planlaegFokus();
   });
 
   function vis(n) {
-    stopWebfilm();
+    stopEksempler();
     dialog.querySelector('video')?.pause();
     index = (n+synlige.length)%synlige.length;
     const item = synlige[index];
