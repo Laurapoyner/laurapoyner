@@ -106,29 +106,68 @@ function videoforside(item, titel = item.titel, tid = item.tid) {
 const webfilm = new Set(['huset', 'west-coast-combat']);
 const mindreBevaegelse = matchMedia('(prefers-reduced-motion: reduce)');
 const mobilfoto = item => webfilm.has(item.id) ? `billeder/${item.id}-mobil-hel.webp` : item.mobil;
+const touchVisning = matchMedia('(hover: none) and (pointer: coarse)');
+let iFokus, vent, ramme;
+
+// På touch får kun det projekt, man dvæler ved, en lydløs forhåndsvisning.
+function opdaterFokus() {
+  ramme = 0;
+  let valgt = null;
+  if (touchVisning.matches && !mindreBevaegelse.matches && !document.hidden &&
+      !document.querySelector('dialog[open]') && !navigator.connection?.saveData) {
+    let afstand = innerHeight * .28;
+    for (const par of document.querySelectorAll('.item .med-webfilm, .feature .med-webfilm')) {
+      const {top, bottom, height} = par.getBoundingClientRect();
+      const synlig = Math.min(innerHeight, bottom) - Math.max(0, top);
+      const fraMidten = Math.abs((top + bottom - innerHeight) / 2);
+      if (height && synlig >= Math.min(height, innerHeight) * .65 && fraMidten < afstand) {
+        valgt = par;
+        afstand = fraMidten;
+      }
+    }
+  }
+  if (iFokus === valgt) return;
+  clearTimeout(vent);
+  iFokus?.dispatchEvent(new Event('stop-webfilm'));
+  iFokus = valgt;
+  if (valgt) vent = setTimeout(() => {
+    if (valgt.isConnected && !document.hidden && !document.querySelector('dialog[open]')) {
+      valgt.dispatchEvent(new Event('start-webfilm'));
+    }
+  }, 250);
+}
+function planlaegFokus() {
+  if (!ramme) ramme = requestAnimationFrame(opdaterFokus);
+}
+if ($('#udvalg') || side === 'projekter') {
+  window.addEventListener('scroll', () => { if (touchVisning.matches) planlaegFokus(); }, {passive:true});
+  window.addEventListener('resize', planlaegFokus);
+  window.addEventListener('pageshow', planlaegFokus);
+  touchVisning.addEventListener('change', planlaegFokus);
+}
 
 // Hent først optagelserne, når nogen vil se dem.
 function bindWebfilm(rod) {
   rod.querySelectorAll('.med-webfilm').forEach(par => {
     const felt = par.closest('.item, .feature, .web-par');
-    const knap = felt.parentElement.querySelector('.vis-webfilm');
+    const knap = felt.querySelector('.vis-webfilm');
     const videoer = [...par.querySelectorAll('video')];
-    let manuelt = false;
+    let aktiv = 0;
     let skift;
     function stop() {
-      manuelt = false;
+      aktiv = 0;
       clearTimeout(skift);
       par.classList.remove('spiller');
       videoer.forEach(v => {
         v.pause();
         v.classList.remove('klar');
       });
-      if (knap) knap.textContent = '▶ Se video';
+      knap?.setAttribute('aria-label', 'Afspil video');
     }
     function afspil(v) {
       if (!v.src) v.src = v.dataset.fil;
       v.muted = true;
-      v.currentTime = 0;
+      if (v.ended) v.currentTime = 0;
       v.play().catch(err => {
         if (err.name !== 'AbortError') stop();
       });
@@ -136,34 +175,50 @@ function bindWebfilm(rod) {
     function start() {
       if (par.classList.contains('spiller')) return;
       par.classList.add('spiller');
-      if (knap) knap.textContent = '■ Stop video';
-      afspil(videoer[0]);
+      knap?.setAttribute('aria-label', 'Sæt video på pause');
+      if (!knap) videoer.forEach(v => { if (v.src) v.currentTime = 0; });
+      afspil(videoer[aktiv]);
     }
     // Hold sidste billede stille, mens den anden skærm spiller.
     videoer.forEach((v, i) => {
       v.onplaying = () => { if (!v.paused) v.classList.add('klar'); };
       v.onended = () => {
         if (!v.ended || !par.classList.contains('spiller')) return;
-        skift = setTimeout(() => afspil(videoer[1 - i]), i === 0 ? 350 : 900);
+        if (i === 1 && !knap && touchVisning.matches) {
+          skift = setTimeout(stop, 900);
+          return;
+        }
+        aktiv = 1 - i;
+        skift = setTimeout(() => afspil(videoer[aktiv]), i === 0 ? 350 : 900);
       };
     });
-    felt.onpointerenter = e => {
-      if (e.pointerType === 'mouse' && !mindreBevaegelse.matches) start();
-    };
-    felt.onpointerleave = () => { if (!manuelt) stop(); };
-    if (knap) knap.onclick = () => {
-      if (par.classList.contains('spiller')) stop();
-      else { manuelt = true; start(); }
-    };
+    if (knap) {
+      knap.onclick = () => {
+        if (!par.classList.contains('spiller')) return start();
+        clearTimeout(skift);
+        videoer.forEach(v => v.pause());
+        par.classList.remove('spiller');
+        knap.setAttribute('aria-label', 'Fortsæt video');
+      };
+    } else {
+      felt.onpointerenter = e => {
+        if (e.pointerType === 'mouse' && !touchVisning.matches && !mindreBevaegelse.matches) start();
+      };
+      felt.onpointerleave = () => { if (!touchVisning.matches) stop(); };
+      par.addEventListener('start-webfilm', start);
+    }
     par.addEventListener('stop-webfilm', stop);
   });
+  planlaegFokus();
 }
 
 function stopWebfilm() {
-  document.querySelectorAll('.med-webfilm.spiller').forEach(par => par.dispatchEvent(new Event('stop-webfilm')));
+  clearTimeout(vent);
+  iFokus = null;
+  document.querySelectorAll('.med-webfilm').forEach(par => par.dispatchEvent(new Event('stop-webfilm')));
 }
-document.addEventListener('visibilitychange', () => { if (document.hidden) stopWebfilm(); });
-mindreBevaegelse.addEventListener('change', stopWebfilm);
+document.addEventListener('visibilitychange', () => document.hidden ? stopWebfilm() : planlaegFokus());
+mindreBevaegelse.addEventListener('change', () => { stopWebfilm(); planlaegFokus(); });
 
 // Samme skærmbilleder i oversigten og i casen. Kun i casen er de selvstændige links.
 function enheder(item, aabn = false) {
@@ -332,9 +387,15 @@ function startOversigt() {
   }
 
   function webVisning(item) {
-    return `<div class="media web-par">${enheder(item, true)}</div>
+    return `<div class="media web-par">${enheder(item, true)}
+        ${webfilm.has(item.id) ? `<button type="button" class="vis-webfilm" aria-label="Afspil video">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M6 4.9a1.6 1.6 0 0 1 2.4-1.4l12 7.1a1.6 1.6 0 0 1 0 2.8l-12 7.1A1.6 1.6 0 0 1 6 19.1Z"/>
+            <path d="M5 5a2 2 0 0 1 5 0v14a2 2 0 0 1-5 0ZM14 5a2 2 0 0 1 5 0v14a2 2 0 0 1-5 0Z"/>
+          </svg>
+        </button>` : ''}
+      </div>
       <div class="web-links">
-        ${webfilm.has(item.id) ? '<button type="button" class="vis-webfilm">▶ Se video</button>' : ''}
         <a href="${tekst(item.billede)}" target="_blank" rel="noopener">Computer ↗</a>
         <a href="${tekst(mobilfoto(item))}" target="_blank" rel="noopener">Mobil ↗</a>
       </div>`;
@@ -415,6 +476,7 @@ function startOversigt() {
   dialog.addEventListener('close', ()=>{
     stopWebfilm();
     dialog.querySelector('video')?.pause();
+    planlaegFokus();
   });
 
   function vis(n) {
