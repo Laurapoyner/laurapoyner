@@ -1,0 +1,51 @@
+// Kør fra projektets rod med Node.js. Ingen eksterne pakker.
+import { readFileSync, statSync } from 'node:fs';
+import { resolve, dirname, sep } from 'node:path';
+import { Script, runInNewContext } from 'node:vm';
+import assert from 'node:assert/strict';
+
+const rod = resolve('dist');
+const laes = sti => readFileSync(resolve(rod, sti), 'utf8');
+const filer = new Set();
+
+function tjekFil(sti, fra = rod) {
+  const fil = resolve(fra, sti);
+  assert(fil.startsWith(rod + sep), 'Fil uden for dist: ' + sti);
+  const info = statSync(fil, {throwIfNoEntry:false});
+  assert(info?.isFile() && info.size > 0, 'Mangler fil: ' + sti);
+  filer.add(fil);
+}
+for (const side of ['index', 'projekter', 'some-cases', 'billeder', 'om-mig']) {
+  const html = laes(side + '.html');
+  assert.equal((html.match(/<h1>/g) ?? []).length, 1, 'Kontrollér overskriften i ' + side);
+  for (const [,url] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
+    if (!/^(?:#|https:|mailto:)/.test(url)) tjekFil(url.split('#')[0]);
+  }
+}
+for (const [,sti] of laes('css/stil.css').matchAll(/url\(["']?([^)"']+)["']?\)/g)) {
+  tjekFil(sti, dirname(resolve(rod,'css/stil.css')));
+}
+new Script(laes('js/site.js'));
+const data = runInNewContext(laes('js/indhold.js') + '\n;({projekter, cases, fotos})', {}, {timeout: 1000});
+for (const [type, liste] of Object.entries(data)) {
+  const ids = new Set(['top','kontakt','indhold','oversigt','menu']);
+  for (const i of liste) {
+    assert(typeof i.id === 'string' && /^[a-z0-9-]+$/.test(i.id) && !ids.has(i.id), 'Ugyldigt eller gentaget id: ' + i.id);
+    ids.add(i.id);
+    assert(i.kategori?.trim(), 'Mangler kategori i ' + i.id);
+    if (type === 'fotos') {
+      assert(i.alt?.trim(), 'Mangler billedtekst i ' + i.id);
+      tjekFil(i.fil);
+    } else {
+      for (const felt of ['titel','opgave','loesning','rolle','kort']) {
+        assert(i[felt]?.trim(), 'Mangler ' + felt + ' i ' + i.id);
+      }
+      assert(Array.isArray(i.fag), 'Mangler fag i ' + i.id);
+      if (i.billede) tjekFil(i.billede);
+      else assert(['web','reel','lager','mobil','playbook','live','bowl'].includes(i.illustration), 'Ukendt illustration i ' + i.id);
+      if (i.link) assert.equal(new URL(i.link).protocol, 'https:', 'Brug HTTPS i ' + i.id);
+    }
+  }
+  console.log(type, liste.length);
+}
+console.log('5 sider kontrolleret. Alle ' + filer.size + ' lokale filreferencer virker.');

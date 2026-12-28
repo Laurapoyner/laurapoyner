@@ -1,0 +1,251 @@
+'use strict';
+
+const $ = selector => document.querySelector(selector);
+const side = document.body.dataset.side;
+const menu = [
+  ['forside', 'Forside', 'index.html'],
+  ['projekter', 'Projekter', 'projekter.html'],
+  ['some-cases', 'SoMe-cases', 'some-cases.html'],
+  ['billeder', 'Billeder', 'billeder.html'],
+  ['om', 'Om mig', 'om-mig.html']
+];
+
+const tegn = {
+  mail: '<rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/>',
+  instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.25"/><circle cx="17.5" cy="6.5" r=".65" fill="currentColor"/>',
+  web: '<path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/>',
+  foto: '<rect x="2" y="6" width="20" height="15" rx="3"/><path d="m7 6 2-3h6l2 3"/><circle cx="12" cy="13" r="4"/>',
+  video: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18M8 3l3 6m3-6 3 6m-7 3v6l5-3z"/>',
+  del: '<rect x="7" y="7" width="13.5" height="14" rx="2.5"/><path d="M4 16h-.5A1.5 1.5 0 0 1 2 14.5v-10A1.5 1.5 0 0 1 3.5 3H14a1.5 1.5 0 0 1 1.5 1.5"/>',
+  luk: '<path d="M5 5l14 14M19 5 5 19"/>',
+  menu: '<path d="M2 5h20M2 12h20M2 19h20"/>',
+  sted: '<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>'
+};
+function ikon(name) {
+  return `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${tegn[name]}</svg>`;
+}
+function tekst(s) {
+  return String(s ?? '').replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+}
+const instagram = (navn, stil='textlink') => `<a class="${stil}" href="https://www.instagram.com/${navn}/" target="_blank" rel="noopener noreferrer">${ikon('instagram')}@${navn}</a>`;
+
+$('#top').innerHTML = `<div class="wrap bar">
+  <a class="brand" href="index.html" aria-label="Laura Poyner – Forside"><img width="94" height="64" src="ikoner/lp.svg" alt="LP"></a>
+  <nav aria-label="Hovedmenu" id="menu">${menu.map(([key,label,link]) =>
+    `<a href="${link}" ${key===side?'aria-current="page"':''}>${label}</a>`).join('')}</nav>
+  <a class="button contact" href="#kontakt">${ikon('mail')}Kontakt</a>
+  <button type="button" class="menu-toggle" aria-label="Åbn menu" aria-controls="menu" aria-expanded="false">${ikon('menu')}</button>
+</div>`;
+
+$('#kontakt').innerHTML = `<div class="wrap">
+    <div class="contact-grid">
+      <div>
+        <h2>Kontakt</h2>
+        <p>Har du et projekt i tankerne eller lyst til at mødes over en kop kaffe?</p>
+      </div>
+      <div class="contact-right">
+        <a class="email" href="mailto:${kontakt.email}">${kontakt.email}</a>
+        <button type="button" id="kopier">${ikon('del')}<span aria-live="polite">Kopiér mailadresse</span></button>
+      </div>
+    </div>
+    <div class="colophon">
+      <span>© ${new Date().getFullYear()} Laura Poyner</span>
+      <span>${ikon('sted')}Hvide Sande, Danmark</span>
+      ${instagram(kontakt.foto,'footer-link')}
+      <a href="https://github.com/${kontakt.github}" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="#top">Til toppen</a>
+    </div>
+  </div>`;
+if ($('#foto-profil')) $('#foto-profil').innerHTML = instagram(kontakt.foto,'button');
+
+const menuKnap = $('.menu-toggle');
+function visMenu(open) {
+  menuKnap.setAttribute('aria-expanded', open);
+  menuKnap.setAttribute('aria-label', open?'Luk menu':'Åbn menu');
+  menuKnap.innerHTML = ikon(open?'luk':'menu');
+  $('#menu').classList.toggle('open', open);
+}
+menuKnap.addEventListener('click', () => visMenu(!$('#menu').classList.contains('open')));
+document.addEventListener('click', e => {
+  if ($('#menu').classList.contains('open') && !menuKnap.contains(e.target) && !e.composedPath().includes(menuKnap)) visMenu(false);
+});
+document.addEventListener('keydown', e => {
+  if (e.key==='Escape' && $('#menu').classList.contains('open')) {
+    visMenu(false);
+    menuKnap.focus();
+  }
+});
+$('#kopier').addEventListener('click', async () => {
+  const label = $('#kopier span');
+  try {
+    await navigator.clipboard.writeText(kontakt.email);
+    label.textContent = 'Mailadresse kopieret';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents($('.email'));
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    label.textContent = 'Adressen er markeret. Vælg Kopiér.';
+  }
+  window.setTimeout(() => { label.textContent='Kopiér mailadresse'; }, 3500);
+});
+
+// Illustrationerne er små, statiske eksempler. De viser ingen interne butikstal.
+function motiv(item) {
+  if (item.fil || item.billede) {
+    return `<img loading="lazy" class="photo" src="${tekst(item.fil||item.billede)}" alt="${tekst(item.alt||item.titel)}">`;
+  }
+  const shop = `<div class="shop-head"><b>HUSET</b><span>DAME &nbsp; HERRE &nbsp; BRANDS</span><i></i></div>
+    <div class="fashion"><div><small>MEN & WOMEN</small><strong>Ny sæson</strong><span>Se kollektionen</span></div></div>`;
+  const stock = `<div class="stock"><strong>Salg & lager</strong><div><b>Omsætning<br>178.430 kr.</b><b>Varer solgt<br>462</b><b>Lager<br>1.085 stk.</b></div>
+    <svg viewBox="0 0 280 60"><path d="M0 10H280M0 30H280 M0 50H280" stroke="#e2e8f4"/><path d="M0 52L24 45 47 48 78 22 110 33 130 23 165 27 210 8 233 16 268 6" stroke="#3e5f9d" stroke-width="2.5" fill="none"/></svg>
+    <div class="columns"><span>Modeller</span><span>Solgt</span><span>På lager</span><span>Skjorter</span><span>147</span><span>276</span></div></div>`;
+  const mobile = `<div class="list-ui"><b>HUSET</b><strong>Opfyldning</strong>8 af 12 varer fundet<hr>${['Lys skjorte','Mørke jeans','Grå strik'].map((titel,i)=>`<div><i></i><span>${titel}<br>${['M','32','L'][i]} &nbsp; 1 stk.</span>＋</div>`).join('')}</div>`;
+  const plan = `<div class="training">TRÆNINGSPLAN<strong>Flag football</strong><div>12:00</div>${['Opvarmning','Ruter i par','5 mod 5'].map(x=>`<span>${x}</span>`).join('')}</div>`;
+  const post = `<div class="post"><small>${item.illustration==='live'?'HUSET MEN & WOMEN':'FLAG FOOTBALL'}</small><strong>${item.illustration==='live'?'Live fra<br>butikken':'Klar til<br>landsholdet?'}</strong></div>`;
+  const visninger = {
+    web: `<div class="laptop">${shop}</div>`,
+    lager: `<div class="laptop">${stock}</div>`,
+    mobil: `<div class="phone">${mobile}</div>`,
+    playbook: `<div class="phone">${plan}</div>`,
+    reel: `<div class="phone">${post}</div>`,
+    bowl: '<div class="poster"><b>COPENHAGEN<br>BOWL</b><span>FLAG FOOTBALL</span></div>',
+    live: `<div class="phone">${post}</div>`
+  };
+  return `<div aria-hidden="true" class="mock ${item.illustration}">${visninger[item.illustration] || ''}</div>`;
+}
+
+if ($('#udvalg')) {
+  const felter = [
+    ['web','Projekter','Hjemmesider og interne systemer',projekter[0],'projekter'],
+    ['video','SoMe-cases','Kampagner, reels og events',cases[0],'some-cases'],
+    ['foto','Billeder','Sport, portrætter og natur',fotos[0],'billeder']
+  ];
+  $('#udvalg').innerHTML = felter.filter(f=>f[3]).map(([icon,titel,beskrivelse,item,url]) =>
+    `<a href="${url}.html" class="feature">
+      <div class="media">${motiv(item)}${item.demo?'<span class="sample">AI-eksempel</span>':''}</div>
+      <h3>${ikon(icon)}${titel}</h3>
+      <p>${beskrivelse}</p>
+    </a>`).join('');
+}
+
+// Delbare links som projekter.html#lageranalyse åbner den rigtige case.
+if ($('#oversigt')) startOversigt();
+
+function startOversigt() {
+  const erFoto = side==='billeder';
+  const liste = erFoto ? fotos : side==='projekter' ? projekter : cases;
+  const dialog = $('dialog');
+  if (!liste.length) {
+    $('#oversigt').textContent = erFoto ? 'Galleriet er på vej. Følg med på Instagram imens.' : 'Der er nye projekter på vej.';
+    $('.toolbar').hidden = true;
+    return;
+  }
+  const grid = $('#oversigt');
+  const kategorier = ['Alle', ...new Set(liste.map(i=>i.kategori))];
+  const note = $('.note');
+  let synlige = liste;
+  let index = 0;
+  let aabnetHer = false;
+  let startX = null;
+
+  $('.filters').innerHTML = kategorier.map(k => `<button type="button" aria-pressed="false">${tekst(k)}</button>`).join('');
+  $('.filters').addEventListener('click', e => {
+    if (e.target.matches('button')) filtrer(e.target.textContent);
+  });
+
+  function filtrer(kategori) {
+    document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed', b.textContent===kategori));
+    synlige = liste.filter(i=>kategori==='Alle' || i.kategori===kategori);
+    const antal = synlige.length;
+    const navne = erFoto ? ['billede','billeder'] : side==='projekter' ? ['projekt','projekter'] : ['case','cases'];
+    $('.result').textContent = antal+' '+navne[antal===1?0:1];
+    const demo = synlige.filter(i=>i.demo).length;
+    note.textContent = erFoto ? (demo===antal
+      ? 'Galleriet viser foreløbig AI-genererede eksempler.'
+      : 'Billeder mærket “Eksempel” er AI-genererede.') : 'Illustrationerne viser eksempler på design og indhold.';
+    note.hidden = erFoto ? !demo : synlige.every(i=>i.billede);
+    grid.innerHTML = synlige.map(i=>`<a href="#${i.id}" class="item" aria-haspopup="dialog">
+      <div class="media">${motiv(i)}${i.demo && demo!==antal?'<span class="sample">Eksempel</span>':''}</div>
+      ${erFoto?'':`<div class="description"><span>${tekst(i.kategori)}</span><h2>${tekst(i.titel)}</h2><p>${tekst(i.kort)}</p><span class="read">${side==='projekter'?'Se projekt':'Læs case'}</span></div>`}
+    </a>`).join('');
+  }
+
+  function vis(n) {
+    index = (n+synlige.length)%synlige.length;
+    const item = synlige[index];
+    $('#visning').innerHTML = erFoto
+      ? `<figure><img src="${tekst(item.fil)}" alt="${tekst(item.alt)}">
+        <figcaption id="modal-heading">${tekst(item.alt)}${item.demo?' · AI-genereret eksempel':''}</figcaption></figure>`
+      : `<article class="case-content">
+          <div class="case-visual"><div class="media">${motiv(item)}</div>
+          ${item.billede?'':'<p class="example-caption">Designillustration</p>'}</div>
+          <div class="case-text">
+            <h2 id="modal-heading">${tekst(item.titel)}</h2>
+            <ul class="tags">${item.fag.map(f=>`<li>${tekst(f)}</li>`).join('')}</ul>
+            <h3>Opgaven</h3><p>${tekst(item.opgave)}</p>
+            <h3>Min løsning</h3><p>${tekst(item.loesning)}</p>
+            <h3>Min rolle</h3><p>${tekst(item.rolle)}</p>
+            ${item.link?`<a class="button" href="${tekst(item.link)}" target="_blank" rel="noopener noreferrer">${tekst(item.linktekst||'Se mere')}</a>`:''}
+          </div>
+        </article>`;
+    $('#nummer').textContent=`${index+1} af ${synlige.length}`;
+    dialog.classList.toggle('lightbox',erFoto);
+    $('.viewer-nav').hidden = synlige.length<2;
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+
+  function fraAdresse() {
+    const id = location.hash.slice(1);
+    if (!liste.some(i=>i.id===id)) {
+      if (dialog.open) dialog.close();
+      aabnetHer = false;
+      return;
+    }
+    if (!synlige.some(i=>i.id===id)) filtrer('Alle');
+    vis(synlige.findIndex(i=>i.id===id));
+  }
+  function skift(retning) {
+    vis(index+retning);
+    history.replaceState(null,'','#'+synlige[index].id);
+  }
+  function luk() {
+    dialog.close();
+    if (aabnetHer) history.back();
+    else history.replaceState(null,'',location.pathname+location.search);
+    aabnetHer=false;
+  }
+  grid.addEventListener('click', e => {
+    const link=e.target.closest('a.item');
+    if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button!==0) return;
+    e.preventDefault();
+    aabnetHer=true;
+    history.pushState(null,'',link.hash);
+    fraAdresse();
+  });
+  const lukKnap = $('[data-action="close"]');
+  lukKnap.innerHTML = 'Luk '+ikon('luk');
+  lukKnap.addEventListener('click',luk);
+  dialog.addEventListener('cancel',e=>{ e.preventDefault(); luk(); });
+  dialog.addEventListener('click',e=>{ if(e.target===dialog) luk(); });
+  dialog.addEventListener('keydown',e=>{
+    if (e.key==='ArrowLeft') skift(-1);
+    if (e.key==='ArrowRight') skift(1);
+  });
+  $('[data-action="prev"]').addEventListener('click',()=>skift(-1));
+  $('[data-action="next"]').addEventListener('click',()=>skift(1));
+  if (erFoto) {
+    dialog.addEventListener('touchstart',e=>{ startX=e.touches.length===1 ? e.touches[0].clientX : null; },{passive:true});
+    dialog.addEventListener('touchend',e=>{
+      if (startX===null) return;
+      const diff = e.changedTouches[0].clientX-startX;
+      startX=null;
+      if (Math.abs(diff)>60) skift(diff>0?-1:1);
+    },{passive:true});
+  }
+  window.addEventListener('hashchange',fraAdresse);
+  filtrer('Alle');
+  fraAdresse();
+}
