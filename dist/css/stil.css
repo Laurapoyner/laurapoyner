@@ -118,7 +118,9 @@ details[open] summary::after{content:"−"}
 .foto-udstyr dt{font-weight:700}
 .foto-udstyr dd{margin:.1rem 0 .75rem;line-height:1.55}
 .foto-udstyr details p{margin:0;font-size:1rem}
-#foto-profil{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.6rem;margin-top:1.3rem}
+.foto-titel{display:flex;flex-wrap:wrap;align-items:center;gap:1rem clamp(1rem,3vw,2.5rem)}
+.foto-titel .button{min-height:44px;padding:.65rem clamp(.85rem,2vw,1.4rem);gap:.45rem}
+#foto-profil{margin-top:1.3rem}
 .foto-film{display:grid;grid-template-columns:minmax(0,18rem) minmax(0,31rem);align-items:center;justify-content:center;gap:clamp(2rem,6vw,6rem);padding-block:clamp(2.5rem,5vw,5rem)}
 .foto-film video,.forside-film video{display:block;width:100%;aspect-ratio:9/16;background:#0b1417;object-fit:cover;border-radius:1rem}
 .foto-film video{max-width:40dvh;justify-self:center}
@@ -131,7 +133,9 @@ dialog.forside-film{width:min(90vw,42dvh);text-align:center;overflow:auto;paddin
 .forside-film .textlink{margin-top:.8rem}
 @media(max-width:650px){
   .foto-film{grid-template-columns:1fr;gap:1.45rem}
-  .foto-film video{width:min(78%,37dvh);grid-row:2}
+  .foto-film video{width:min(78%,37dvh)}
+  .foto-titel{justify-content:space-between}
+  .foto-titel h1{font-size:clamp(2.6rem,13.2vw,3.4rem)}
 }
 @media(max-width:780px){
   .side-intro{grid-template-columns:1fr;gap:1.3rem;margin-top:1.2rem}
