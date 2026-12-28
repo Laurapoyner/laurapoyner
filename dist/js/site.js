@@ -144,9 +144,9 @@ function motiv(item) {
 
 if ($('#udvalg')) {
   const felter = [
-    ['web','Hjemmesider & webapps','Fra turneringstilmelding til lagerstyring',projekter[0],'projekter'],
+    ['web','Hjemmesider & webapps','Webudvikling, integrationer og automatisering',projekter[0],'projekter'],
     ['video','SoMe & grafik','Video, kampagner og grafisk design',cases[0],'some-cases'],
-    ['foto','Billeder','Sport, portrætter og dyr',fotos[0],'billeder']
+    ['foto','Billeder','Fotografering og billedredigering',fotos[0],'billeder']
   ];
   $('#udvalg').innerHTML = felter.filter(f=>f[3]).map(([icon,titel,beskrivelse,item,url]) =>
     `<a href="${url}.html" class="feature">
@@ -169,7 +169,8 @@ function startOversigt() {
     return;
   }
   const grid = $('#oversigt');
-  const kategorier = ['Alle', ...new Set(liste.map(i=>i.kategori))];
+  const kategorierFor = item => [item.kategori, ...(item.ogsaa || [])];
+  const kategorier = ['Alle', ...new Set(liste.flatMap(kategorierFor))];
   const note = $('.note');
   let synlige = liste;
   let index = 0;
@@ -183,14 +184,14 @@ function startOversigt() {
 
   function filtrer(kategori) {
     document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed', b.textContent===kategori));
-    synlige = liste.filter(i=>kategori==='Alle' || i.kategori===kategori);
+    synlige = liste.filter(i=>kategori==='Alle' || kategorierFor(i).includes(kategori));
     const antal = synlige.length;
     const navne = erFoto ? ['billede','billeder'] : side==='projekter' ? ['projekt','projekter'] : ['case','cases'];
     $('.result').textContent = antal+' '+navne[antal===1?0:1];
     note.hidden = true;
     grid.innerHTML = synlige.map(i=>`<a href="#${i.id}" class="item" aria-haspopup="dialog">
       <div class="media">${motiv(i)}${i.illustration?'<span class="sample">Illustration</span>':''}</div>
-      ${erFoto?'':`<div class="description"><span>${tekst(i.kategori)}</span><h2>${tekst(i.titel)}</h2><p>${tekst(i.kort)}</p><span class="read">${side==='projekter'?'Se projekt':'Læs case'}</span></div>`}
+      ${erFoto?'':`<div class="description"><span>${tekst(kategorierFor(i).join(' · '))}</span><h2>${tekst(i.titel)}</h2><p>${tekst(i.kort)}</p><span class="read">${side==='projekter'?'Se projekt':'Læs case'}</span></div>`}
     </a>`).join('');
   }
 

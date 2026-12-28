@@ -28,6 +28,8 @@ Du kan frit blande høj- og bredformat. Galleriet beskærer forhåndsvisningerne
 
 Kopiér et objekt i `projekter` eller `cases` i samme fil. Ret titel og tekster, og giv casen et kort, unikt `id` uden mellemrum. Feltet `billede` kan indeholde en sti som `billeder/butik.webp`. Så erstatter det din illustration. Brug helst et bredt skærmbillede uden kundeoplysninger eller interne nøgletal. I en SoMe-case kan du også bruge et opslag i højformat.
 
+Hvis en case passer under flere filtre, kan du sætte `kategori: 'SoMe'` og `ogsaa: ['Grafisk design']` på samme case. Den vises én gang i oversigten og kan findes under begge filtre.
+
 Brug et bredt skærmbillede i `billede` og et højformat i `mobil` til alle projekter i kategorierne `Hjemmesider` og `Webapps`. Udfyld `alt` med en kort beskrivelse af motivet. Se Copenhagen Bowl som eksempel. Begge visninger vises på projektkortet og kan åbnes i fuld størrelse inde i casen.
 
 For en serie skal du angive første grafik i `billede` med en beskrivelse i `alt`. Tilføj resten i `serie` som par af filsti og beskrivelse. Se Segway for brede kort og Copenhagen Bowl for lodrette opslag.

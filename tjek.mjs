@@ -33,6 +33,10 @@ for (const [type, liste] of Object.entries(data)) {
     assert(typeof i.id === 'string' && /^[a-z0-9-]+$/.test(i.id) && !ids.has(i.id), 'Ugyldigt eller gentaget id: ' + i.id);
     ids.add(i.id);
     assert(i.kategori?.trim(), 'Mangler kategori i ' + i.id);
+    if (i.ogsaa) {
+      assert(Array.isArray(i.ogsaa) && i.ogsaa.every(k=>k.trim() && k !== 'Alle'), 'Ugyldigt filter i ' + i.id);
+      assert.equal(new Set([i.kategori, ...i.ogsaa]).size, i.ogsaa.length + 1, 'Gentaget filter i ' + i.id);
+    }
     if (type === 'fotos') {
       assert(i.alt?.trim(), 'Mangler billedtekst i ' + i.id);
       tjekFil(i.fil);
