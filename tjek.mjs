@@ -41,8 +41,12 @@ for (const [type, liste] of Object.entries(data)) {
         assert(i[felt]?.trim(), 'Mangler ' + felt + ' i ' + i.id);
       }
       assert(Array.isArray(i.fag), 'Mangler fag i ' + i.id);
+      if (i.kategori === 'Hjemmesider') {
+        assert(i.billede && i.mobil && i.alt && i.billede !== i.mobil, 'Tjek computer- og mobilbillede i ' + i.id);
+        tjekFil(i.mobil);
+      }
       if (i.billede) tjekFil(i.billede);
-      else assert(['lager','mobil','playbook','live'].includes(i.illustration), 'Ukendt illustration i ' + i.id);
+      else assert(['lager','mobil','live'].includes(i.illustration), 'Ukendt illustration i ' + i.id);
       if (i.video) tjekFil(i.video);
       for (const [fil, alt] of i.serie || []) {
         assert(alt?.trim(), 'Mangler billedtekst i ' + i.id);

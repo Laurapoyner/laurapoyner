@@ -103,10 +103,24 @@ function videoforside(item) {
   </span>`;
 }
 
+// Samme skærmbilleder i oversigten og i casen. Kun i casen er de selvstændige links.
+function enheder(item, aabn = false) {
+  function skaerm(type, fil, navn) {
+    const billede = `<img loading="${aabn ? 'eager' : 'lazy'}" src="${tekst(fil)}" alt="${tekst(item.alt)} på ${navn.toLowerCase()}">`;
+    if (!aabn) return `<span class="${type}">${billede}</span>`;
+    return `<a class="${type}" href="${tekst(fil)}" target="_blank" rel="noopener" aria-label="${navn} i fuld størrelse">${billede}</a>`;
+  }
+  return `<div class="enheder ${tekst(item.id)}">
+    ${skaerm('computer', item.billede, 'Computer')}
+    ${skaerm('telefon', item.mobil, 'Mobil')}
+  </div>`;
+}
+
 // Illustrationerne er små, statiske eksempler. De viser ingen interne butikstal.
 function motiv(item) {
   if (item.fil) return `<img loading="lazy" class="photo" src="${tekst(item.fil)}" alt="${tekst(item.alt)}">`;
   if (item.video) return videoforside(item);
+  if (item.mobil) return enheder(item);
   if (item.billede) {
     const billeder = [item.billede, ...(item.serie || []).slice(0,2).map(([fil])=>fil)];
     return `<div class="cover ${tekst(item.format)}">
@@ -117,12 +131,10 @@ function motiv(item) {
     <svg viewBox="0 0 280 60"><path d="M0 10H280M0 30H280 M0 50H280" stroke="#e2e8f4"/><path d="M0 52L24 45 47 48 78 22 110 33 130 23 165 27 210 8 233 16 268 6" stroke="#3e5f9d" stroke-width="2.5" fill="none"/></svg>
     <div class="columns"><span>Modeller</span><span>Solgt</span><span>På lager</span><span>Skjorter</span><span>147</span><span>276</span></div></div>`;
   const mobile = `<div class="list-ui"><b>HUSET</b><strong>Opfyldning</strong>8 af 12 varer fundet<hr>${['Lys skjorte','Mørke jeans','Grå strik'].map((titel,i)=>`<div><i></i><span>${titel}<br>${['M','32','L'][i]} &nbsp; 1 stk.</span>＋</div>`).join('')}</div>`;
-  const plan = `<div class="training">TRÆNINGSPLAN<strong>Flag football</strong><div>12:00</div>${['Opvarmning','Ruter i par','5 mod 5'].map(x=>`<span>${x}</span>`).join('')}</div>`;
   const post = '<div class="post"><small>HUSET MEN & WOMEN</small><strong>Live fra<br>butikken</strong></div>';
   const visninger = {
     lager: `<div class="laptop">${stock}</div>`,
     mobil: `<div class="phone">${mobile}</div>`,
-    playbook: `<div class="phone">${plan}</div>`,
     live: `<div class="phone">${post}</div>`
   };
   return `<div aria-hidden="true" class="mock ${item.illustration}">${visninger[item.illustration] || ''}</div>`;
@@ -181,6 +193,11 @@ function startOversigt() {
   }
 
   function caseMedie(item) {
+    if (item.mobil) return `<div class="media web-par">${enheder(item, true)}</div>
+      <div class="web-links">
+        <a href="${tekst(item.billede)}" target="_blank" rel="noopener">Computer ↗</a>
+        <a href="${tekst(item.mobil)}" target="_blank" rel="noopener">Mobil ↗</a>
+      </div>`;
     if (item.video) return `<div class="film-player">
       <video hidden controls playsinline preload="none" aria-label="${tekst(item.titel)}" src="${tekst(item.video)}"></video>
       <button class="afspil" type="button" aria-label="Afspil video · ${tekst(item.titel)}">${videoforside(item)}</button>
