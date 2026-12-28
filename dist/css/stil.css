@@ -132,6 +132,9 @@ details[open] summary::after{content:"−"}
 .foto-udstyr p{font-size:1.06rem;margin-top:.55rem;max-width:45ch}
 .foto-udstyr summary{font-size:1rem;letter-spacing:-.02em;color:var(--blue);padding:.7rem 0;justify-content:start;gap:.65rem}
 .foto-udstyr summary::after{font-size:1.35rem}
+.foto-udstyr dl{margin:0 0 1rem}
+.foto-udstyr dt{font-weight:700}
+.foto-udstyr dd{margin:.1rem 0 .75rem;line-height:1.55}
 .foto-udstyr details p{margin:0;font-size:1rem}
 #foto-profil{margin-top:1.3rem}
 @media(max-width:780px){
