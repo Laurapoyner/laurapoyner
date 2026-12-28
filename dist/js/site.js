@@ -186,12 +186,22 @@ const livesalg = {
   henvisning: 'Læs om salgs- og lageranalysen'
 };
 
+const husetRedesign = {
+  kort: 'Jeg redesignede HUSETs hjemmeside, så man kan vælge mellem de to butikker direkte fra forsiden.',
+  alt: 'HUSETs nye forside med teksten ”Klædt på til Vestkysten”, bølger i baggrunden og links til HUSET og Husets Outlet',
+  fag: ['Redesign', 'Webudvikling', 'Tre sprog'],
+  loesning: 'Jeg gav HUSET og Husets Outlet hver sin knap på forsiden. Herfra kan man se, hvilke mærker den enkelte butik fører, og få vist vej til døren. Med bølgerne i baggrunden og overskriften ”Klædt på til Vestkysten” ville jeg give besøgende en fornemmelse af Hvide Sande, allerede inden de kommer til byen.',
+  rolle: 'Jeg stod for design, udvikling og opsætning på butikkens eget domæne. Jeg tilpassede siden til både mobil og computer og gjorde den tilgængelig på dansk, tysk og engelsk.'
+};
+
 // Delbare links som projekter.html#lageranalyse åbner den rigtige case.
 if ($('#oversigt')) startOversigt();
 
 function startOversigt() {
   const erFoto = side==='billeder';
-  const liste = erFoto ? fotos : side==='projekter' ? projekter : cases.map(item => item.id === livesalg.id ? livesalg : item);
+  const liste = erFoto ? fotos : side==='projekter'
+    ? projekter.map(item => item.id === 'huset' ? {...item, ...husetRedesign} : item)
+    : cases.map(item => item.id === livesalg.id ? livesalg : item);
   const dialog = $('dialog');
   if (!liste.length) {
     $('#oversigt').textContent = erFoto ? 'Galleriet er på vej. Følg med på Instagram imens.' : 'Der er nye projekter på vej.';
