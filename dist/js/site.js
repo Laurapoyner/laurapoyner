@@ -38,8 +38,7 @@ $('#top').innerHTML = `<div class="wrap bar">
 </div>`;
 
 $('#kontakt').innerHTML = `<div class="strandfelt">
-    <video class="strandfilm" muted playsinline loop preload="none" aria-hidden="true"
-      src="video/strandtur.mp4"></video>
+    <video class="strandfilm" muted playsinline loop preload="none" aria-hidden="true"></video>
     ${glasKnap('Afspil strandvideo')}
     <div class="wrap contact-grid">
       <div>
@@ -115,10 +114,19 @@ const mindreBevaegelse = matchMedia('(prefers-reduced-motion: reduce)');
 function strandvideo() {
   const film = $('.strandfilm');
   const knap = $('.strandfelt .vis-webfilm');
-  const plakat = 'billeder/strand-plakat.webp';
+  const bred = matchMedia('(min-width: 781px)');
+  let plakat;
   let synlig = false;
   let automatisk = !mindreBevaegelse.matches && !navigator.connection?.saveData;
-  if (!automatisk) film.poster = plakat;
+  function vaelgUdsnit() {
+    const format = bred.matches ? '-bred' : '';
+    plakat = `billeder/strand-plakat${format}.webp`;
+    if (automatisk) film.removeAttribute('poster');
+    else film.poster = plakat;
+    knap.hidden = false;
+    film.src = `video/strandtur${format}.mp4`;
+    opdater();
+  }
   function opdater() {
     if (!synlig || document.hidden || !automatisk) return film.pause();
     film.play().catch(fejl => {
@@ -145,6 +153,8 @@ function strandvideo() {
     opdater();
   });
   document.addEventListener('visibilitychange', opdater);
+  bred.addEventListener('change', vaelgUdsnit);
+  vaelgUdsnit();
   new IntersectionObserver(([entry]) => {
     synlig = entry.isIntersecting;
     opdater();

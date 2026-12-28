@@ -94,10 +94,10 @@ summary::after{content:"+";font-size:1.65rem;font-weight:400;line-height:1}
 details[open] summary::after{content:"−"}
 .accordions p{font-size:1.03rem;margin:.1rem 2rem 1.45rem 0}
 #kontakt{color:var(--cream);background:var(--blue);padding-bottom:1.35rem}
-.strandfelt{position:relative;isolation:isolate;padding-block:clamp(2rem,3vw,3rem) max(7.5rem,16vw - 4.5rem)}
+.strandfelt{position:relative;isolation:isolate;padding-block:clamp(1.7rem,4.5vw - 1rem,7rem) 7.5rem;min-height:20vw}
 .strandfilm,.strandfelt::after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
-.strandfilm{background:var(--blue);object-fit:cover;object-position:50% 82%;z-index:-2}
-.strandfelt::after{content:"";background:linear-gradient(#234782b3,#24467fd6 48%,#3e5f9d57 60%,#3e5f9d54 90%,var(--blue))}
+.strandfilm{object-fit:cover;object-position:50% 64%;z-index:-2}
+.strandfelt::after{content:"";background:linear-gradient(#12346654,#1e42799c 30%,#24457dd9 51%,#3e5f9d56 62%,#3e5f9d54 90%,var(--blue))}
 .contact-grid{align-items:center}
 .contact-grid p{margin-top:.85rem;font-size:1.11rem;max-width:37ch}
 .email{font-size:clamp(1.55rem,2.57vw,2.6rem);line-height:1.2;letter-spacing:-.055em;overflow-wrap:anywhere}
@@ -422,8 +422,9 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
   nav a::after{display:none}
 }
 @media(max-width:780px){
-  .strandfelt{padding-block:1.85rem 6.5rem}
-  .strandfelt::after{background:linear-gradient(#224682a6,#284b88d9 42%,#284b88cf 62%,#3e5f9d54 73%,#3e5f9d4d 88%,var(--blue))}
+  .strandfelt{padding-block:1.85rem 5.75rem}
+  .strandfilm{object-position:50% 80%}
+  .strandfelt::after{background:linear-gradient(#17386682,#19396fa6 35%,#284b88d9 61%,#3e5f9d54 74%,#3e5f9d4d 88%,var(--blue))}
   :root{--gutter:6vw}
   .intro .button{font-size:.96rem;padding:.74rem 1.1rem}
   .actions{gap:.65rem}
