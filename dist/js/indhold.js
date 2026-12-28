@@ -23,8 +23,8 @@ const projekter = [
     rolle: 'Jeg stod selv for hele hjemmesiden fra design og udvikling til opsætning af domænet westcoastcombat.dk. Jeg tog også billederne og optog og klippede videoerne fra træningen.',
     link: 'https://westcoastcombat.dk/',
     linktekst: 'Besøg West Coast Combat',
-    relateret: 'billeder.html#sparring',
-    henvisning: 'Se et af mine billeder fra træningen'
+    foto: 'sparring',
+    henvisning: 'Se foto fra træningen'
   },
   {
     id: 'copenhagen-bowl',
@@ -40,8 +40,8 @@ const projekter = [
     rolle: 'Jeg udvikler og driver hjemmesiden og står for SEO og integrationen med SportApp. Som en del af det frivillige team står jeg også for turneringens sociale medier.',
     link: 'https://copenhagenbowl.com/',
     linktekst: 'Besøg Copenhagen Bowl',
-    relateret: 'some-cases.html#copenhagen-bowl',
-    henvisning: 'Se grafikken til Instagram'
+    grafik: 'copenhagen-bowl',
+    henvisning: 'Se eksempler fra Instagram'
   },
   {
     id: 'huset',
@@ -213,8 +213,8 @@ const cases = [
     opgave: 'Hvordan ser en træning i amerikansk fodbold egentlig ud? Det ville vi vise børn og unge, før de meldte sig til en gratis prøvetræning hos Holstebro Dragons.',
     loesning: 'Jeg lod en spiller stå klar med bolden lige foran kameraet. Derefter følger man spillerne gennem øvelserne på banen. Fra annoncen på Facebook og Instagram kunne man gå direkte til tilmeldingen.',
     rolle: 'Jeg filmede træningen med min iPhone, klippede videoen og satte annoncen op i Meta Ads Manager.',
-    relateret: 'some-cases.html#holstebro-dragons',
-    henvisning: 'Se min grafik for Holstebro Dragons'
+    grafik: 'holstebro-dragons',
+    henvisning: 'Se eksempler på grafik'
   },
   {
     id: 'aarhus-tigers',

@@ -252,6 +252,10 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
 .case-text h2{font-size:clamp(2rem,3vw,2.8rem)}
 .case-text h3{margin:1.5rem 0 .45rem;font-size:1.2rem}
 .case-text .button{margin-top:1.5rem}
+.case-text button.eksempel{display:flex;align-items:center;justify-content:center;gap:.55rem;max-width:100%;margin-top:1.4rem;padding:.7rem 1.15rem;border:1px solid transparent;background:#dbe4f3;color:var(--navy);font-size:.97rem;font-weight:700;line-height:1.3;transition:background .2s,color .2s}
+.case-text .button+.eksempel{margin-top:.75rem}
+.case-text button.eksempel:is(:hover,:focus-visible){background:var(--navy);color:var(--cream)}
+.case-text button.eksempel:focus-visible{outline-color:var(--blue)}
 .tags{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.5rem;margin-block:1.2rem}
 .tags li{border:1px solid var(--rule);border-radius:1rem;font-size:.9rem;padding:.2rem .75rem}
 .lightbox{width:min(94vw,57rem);background:var(--navy);color:var(--cream);--rule:var(--lightrule)}
@@ -307,6 +311,15 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
 .casefoto{width:fit-content;max-width:96vw;max-height:96dvh}
 .casefoto .viewer{padding:0 .7rem .7rem;min-width:min(18rem,94vw)}
 .casefoto .viewer-bar{padding:.5rem 0}
+.casefoto .bladre{display:flex;align-items:center;gap:.6rem;margin-right:auto;font-size:.94rem;white-space:nowrap}
+.casefoto .bladre button{padding:0;width:44px;justify-content:center}
+.casefoto .bladre button:first-child svg{transform:rotate(-90deg)}
+.casefoto .bladre button:last-child svg{transform:rotate(90deg)}
+.casefoto:has(.bladre:not([hidden])) .viewer{min-width:min(21rem,94vw)}
+@media(max-width:370px),(max-height:480px){
+  .casefoto .bladre:not([hidden])+button{font-size:0;gap:0;padding:0;width:44px;justify-content:center}
+  .casefoto .bladre+button .icon{font-size:1rem}
+}
 .casefoto img{max-width:calc(96vw - 1.4rem);max-height:calc(96dvh - 5rem);margin:auto;border-radius:.5rem}
 .casefoto p{padding:1rem}
 .viewer .web-par .vis-webfilm,.feature .vis-webfilm,.strandfelt .vis-webfilm{

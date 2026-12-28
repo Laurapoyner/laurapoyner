@@ -777,7 +777,8 @@ function startOversigt() {
             ${item.analytics ? `<h3>Google Analytics 4</h3><p>${tekst(item.analytics)}</p>` : ''}
             ${item.film && item.serie ? annonceeksempler(item.serie) : ''}
             ${item.link?`<a class="button" href="${tekst(item.link)}" target="_blank" rel="noopener noreferrer">${tekst(item.linktekst||'Se mere')}</a>`:''}
-            ${item.relateret?`<p><a class="textlink" href="${tekst(item.relateret)}"${item.relateret.startsWith('billeder.html#')?' aria-haspopup="dialog"':''}>${tekst(item.henvisning)} →</a></p>`:''}
+            ${item.foto || item.grafik ? `<button type="button" class="eksempel" aria-haspopup="dialog" data-eksempel="${tekst(item.foto || item.grafik)}">${ikon('foto')}${tekst(item.henvisning)}</button>` : ''}
+            ${item.relateret?`<p><a class="textlink" href="${tekst(item.relateret)}">${tekst(item.henvisning)} →</a></p>`:''}
           </div>
         </article>`;
     bindWebfilm(dialog);
@@ -863,38 +864,74 @@ function bindCasefoto(casen) {
   lag.className = 'casefoto lightbox';
   lag.setAttribute('aria-label', 'Billedvisning');
   lag.innerHTML = `<div class="viewer">
-    <div class="viewer-bar"><button type="button" autofocus>Luk billede ${ikon('luk')}</button></div>
+    <div class="viewer-bar">
+      <div class="bladre" hidden>
+        <button type="button" aria-label="Forrige billede">${ikon('op')}</button>
+        <span aria-live="polite"></span>
+        <button type="button" aria-label="Næste billede">${ikon('op')}</button>
+      </div>
+      <button type="button" autofocus>Luk billede ${ikon('luk')}</button>
+    </div>
     <div class="fotofelt"><img alt=""></div>
     <p role="status" hidden>Billedet kunne ikke indlæses.</p>
   </div>`;
   document.body.append(lag);
   const img = lag.querySelector('img');
   const fejl = lag.querySelector('p');
-  let kilde, position;
+  const bladre = lag.querySelector('.bladre');
+  let kilde, position, serie, nummer, startX;
   img.onerror = () => { img.hidden = true; fejl.hidden = false; };
 
-  function aabn(link) {
-    const foto = link.pathname.endsWith('/billeder.html') && fotos.find(f => f.id === link.hash.slice(1));
-    if (link.hash && !foto) return false;
-    kilde = link;
-    position = casen.scrollTop;
+  function visBillede(n) {
+    nummer = (n + serie.length) % serie.length;
+    const [fil, alt] = serie[nummer];
     fejl.hidden = true;
     img.hidden = false;
-    img.alt = foto?.alt || link.querySelector('img')?.alt || link.textContent.trim();
-    img.src = foto?.fil || link.href;
+    img.alt = alt;
+    img.src = fil;
+    bladre.querySelector('span').textContent = `${nummer + 1} af ${serie.length}`;
+  }
+  function aabn(link) {
+    const id = link.dataset.eksempel;
+    const foto = id && fotos.find(f => f.id === id);
+    const opslag = id && cases.find(c => c.id === id && c.format === 'opslag');
+    if (opslag) serie = [[opslag.billede, opslag.alt], ...(opslag.serie || [])];
+    else if (foto) serie = [[foto.fil, foto.alt]];
+    else if (link.href) serie = [[link.href, link.querySelector('img')?.alt || link.textContent.trim()]];
+    else return false;
+    kilde = link;
+    position = casen.scrollTop;
+    bladre.hidden = serie.length < 2;
+    visBillede(0);
     lag.showModal();
     return true;
   }
-  const links = 'a[aria-haspopup="dialog"]';
+  const links = 'a[aria-haspopup="dialog"],button[data-eksempel]';
+  const noegle = link => link.dataset.eksempel || link.href;
   casen.addEventListener('click', e => {
     const link = e.target.closest(links);
     if (!link || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     if (!aabn(link)) return;
     e.preventDefault();
     // Tilbage på telefonen skal kun lukke billedet. Behold casens delbare adresse.
-    history.pushState({casefoto:link.href}, '');
+    history.pushState({casefoto:noegle(link)}, '');
   });
-  lag.querySelector('button').onclick = () => lag.close();
+  lag.querySelector('[autofocus]').onclick = () => lag.close();
+  bladre.firstElementChild.onclick = () => visBillede(nummer - 1);
+  bladre.lastElementChild.onclick = () => visBillede(nummer + 1);
+  lag.addEventListener('keydown', e => {
+    if (bladre.hidden || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
+    e.preventDefault();
+    visBillede(nummer + (e.key === 'ArrowLeft' ? -1 : 1));
+  });
+  img.addEventListener('touchstart', e => {
+    startX = e.touches.length === 1 ? e.touches[0].clientX : null;
+  }, {passive:true});
+  img.addEventListener('touchend', e => {
+    if (bladre.hidden || startX === null || window.visualViewport?.scale > 1) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 50) visBillede(nummer + (dx < 0 ? 1 : -1));
+  }, {passive:true});
   lag.onclick = e => { if (e.target === lag) lag.close(); };
   lag.onclose = () => {
     if (!casen.open || !kilde.isConnected) return;
@@ -906,7 +943,7 @@ function bindCasefoto(casen) {
     if (!e.state?.casefoto) {
       if (lag.open) lag.close();
     } else if (casen.open && !lag.open) {
-      const link = [...casen.querySelectorAll(links)].find(a => a.href === e.state.casefoto);
+      const link = [...casen.querySelectorAll(links)].find(a => noegle(a) === e.state.casefoto);
       if (link) aabn(link);
     }
   });
