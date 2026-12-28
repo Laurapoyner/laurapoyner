@@ -9,6 +9,23 @@ const kontakt = {
 
 const projekter = [
   {
+    id: 'west-coast-combat',
+    titel: 'West Coast Combat',
+    kategori: 'Hjemmesider',
+    kort: 'Jeg byggede MMA-klubbens hjemmeside, fotograferede og filmede træningen og satte westcoastcombat.dk op.',
+    billede: 'billeder/west-coast-combat-computer.webp',
+    mobil: 'billeder/west-coast-combat-mobil.webp',
+    alt: 'West Coast Combats forside med video fra MMA-træningen i Ringkøbing',
+    fag: ['Webdesign', 'Webudvikling', 'Foto', 'Video', 'Domæneopsætning'],
+    opgave: 'Hvordan foregår en MMA-træning, og kan jeg være med som nybegynder? Det ville jeg gerne give svar på, allerede inden man træder ind i træningssalen hos West Coast Combat i Ringkøbing.',
+    loesning: 'Jeg lod en video fra træningen fylde forsiden. Herfra kan man gå direkte til hold og træningstider, finde ud af, hvordan man aftaler en prøvetræning, eller melde sig ind. På mobilen har jeg placeret teksten under selve sparringen, så man stadig kan følge bevægelserne.',
+    rolle: 'Jeg stod selv for hele hjemmesiden fra design og udvikling til opsætning af domænet westcoastcombat.dk. Jeg tog også billederne og optog og klippede videoerne fra træningen.',
+    link: 'https://westcoastcombat.dk/',
+    linktekst: 'Besøg West Coast Combat',
+    relateret: 'billeder.html#sparring',
+    henvisning: 'Se et af mine billeder fra træningen'
+  },
+  {
     id: 'copenhagen-bowl',
     titel: 'Copenhagen Bowl',
     kategori: 'Hjemmesider',

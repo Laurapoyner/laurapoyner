@@ -179,6 +179,9 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
 .cover img{position:absolute;width:100%;height:100%;object-fit:cover}
 .enheder{height:100%;width:100%;position:relative;background:linear-gradient(137deg,#d0dcf1,#819cc6);transition:transform .5s ease}
 .enheder.huset{background:linear-gradient(137deg,#ece6dd,#bbada0)}
+.enheder.west-coast-combat{background:linear-gradient(137deg,#e1efec,#80a9ac)}
+.enheder.west-coast-combat .telefon{width:26%;right:4%;bottom:10%}
+.enheder.west-coast-combat .telefon img{clip-path:inset(0 2% 0 0 round 2.2cqw);width:102%;max-width:none}
 .enheder.flagtraening{background:linear-gradient(137deg,#dde4dc,#92aaa2)}
 .enheder .computer,.enheder .telefon{display:block;position:absolute;box-shadow:0 3cqw 6cqw -2cqw #07132770}
 .enheder .computer{width:75%;left:6.5%;top:48%;transform:translateY(-50%);background:#17191c;padding:1.28cqw;border-radius:1.9cqw 1.9cqw .65cqw .65cqw}

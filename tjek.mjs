@@ -67,7 +67,8 @@ for (const [type, liste] of Object.entries(data)) {
       if (i.relateret) {
         const [sti, id] = i.relateret.split('#');
         tjekFil(sti);
-        assert((sti === 'projekter.html' ? data.projekter : data.cases).some(j=>j.id===id));
+        const maal = { 'projekter.html': data.projekter, 'some-cases.html': data.cases, 'billeder.html': data.fotos };
+        assert(maal[sti]?.some(j=>j.id===id), 'Ugyldigt link i ' + i.id + ' til ' + i.relateret);
       }
       if (i.link) assert.equal(new URL(i.link).protocol, 'https:', 'Brug HTTPS i ' + i.id);
     }
