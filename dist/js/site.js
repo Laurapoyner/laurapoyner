@@ -24,6 +24,65 @@ const tegn = {
 function ikon(name) {
   return `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${tegn[name]}</svg>`;
 }
+
+// Små illustrationer til fagområder, kurser og CV.
+const tegninger = {
+  kode: `<rect x="8" y="12" width="48" height="39" rx="5" fill="white"/>
+    <path fill="#90ade0" d="M8 22v-5q0-5 5-5h38q5 0 5 5v5Z"/>
+    <path d="M14 17h1m5 0h1m5 0h1M23 31l-6 5 6 5m18-10 6 5-6 5m-6-13-6 16"/>`,
+  data: `<path fill="white" d="M12 18v27a16 7 0 0 0 32 0V18"/>
+    <ellipse cx="28" cy="18" rx="16" ry="7" fill="#90ade0"/>
+    <path d="M12 27a16 7 0 0 0 32 0M12 36a16 7 0 0 0 32 0"/>
+    <circle cx="45" cy="42" r="12" fill="#fffae4"/>
+    <path d="M39 42a6 6 0 0 1 11-3m0-4v5h-5m6 3a6 6 0 0 1-11 3m0 4v-5h5"/>`,
+  butik: `<path fill="white" d="M13 25h38v27H13z"/>
+    <path fill="#90ade0" d="M15 12h34l6 12a6 6 0 0 1-12 0 5.5 6 0 0 1-11 0 5.5 6 0 0 1-11 0 6 6 0 0 1-12 0Z"/>
+    <path d="m21 24 3-12m8 12V12m11 12-3-12M20 52V36h10v16"/>
+    <rect x="36" y="36" width="9" height="9" rx="1" fill="#ffdf88"/>`,
+  medier: `<g transform="rotate(-12 29 28)"><rect x="11" y="12" width="36" height="32" fill="white" rx="3"/>
+    <circle cx="21" cy="21" r="4" fill="#ffdf88"/><path fill="#90ade0" d="m12 35 10-7 5 4 9-10 10 11v6H12z"/></g>
+    <rect x="26" y="30" width="31" height="23" rx="4" fill="#3e5f9d"/><path fill="white" d="M38 35v13l10-6.5z"/>`,
+  arbejde: `<path d="M24 20v-6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6"/>
+    <rect x="9" y="19" width="46" height="32" rx="5" fill="white"/>
+    <path fill="#90ade0" d="M9 29v-5q0-5 5-5h36q5 0 5 5v5q-22 13-46 0Z"/>
+    <rect x="28" y="32" width="8" height="8" rx="2" fill="#ffdf88"/>`,
+  uddannelse: `<path fill="white" d="M16 28v15q16 12 32 0V28Z"/>
+    <path fill="#90ade0" d="m5 25 27-12 27 12-27 12Z"/><path d="m32 25 21 3v15"/>
+    <path fill="#ffdf88" d="M50 49q3-14 6 0Z"/>`,
+  maal: `<circle cx="29" cy="35" r="21" fill="white"/><circle cx="29" cy="35" r="14" fill="#90ade0"/>
+    <circle cx="29" cy="35" r="7" fill="white"/><path d="m29 35 17-17"/>
+    <path fill="#ffdf88" d="M43 21v-6l9-8v6h6l-9 8z"/>`,
+  dialog: `<path fill="#90ade0" d="M26 27h23q7 0 7 7v9q0 6-7 6v6l-9-6H26q-6 0-6-6V33q0-6 6-6Z"/>
+    <path fill="white" d="M16 11h20q8 0 8 8v11q0 7-8 7H25l-10 7v-7q-7 0-7-7V19q0-8 8-8Z"/>
+    <path fill="#90ade0" d="M26 31q-15-9-7-13 4-2 7 2 3-4 7-2 8 4-7 13Z"/>`,
+  annonce: `<path fill="#90ade0" d="m16 34 6 17h8l-5-17Z"/>
+    <path fill="white" d="M14 23h10l20-11v34L24 36H14a6.5 6.5 0 0 1 0-13Z"/>
+    <path fill="#90ade0" d="M24 23h-9v13h9Z"/><path d="m50 20 5-4m-4 13h7m-8 9 5 4"/>`,
+  klik: `<rect x="8" y="12" width="43" height="32" rx="4" fill="white"/>
+    <path d="M15 20h23M15 27h13M15 34h7"/>
+    <path fill="#90ade0" d="m30 26 26 12-10 3 8 10-6 4-8-11-5 9Z"/>
+    <path d="m42 25 4-4m-9 1v-5"/>`,
+  analyse: `<rect x="11" y="37" width="10" height="15" rx="4" fill="#ffdf88"/>
+    <rect x="27" y="25" width="10" height="27" rx="4" fill="white"/>
+    <rect x="43" y="12" width="10" height="40" rx="4" fill="#90ade0"/>
+    <path d="m11 26 8-8 5 3 10-11m-7 0h7v7"/>`,
+  soeg: `<path fill="#90ade0" d="m37 42 13 13a4 4 0 0 0 6-6L43 36Z"/>
+    <circle cx="27" cy="27" r="18" fill="white"/><path d="m16 33 8-8 5 4 8-9m-7 0h7v7"/>`
+};
+document.querySelectorAll('[data-tegning]').forEach(felt => {
+  felt.insertAdjacentHTML('afterbegin', `<svg class="tegning" width="48" height="48" viewBox="0 0 64 64" aria-hidden="true">${tegninger[felt.dataset.tegning]}</svg>`);
+});
+if (side === 'om') {
+  const visIkon = new IntersectionObserver(visninger => {
+    for (const {target, isIntersecting} of visninger) {
+      if (!isIntersecting) continue;
+      target.classList.add('synlig');
+      visIkon.unobserve(target);
+    }
+  }, {threshold:.6});
+  document.querySelectorAll('.resume-grid .tegning').forEach(svg => visIkon.observe(svg));
+}
+
 function tekst(s) {
   return String(s ?? '').replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 }
@@ -375,8 +434,13 @@ function filmvisning(klip) {
 // Selve afspilleren er uafhængig af det korte, lydløse klip på forsiden.
 function bindFilmglimt(felt) {
   felt.classList.add('med-glimt');
-  felt.insertAdjacentHTML('beforeend', '<video class="glimt" muted playsinline preload="none" aria-hidden="true"></video>');
+  const tekstfelt = felt.querySelector('.film-tekst');
+  tekstfelt.before(Object.assign(document.createElement('video'), {
+    className: 'glimt', muted: true, playsInline: true, preload: 'none'
+  }));
+  tekstfelt.querySelector('.play').prepend(felt.querySelector('button'));
   const klip = felt.querySelector('.glimt');
+  klip.setAttribute('aria-hidden', 'true');
   function start() {
     if (!klip.src) klip.src = 'video/talentcamp-glimt.mp4';
     klip.currentTime = 0;
@@ -453,7 +517,7 @@ if ($('#udvalg')) {
       <a class="textlink" href="some-cases.html#talentcamp">Læs om videoen →</a>`;
     document.body.append(dialog);
     const film = dialog.querySelector('video');
-    $('#udvalg .film + button').onclick = () => {
+    $('#udvalg .film button').onclick = () => {
       stopEksempler();
       dialog.showModal();
       film.play().catch(() => {});
