@@ -119,7 +119,7 @@ function strandvideo() {
   let synlig = false;
   let automatisk = !mindreBevaegelse.matches && !navigator.connection?.saveData;
   function vaelgUdsnit() {
-    const format = bred.matches ? '-bred' : '';
+    const format = bred.matches ? '-kyst' : '';
     plakat = `billeder/strand-plakat${format}.webp`;
     if (automatisk) film.removeAttribute('poster');
     else film.poster = plakat;
