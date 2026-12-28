@@ -234,11 +234,59 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
 .about .art{display:flex;align-items:end;justify-content:center}
 .about .code{top:12%;left:10%}
 .player{position:absolute;bottom:0;height:100%;width:auto;max-width:none;transform:translateX(10%)}
-.resume-grid h3{margin:1.2rem 0 1.8rem}
-.resume-grid article{border-top:1px solid var(--lightrule);padding:1.6rem 0 1.9rem}
-.resume-grid span{color:#ccd9ed}
-.resume-grid h4{font-size:1.33rem;letter-spacing:-.03em;margin:.55rem 0;line-height:1.2}
-.resume-grid p{color:#f1f3fa;font-size:1.0625rem}
+.resume{
+  --sol:#ffdf88;
+  position:relative;isolation:isolate;overflow:hidden;
+  padding-block:clamp(3rem,4.7vw,5.25rem) clamp(4rem,6vw,6.5rem);
+  background:radial-gradient(ellipse at 94% 0%,#4367a5,transparent 58%),
+    radial-gradient(ellipse at 3% 108%,#355890,transparent 52%),linear-gradient(125deg,#203d6e,#172f56)
+}
+.resume::before,.resume::after{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  width:clamp(34rem,64vw,86rem);aspect-ratio:1.75;
+  background:repeating-radial-gradient(ellipse at center,transparent 0 calc(4% - 1px),#b0d1ff38 4%,transparent calc(4% + 1px));
+  mask-image:radial-gradient(ellipse closest-side,#000 20%,transparent 100%)
+}
+.resume::before{top:-30%;right:-18%;transform:rotate(-25deg)}
+.resume::after{bottom:-34%;left:-21%;transform:rotate(-24deg)}
+.cv-titel{display:flex;align-items:center;gap:clamp(1rem,3vw,3rem);margin-bottom:clamp(1.9rem,3vw,3rem);white-space:nowrap}
+.cv-titel svg{width:clamp(17rem,34vw,34rem);min-width:0}
+.flyspor{stroke:#c6defc;stroke-width:2;stroke-dasharray:6 9}
+@media(prefers-reduced-motion:no-preference){
+  .resume:has(.tegning.synlig) .flyspor{animation:tegn-spor 1.15s ease-out}
+  .resume:has(.tegning.synlig) .cv-titel g{animation:fly-ind 1.15s ease-out;transform-origin:435px 40px}
+}
+@keyframes tegn-spor{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes fly-ind{
+  0%{opacity:0;transform:translate(-85px,8px) rotate(24deg)}
+  45%{opacity:1;transform:translate(-32px,12px) rotate(13deg)}
+  100%{transform:none}
+}
+.resume-grid{--ikon:3.4rem;--akse:calc(var(--ikon) / 2);--afstand:1rem}
+@media(min-width:781px){
+  @supports(grid-template-rows:subgrid){
+    .resume .resume-grid{row-gap:0}
+    .resume-grid>div{display:grid;grid-template-rows:subgrid;grid-row:span 4}
+  }
+}
+.resume-grid h3{margin:0 0 1.4rem;gap:var(--afstand)}
+.resume-grid article{position:relative;padding-left:calc(var(--ikon) + var(--afstand))}
+.resume-grid article:not(:last-child){padding-bottom:clamp(1.7rem,2.4vw,2.5rem)}
+.resume-grid article::before,.resume-grid article::after{
+  content:"";position:absolute;left:var(--akse);transform:translateX(-50%)
+}
+.resume-grid article::before{top:1.28rem;bottom:-.5rem;width:1px;background:#b8d2ff88}
+.resume-grid article:first-of-type::before{top:-1.4rem}
+.resume-grid article:last-child::before{display:none}
+.resume-grid article::after{top:.4rem;width:.84rem;height:.84rem;border-radius:50%;border:2px solid var(--sol)}
+.resume-grid article:first-of-type::after{background:var(--sol);box-shadow:0 0 0 6px #ffdf881c}
+.resume-grid span{display:block;color:var(--sol);font-size:.96rem;font-weight:700;letter-spacing:.015em;line-height:1.65rem}
+.resume-grid h4{font-size:clamp(1.25rem,1.58vw,1.5rem);letter-spacing:-.035em;margin:.26rem 0 .45rem;line-height:1.2}
+.resume-grid p{color:#f2f6ff;font-size:1.0625rem;max-width:49ch}
+@media(max-width:1110px){
+  .resume-grid{--ikon:2.9rem;--afstand:.75rem}
+  .resume-grid p{font-size:1rem}
+}
 .life blockquote{font-size:clamp(1.45rem,2.1vw,2.15rem);line-height:1.35;letter-spacing:-.04em;color:var(--blue);align-self:center}
 .life .textlink{margin-top:.5rem}
 #arbejde,#erfaring{scroll-margin-top:-1rem}
@@ -488,7 +536,14 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
   .about .code{font-size:2rem;width:110%}
   .skills-grid,.resume-grid,.contact-grid{grid-template-columns:1fr;gap:2.5rem}
   .skills p,.life p,.about p:not(.lead){max-width:none}
-  .resume-grid{gap:1rem}
+  .resume-grid{gap:2.65rem}
+  .resume-grid article{padding-left:2.45rem}
+  .resume-grid article::before,.resume-grid article::after{left:.83rem}
+  .resume-grid h3{margin-bottom:1.1rem}
+  .resume-grid article:first-of-type::before{top:-1.1rem}
+  .resume::before{top:-8rem;right:-20rem}
+  .resume::after{bottom:-8rem;left:-18rem}
+  .cv-titel svg{width:min(68%,21rem)}
   .toolbar{align-items:flex-start;flex-direction:column;gap:1rem}
   .filters{gap:.5rem}
   .items{gap:2.6rem 1.2rem}
