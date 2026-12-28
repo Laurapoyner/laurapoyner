@@ -59,7 +59,12 @@ nav a:not([aria-current]):hover .menu-streg{transform:scaleX(1);opacity:.3}
   ::view-transition{background:var(--paper);pointer-events:none}
 }
 @media(max-width:860px) and (prefers-reduced-motion:no-preference){
-  main{animation:side-ind .32s cubic-bezier(.22,1,.36,1)}
+  body{overflow-x:clip}
+  main{animation:mobil-ind .5s .04s cubic-bezier(.28,.55,.24,1) backwards}
+}
+@keyframes mobil-ind{
+  from{opacity:0;transform:translateX(min(30vw,160px))}
+  to{opacity:1;transform:translateX(0)}
 }
 @keyframes side-ud{to{opacity:0;transform:translateY(-6px)}}
 @keyframes side-ind{from{opacity:0;transform:translateY(16px)}}
