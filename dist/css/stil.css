@@ -127,20 +127,21 @@ details[open] summary::after{content:"−"}
 .page-head .wrap{padding-block:clamp(2.4rem,4.2vw,5rem) clamp(3rem,5vw,5.5rem);position:relative}
 .page-head .lead{margin-top:1.2rem;max-width:51ch}
 .page-head .web-drift{margin-top:.7rem;max-width:60ch;font-size:1.05rem}
-.foto-intro{display:grid;grid-template-columns:1.45fr 1fr;gap:8%;margin-top:1.5rem}
-.foto-intro .lead{margin-top:0;max-width:54ch}
-.foto-udstyr h2{font-size:clamp(1.3rem,1.8vw,1.65rem);font-weight:700;letter-spacing:-.04em}
-.foto-udstyr p{font-size:1.06rem;margin-top:.55rem;max-width:45ch}
-.foto-udstyr summary{font-size:1rem;letter-spacing:-.02em;color:var(--blue);padding:.7rem 0;justify-content:start;gap:.65rem}
-.foto-udstyr summary::after{font-size:1.35rem}
+.side-intro{display:grid;grid-template-columns:1.45fr 1fr;gap:8%;margin-top:1.5rem}
+.side-intro .lead{margin-top:0;max-width:54ch}
+.side-intro h2{font-size:clamp(1.3rem,1.8vw,1.65rem);font-weight:700;letter-spacing:-.04em}
+.side-intro > div p{font-size:1.06rem;margin-top:.55rem;max-width:45ch}
+.side-intro summary{font-size:1rem;letter-spacing:-.02em;color:var(--blue);padding:.7rem 0;justify-content:start;gap:.65rem}
+.side-intro summary::after{font-size:1.35rem}
+.kurser ul{padding-left:1.2rem;line-height:1.7}
 .foto-udstyr dl{margin:0 0 1rem}
 .foto-udstyr dt{font-weight:700}
 .foto-udstyr dd{margin:.1rem 0 .75rem;line-height:1.55}
 .foto-udstyr details p{margin:0;font-size:1rem}
 #foto-profil{margin-top:1.3rem}
 @media(max-width:780px){
-  .foto-intro{grid-template-columns:1fr;gap:1.3rem;margin-top:1.2rem}
-  .foto-udstyr p{font-size:1rem;max-width:55ch}
+  .side-intro{grid-template-columns:1fr;gap:1.3rem;margin-top:1.2rem}
+  .side-intro > div p{font-size:1rem;max-width:55ch}
   #foto-profil{margin-top:.65rem}
 }
 .collection{padding-block:clamp(2rem,4vw,4.5rem) clamp(4rem,7vw,7.5rem);min-height:60vh}
