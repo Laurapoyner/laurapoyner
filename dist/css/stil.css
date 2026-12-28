@@ -180,8 +180,13 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
 .enheder{height:100%;width:100%;position:relative;background:linear-gradient(137deg,#d0dcf1,#819cc6);transition:transform .5s ease}
 .enheder.huset{background:linear-gradient(137deg,#ece6dd,#bbada0)}
 .enheder.west-coast-combat{background:linear-gradient(137deg,#e1efec,#80a9ac)}
-.enheder.west-coast-combat .telefon{width:26%;right:4%;bottom:10%}
-.enheder.west-coast-combat .telefon img{clip-path:inset(0 2% 0 0 round 2.2cqw);width:102%;max-width:none}
+.enheder.med-webfilm .telefon{width:23.5%;right:4.5%;bottom:8%}
+.enheder.med-webfilm .skaerm{position:relative;display:block;overflow:hidden;aspect-ratio:828/408}
+.med-webfilm .telefon .skaerm{aspect-ratio:286/490;border-radius:2.2cqw}
+.west-coast-combat .telefon .skaerm{aspect-ratio:304/482}
+.med-webfilm .skaerm img,.med-webfilm .skaerm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;pointer-events:none}
+.med-webfilm .skaerm video{opacity:0;transition:opacity .2s ease}
+.med-webfilm.spiller video.klar{opacity:1}
 .enheder.flagtraening{background:linear-gradient(137deg,#dde4dc,#92aaa2)}
 .enheder .computer,.enheder .telefon{display:block;position:absolute;box-shadow:0 3cqw 6cqw -2cqw #07132770}
 .enheder .computer{width:75%;left:6.5%;top:48%;transform:translateY(-50%);background:#17191c;padding:1.28cqw;border-radius:1.9cqw 1.9cqw .65cqw .65cqw}
@@ -197,6 +202,9 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
 .web-par a:focus-visible{outline:3px solid var(--navy);outline-offset:.25rem}
 .web-links{display:flex;justify-content:center;gap:clamp(1rem,3vw,2.4rem);margin-top:.65rem}
 .web-links a{display:flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.25em;font-weight:700}
+.web-links:has(.vis-webfilm){flex-wrap:wrap;gap:.2rem clamp(.8rem,2vw,1.4rem);align-items:center}
+.web-links .vis-webfilm{justify-content:center;min-width:8rem;background:var(--navy);color:white;font-weight:700;font-size:.94rem}
+@media(max-width:440px){.web-links .vis-webfilm{width:100%}}
 .film{display:block;position:relative;width:100%;height:100%;background:#0b1417;color:var(--cream);overflow:hidden;transition:transform .5s ease}
 .film img{position:absolute;right:-4%;top:0;width:61%;height:100%;object-fit:cover;object-position:50% 12%}
 .film::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b1417 43%,transparent 66%)}

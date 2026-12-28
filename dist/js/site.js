@@ -103,16 +103,70 @@ function videoforside(item, titel = item.titel, tid = item.tid) {
   </span>`;
 }
 
+const webfilm = new Set(['huset', 'west-coast-combat']);
+const mindreBevaegelse = matchMedia('(prefers-reduced-motion: reduce)');
+const mobilfoto = item => webfilm.has(item.id) ? `billeder/${item.id}-mobil-hel.webp` : item.mobil;
+
+// Hent først optagelserne, når nogen vil se dem.
+function bindWebfilm(rod) {
+  rod.querySelectorAll('.med-webfilm').forEach(par => {
+    const felt = par.closest('.item, .feature, .web-par');
+    const knap = felt.parentElement.querySelector('.vis-webfilm');
+    const videoer = [...par.querySelectorAll('video')];
+    let manuelt = false;
+    function stop() {
+      manuelt = false;
+      par.classList.remove('spiller');
+      videoer.forEach(v => v.pause());
+      if (knap) knap.textContent = '▶ Se video';
+    }
+    function start() {
+      if (par.classList.contains('spiller')) return;
+      par.classList.add('spiller');
+      if (knap) knap.textContent = '■ Stop video';
+      for (const v of videoer) {
+        if (!v.src) v.src = v.dataset.fil;
+        v.muted = true;
+        v.currentTime = 0;
+        v.play().catch(err => {
+          if (err.name !== 'AbortError') stop();
+        });
+      }
+    }
+    videoer.forEach(v => {
+      v.onplaying = () => v.classList.add('klar');
+      v.onpause = () => { if (v.paused) v.classList.remove('klar'); };
+    });
+    felt.onpointerenter = e => {
+      if (e.pointerType === 'mouse' && !mindreBevaegelse.matches) start();
+    };
+    felt.onpointerleave = () => { if (!manuelt) stop(); };
+    if (knap) knap.onclick = () => {
+      if (par.classList.contains('spiller')) stop();
+      else { manuelt = true; start(); }
+    };
+    par.addEventListener('stop-webfilm', stop);
+  });
+}
+
+function stopWebfilm() {
+  document.querySelectorAll('.med-webfilm.spiller').forEach(par => par.dispatchEvent(new Event('stop-webfilm')));
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopWebfilm(); });
+mindreBevaegelse.addEventListener('change', stopWebfilm);
+
 // Samme skærmbilleder i oversigten og i casen. Kun i casen er de selvstændige links.
 function enheder(item, aabn = false) {
+  const film = webfilm.has(item.id);
   function skaerm(type, fil, navn) {
-    const billede = `<img loading="${aabn ? 'eager' : 'lazy'}" src="${tekst(fil)}" alt="${tekst(item.alt)} på ${navn.toLowerCase()}">`;
+    const foto = `<img loading="${aabn ? 'eager' : 'lazy'}" src="${tekst(fil)}" alt="${tekst(item.alt)} på ${navn.toLowerCase()}">`;
+    const billede = film ? `<span class="skaerm">${foto}<video data-fil="video/${item.id}-${navn.toLowerCase()}.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></span>` : foto;
     if (!aabn) return `<span class="${type}">${billede}</span>`;
     return `<a class="${type}" href="${tekst(fil)}" target="_blank" rel="noopener" aria-label="${navn} i fuld størrelse">${billede}</a>`;
   }
-  return `<div class="enheder ${tekst(item.id)}">
+  return `<div class="enheder ${tekst(item.id)}${film?' med-webfilm':''}">
     ${skaerm('computer', item.billede, 'Computer')}
-    ${skaerm('telefon', item.mobil, 'Mobil')}
+    ${skaerm('telefon', mobilfoto(item), 'Mobil')}
   </div>`;
 }
 
@@ -167,6 +221,7 @@ if ($('#udvalg')) {
       <h3>${ikon(icon)}${tekst(titel)}</h3>
       <p>${beskrivelse}</p>
     </a>`).join('');
+  bindWebfilm($('#udvalg'));
 }
 
 // Den aktuelle live-shopping-case og collagen vises sammen på SoMe-siden.
@@ -223,6 +278,7 @@ function startOversigt() {
   });
 
   function filtrer(kategori) {
+    stopWebfilm();
     document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed', b.textContent===kategori));
     synlige = liste.filter(i=>kategori==='Alle' || kategorierFor(i).includes(kategori));
     const antal = synlige.length;
@@ -233,6 +289,7 @@ function startOversigt() {
       <div class="media">${motiv(i)}${i.illustration ? '<span class="sample">Illustration</span>' : ''}</div>
       ${erFoto?'':`<div class="description"><span>${tekst(kategorierFor(i).join(' · '))}</span><h2>${tekst(i.titel)}</h2><p>${tekst(i.kort)}</p><span class="read">${side==='projekter'?'Se projekt':'Læs case'}</span></div>`}
     </a>`).join('');
+    bindWebfilm(grid);
   }
 
   function afspiller(klip) {
@@ -267,8 +324,9 @@ function startOversigt() {
   function webVisning(item) {
     return `<div class="media web-par">${enheder(item, true)}</div>
       <div class="web-links">
+        ${webfilm.has(item.id) ? '<button type="button" class="vis-webfilm">▶ Se video</button>' : ''}
         <a href="${tekst(item.billede)}" target="_blank" rel="noopener">Computer ↗</a>
-        <a href="${tekst(item.mobil)}" target="_blank" rel="noopener">Mobil ↗</a>
+        <a href="${tekst(mobilfoto(item))}" target="_blank" rel="noopener">Mobil ↗</a>
       </div>`;
   }
 
@@ -344,9 +402,13 @@ function startOversigt() {
     $('.original img').alt = billede.alt;
     $('.grafiknavn').textContent = billede.alt;
   });
-  dialog.addEventListener('close', ()=>dialog.querySelector('video')?.pause());
+  dialog.addEventListener('close', ()=>{
+    stopWebfilm();
+    dialog.querySelector('video')?.pause();
+  });
 
   function vis(n) {
+    stopWebfilm();
     dialog.querySelector('video')?.pause();
     index = (n+synlige.length)%synlige.length;
     const item = synlige[index];
@@ -371,6 +433,7 @@ function startOversigt() {
             ${item.relateret?`<p><a class="textlink" href="${tekst(item.relateret)}">${tekst(item.henvisning)} →</a></p>`:''}
           </div>
         </article>`;
+    bindWebfilm(dialog);
     $('#nummer').textContent=`${index+1} af ${synlige.length}`;
     dialog.classList.toggle('lightbox',erFoto);
     $('.viewer-nav').hidden = synlige.length<2;
