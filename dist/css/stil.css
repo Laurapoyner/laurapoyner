@@ -200,8 +200,16 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
 .skaerm{background:linear-gradient(140deg,#c8d8ee,#849ecc)}
 .skaerm img{width:89%;height:auto;border-radius:1.6cqw;box-shadow:0 3cqw 6cqw #10254955}
 .butik img{object-position:center 51%}
-.film img{object-position:center 30%}
-.play{position:absolute;bottom:1rem;left:1rem;color:white;padding:.42rem .88rem;font-weight:bold;font-size:.94rem;border-radius:3rem;background:#0c1a32da}
+.film{display:block;position:relative;width:100%;height:100%;background:#0b1417;color:var(--cream);overflow:hidden;transition:transform .5s ease}
+.film img{position:absolute;right:-4%;top:0;width:61%;height:100%;object-fit:cover;object-position:50% 12%}
+.film::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b1417 43%,transparent 66%)}
+.film-tekst{position:absolute;z-index:1;left:6.5%;top:50%;transform:translateY(-50%);text-align:left}
+.film-sport,.play{display:flex;align-items:center;font-size:3cqw;font-weight:bold}
+.film-sport{text-transform:uppercase;letter-spacing:.13em;gap:2cqw}
+.film-sport::before{content:"";width:6.4cqw;height:4.7cqw;background:linear-gradient(90deg,transparent 30%,white 30% 42%,transparent 42%),linear-gradient(#cf1736 42%,white 42% 58%,#cf1736 58%)}
+.film-tekst strong{display:block;margin:4cqw 0 6cqw;font-size:6.5cqw;letter-spacing:-.055em;line-height:1.04}
+.play{gap:2cqw;font-size:3.6cqw;letter-spacing:.03em}
+.play svg{width:9cqw;padding:1.8cqw;border-radius:50%;background:var(--cream);color:#15213b}
 .kort{background:linear-gradient(120deg,#ece6dd,#c4b8aa)}
 .kort img,.opslag img{height:auto;box-shadow:0 2cqw 5cqw #081f4f4a;border-radius:.9cqw}
 .kort img{width:59%;transform:translate(24%,27%) rotate(5deg)}
@@ -211,21 +219,31 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
 .opslag img{width:42%;transform:translate(-58%,6%) rotate(-9deg)}
 .opslag img:last-child{transform:translate(58%,6%) rotate(9deg)}
 .opslag img:first-child{transform:none;z-index:1}
-.paris{background:linear-gradient(126deg,#cd263d,#8c1126);color:var(--cream)}
-.em{display:grid;justify-items:center;gap:2.6cqw;font-size:3cqw;letter-spacing:.14em;text-transform:uppercase}
-.em strong{font:bold italic 21cqw/.9 Arial,sans-serif;letter-spacing:-.08em}
-.em b{font-size:4cqw;border-block:1px solid;padding:.55cqw 2cqw}
+.item[href="#em-paris"] .opslag{background:linear-gradient(130deg,#f6dcd7,#bc6e6c)}
+.item[href="#aarhus-tigers"] .opslag{background:linear-gradient(130deg,#dce5cd,#719384)}
 .case-content>*{min-width:0}
 .case-text .textlink{margin-top:1.3rem;display:inline-block}
 .original{display:grid;justify-items:center;gap:.7rem;cursor:zoom-in}
 .original img{max-height:46dvh;border-radius:.6rem;box-shadow:0 .4rem 1.4rem #203a6917}
+.original.grafik{grid-template-rows:min(46dvh,98vw,34rem) auto;align-items:center}
+.original.grafik img{max-height:100%;object-fit:contain}
 .original span,.grafiknavn{font-size:.92rem;text-align:center}
 .original span{text-decoration:underline;text-underline-offset:.2em}
 .miniaturer{display:flex;gap:.3rem;justify-content:center;margin:.9rem auto .5rem}
 .viewer .miniaturer button{padding:.15rem;min-width:0;min-height:44px;width:4rem;border-radius:.4rem;border:2px solid transparent;justify-content:center}
 .viewer .miniaturer button[aria-pressed=true]{border-color:var(--blue)}
-.miniaturer img{max-height:3.6rem;border-radius:.2rem}
-.film-player{width:100%;max-height:66dvh;aspect-ratio:512/910;display:block;margin:auto;border-radius:.85rem;background:#111b2c;max-width:37.14dvh}
+.miniaturer img{min-width:0;object-fit:contain;max-height:3.6rem;border-radius:.2rem}
+.film-player{width:100%;aspect-ratio:512/910;margin:auto;max-width:37.14dvh;container-type:inline-size}
+.film-player video,.viewer button.afspil{display:block;width:100%;height:100%;padding:0;border:none;border-radius:.85rem;overflow:hidden;background:#0b1417}
+.afspil .film img{inset:0;width:100%;height:auto}
+.afspil .film::after{background:linear-gradient(0deg,#0b1417 30%,transparent 60%)}
+.afspil .film-tekst{top:auto;bottom:7%;transform:none;left:9%}
+.afspil .film-sport{font-size:4cqw;gap:3cqw}
+.afspil .film-sport::before{width:8cqw;height:6cqw}
+.afspil .film-tekst strong{font-size:10cqw;margin:4cqw 0 8cqw}
+.afspil .play{font-size:5.5cqw;gap:4cqw}
+.afspil .play svg{width:16cqw;padding:3cqw;transition:transform .2s ease}
+.afspil:hover .play svg,.afspil:focus-visible .play svg{transform:scale(1.1)}
 @media(min-width:941px) and (max-height:760px){.case-visual{position:static}}
 @media(max-width:1110px){
   :root{--gutter:5.3vw}

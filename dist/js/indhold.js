@@ -85,14 +85,34 @@ const cases = [
     id: 'talentcamp',
     titel: 'Fra nybegynder til landsholdet',
     kategori: 'Video',
-    kort: 'En personlig invitation til kvindelandsholdets åbne træning i flag football.',
-    billede: 'billeder/talentcamp.webp',
+    kort: 'Jeg filmede og klippede en reel om min egen vej til kvindelandsholdet i flag football.',
+    billede: 'billeder/landsholdet.webp',
     video: 'video/talentcamp.mp4',
-    alt: 'Flag football-spiller med bolden i et klip fra talentcampens reel',
-    fag: ['Instagram Reels', 'Videoklipning', 'Undertekster'],
-    opgave: 'Hvordan får man nogen til at møde op til en landsholdstræning i en sport, de aldrig har prøvet? Jeg startede med at fortælle, hvor skeptisk jeg selv var første gang.',
-    loesning: 'Jeg klippede interviewet sammen med træning, kampsituationer og billeder fra landsholdet. Man kan følge historien uden lyd, og dato og sted står i bunden af billedet hele vejen igennem.',
-    rolle: 'Jeg medvirkede selv, klippede videoen og skrev opslaget på dansk og engelsk.'
+    alt: 'Laura smiler i sin røde landsholdstrøje',
+    fag: ['Optagelse', 'Videoklipning', 'Instagram Reels'],
+    opgave: 'Hvordan får man nogen til at møde op til en åben landsholdstræning i en sport, de aldrig har prøvet?',
+    loesning: 'Jeg fortalte, hvor skeptisk jeg selv var, første gang nogen foreslog mig at prøve flag football. Jeg klippede min fortælling sammen med glimt fra træning og kamp, så nye spillere også kunne se, hvad de gik ind til.',
+    rolle: 'Jeg stod selv for hele produktionen. Jeg udviklede idéen, filmede alt materialet og klippede videoen, som jeg også selv medvirker i. Jeg lavede også grafik og undertekster og skrev opslaget på dansk og engelsk.'
+  },
+  {
+    id: 'em-paris',
+    titel: 'EM i flag football · Paris 2025',
+    kategori: 'SoMe',
+    kort: 'I Paris spillede jeg for Danmark og stod samtidig for kvindelandsholdets sociale medier.',
+    billede: 'billeder/em-kamp.webp',
+    alt: 'Kampoptakt · Danmark mod Polen',
+    format: 'opslag',
+    serie: [
+      ['billeder/em-portraet.webp', 'Spillerprofil · Agnete Kiørboe'],
+      ['billeder/em-resultat.webp', 'Slutresultat · Danmark vandt 32–28 over Polen'],
+      ['billeder/em-trup.webp', 'Den danske EM-trup'],
+      ['billeder/em-program.webp', 'Kampprogram · gruppespillet'],
+      ['billeder/em-interview.webp', 'Efter EM · cheftræner Lars Abrahamsen om sit højdepunkt']
+    ],
+    fag: ['Canva', 'Eventdækning', 'Grafisk design'],
+    opgave: 'De, der fulgte med hjemmefra, skulle kunne se, hvem der var udtaget, hvornår Danmark spillede, og hvordan kampene gik.',
+    loesning: 'Før EM præsenterede jeg truppen og spillerne. Til kampen mod Polen lavede jeg både en optakt og et opslag med resultatet. Efter EM gav jeg plads til cheftrænerens egne ord i en karrusel med tre spørgsmål.',
+    rolle: 'Jeg designede opslagene i Canva og stod for kvindelandsholdets sociale medier under EM. Jeg spillede også selv med for Danmark.'
   },
   {
     id: 'segway',
@@ -115,35 +135,42 @@ const cases = [
     rolle: 'Jeg lavede layout, billedkomposition og de seks versioner på dansk, tysk og engelsk.'
   },
   {
+    id: 'aarhus-tigers',
+    titel: 'Aarhus Tigers Flag Football',
+    kategori: 'SoMe',
+    kort: 'Fem opslag om rekruttering, kampdage og DM i klubbens grønne farver.',
+    billede: 'billeder/tigers-dm.webp',
+    alt: 'Optakt til DM i Valby',
+    format: 'opslag',
+    serie: [
+      ['billeder/tigers-gameweek.webp', 'Kampuge · modstandere og spilletider i Odense'],
+      ['billeder/tigers-trup.webp', 'Holdopstilling · 11. april'],
+      ['billeder/tigers-resultat.webp', 'Resultater fra to kampe'],
+      ['billeder/tigers-rekruttering.webp', 'Spillere søges til Copenhagen Bowl']
+    ],
+    fag: ['Canva', 'Sportsgrafik', 'Rekruttering'],
+    opgave: 'Hvem er med på holdet, hvor spiller vi, og hvordan gik det? De spørgsmål går igen, hver gang Aarhus Tigers skal i kamp.',
+    loesning: 'Jeg brugte spillere i bevægelse og klubbens grønne farve som gennemgående elementer. På kampdagen er der plads til navne og spilletider. I optakten til DM lod jeg én spiller og den store overskrift fylde.',
+    rolle: 'Jeg designede grafikken i Canva til Aarhus Tigers Flag Football. Jeg lavede også et opslag for at finde ekstra spillere til Copenhagen Bowl.'
+  },
+  {
     id: 'copenhagen-bowl',
     titel: 'Copenhagen Bowl',
     kategori: 'SoMe',
     kort: 'Instagram-grafik til de internationale hold ved Copenhagen Bowl 2026.',
-    billede: 'billeder/bowl-elite.webp',
-    alt: 'Deltagende hold i Elite',
+    billede: 'billeder/bowl-divisioner.webp',
+    alt: 'Divisioner · Women og Co-ed',
     format: 'opslag',
     serie: [
-      ['billeder/bowl-competitive.webp', 'Deltagende hold i Competitive'],
-      ['billeder/bowl-puljer.webp', 'Competitive · pulje A til D'],
-      ['billeder/bowl-leisure.webp', 'Leisure · pulje D til F']
+      ['billeder/bowl-elite.webp', 'Deltagende hold i Elite'],
+      ['billeder/bowl-puljer.webp', 'Competitive · pulje A til D']
     ],
-    fag: ['Instagram', 'Grafisk design', 'Turnering'],
+    fag: ['Canva', 'Instagram', 'Grafisk design'],
     opgave: 'Med 110 hold til Copenhagen Bowl skulle deltagerne hurtigt kunne finde deres eget hold og se, hvem de skulle møde.',
     loesning: 'Jeg delte opslagene op efter division. På holdlisterne viser flag, hvor holdene kommer fra. Da puljerne var klar, fik hver pulje sin egen boks, så man kan aflæse den på en telefon.',
     rolle: 'Jeg står for turneringens sociale medier og har lavet grafikken til både holdpræsentationer og puljeinddeling.',
     relateret: 'projekter.html#copenhagen-bowl',
     henvisning: 'Se hjemmesiden og integrationen med SportApp'
-  },
-  {
-    id: 'em-paris',
-    titel: 'EM i flag football · Paris 2025',
-    kategori: 'SoMe',
-    kort: 'Til EM i Paris var jeg både spiller og SoMe-ansvarlig for kvindelandsholdet.',
-    illustration: 'paris',
-    fag: ['Landsholdet', 'SoMe', 'Eventdækning'],
-    opgave: 'Hvordan giver man dem derhjemme en fornemmelse af at være med til EM, når de ikke selv står på sidelinjen?',
-    loesning: 'Jeg delte oplevelser fra slutrunden set med en spillers øjne. På den måde kunne de derhjemme følge både kampene og livet på holdet mellem kampene.',
-    rolle: 'Jeg stod for kvindelandsholdets sociale medier under EM i Paris i 2025 og spillede selv med for Danmark.'
   },
   {
     id: 'huset-live',

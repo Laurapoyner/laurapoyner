@@ -28,7 +28,7 @@ Du kan frit blande høj- og bredformat. Galleriet beskærer forhåndsvisningerne
 
 Kopiér et objekt i `projekter` eller `cases` i samme fil. Ret titel og tekster, og giv casen et kort, unikt `id` uden mellemrum. Feltet `billede` kan indeholde en sti som `billeder/butik.webp`. Så erstatter det din illustration. Brug helst et bredt skærmbillede uden kundeoplysninger eller interne nøgletal. I en SoMe-case kan du også bruge et opslag i højformat.
 
-For en serie skal du angive første grafik i `billede` med en beskrivelse i `alt`. Tilføj resten i `serie` som par af filsti og beskrivelse. Se Segway for brede kort og Copenhagen Bowl for lodrette opslag. Videoer ligger i `dist/video`. I talentcampen viser feltet `video` vej til en MP4-fil med H.264 og AAC, mens `billede` bruges som videoens forside.
+For en serie skal du angive første grafik i `billede` med en beskrivelse i `alt`. Tilføj resten i `serie` som par af filsti og beskrivelse. Se Segway for brede kort og Copenhagen Bowl for lodrette opslag. Videoer ligger i `dist/video`. I talentcampen viser feltet `video` vej til en MP4-fil med H.264 og AAC, mens `billede` er et stillbillede uden undertekster. `videoforside()` i `dist/js/site.js` viser titel og varighed hen over billedet. Ret dem også, hvis du udskifter videoen.
 
 Angiv felterne `link` og `linktekst` for at linke til en hjemmeside, en reel eller et opslag. Udelad dem ved interne projekter. Åbn casen og kopiér adressen for at dele den. Bevar eksisterende id’er, så tidligere delte links stadig virker.
 

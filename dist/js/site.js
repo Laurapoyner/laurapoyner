@@ -91,14 +91,26 @@ $('#kopier').addEventListener('click', async () => {
   window.setTimeout(() => { label.textContent='Kopiér mailadresse'; }, 3500);
 });
 
+// Samme portræt på forsiden og i afspilleren. Teksten forbliver skarp i alle størrelser.
+function videoforside(item) {
+  return `<span class="film">
+    <img src="${tekst(item.billede)}" alt="${tekst(item.alt)}">
+    <span class="film-tekst">
+      <span class="film-sport">Flag football</span>
+      <strong>Fra nybegynder<br>til landsholdet</strong>
+      <span class="play"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4v16l13-8z"/></svg>0:38</span>
+    </span>
+  </span>`;
+}
+
 // Illustrationerne er små, statiske eksempler. De viser ingen interne butikstal.
 function motiv(item) {
   if (item.fil) return `<img loading="lazy" class="photo" src="${tekst(item.fil)}" alt="${tekst(item.alt)}">`;
+  if (item.video) return videoforside(item);
   if (item.billede) {
     const billeder = [item.billede, ...(item.serie || []).slice(0,2).map(([fil])=>fil)];
-    return `<div class="cover ${item.video?'film':tekst(item.format)}">
+    return `<div class="cover ${tekst(item.format)}">
       ${billeder.map((fil,n)=>`<img loading="lazy" src="${tekst(fil)}" alt="${n?'':tekst(item.alt || item.titel)}">`).join('')}
-      ${item.video?'<span class="play">▶ &nbsp; 0:38</span>':''}
     </div>`;
   }
   const stock = `<div class="stock"><strong>Salg & lager</strong><div><b>Omsætning<br>178.430 kr.</b><b>Varer solgt<br>462</b><b>Lager<br>1.085 stk.</b></div>
@@ -111,7 +123,6 @@ function motiv(item) {
     lager: `<div class="laptop">${stock}</div>`,
     mobil: `<div class="phone">${mobile}</div>`,
     playbook: `<div class="phone">${plan}</div>`,
-    paris: '<div class="em"><span>Danmark &nbsp; / &nbsp; Flag football</span><strong>Paris</strong><b>EM &nbsp; 2025</b></div>',
     live: `<div class="phone">${post}</div>`
   };
   return `<div aria-hidden="true" class="mock ${item.illustration}">${visninger[item.illustration] || ''}</div>`;
@@ -170,10 +181,13 @@ function startOversigt() {
   }
 
   function caseMedie(item) {
-    if (item.video) return `<video class="film-player" controls playsinline preload="none" poster="${tekst(item.billede)}" aria-label="${tekst(item.titel)}" src="${tekst(item.video)}"></video>`;
+    if (item.video) return `<div class="film-player">
+      <video hidden controls playsinline preload="none" aria-label="${tekst(item.titel)}" src="${tekst(item.video)}"></video>
+      <button class="afspil" type="button" aria-label="Afspil video · ${tekst(item.titel)}">${videoforside(item)}</button>
+    </div>`;
     if (!item.billede) return `<div class="media">${motiv(item)}</div><p class="example-caption">Designillustration</p>`;
     const fotoserie = [[item.billede, item.alt || item.titel], ...(item.serie || [])];
-    return `<a class="original" href="${tekst(item.billede)}" target="_blank" rel="noopener">
+    return `<a class="original${item.format==='opslag'?' grafik':''}" href="${tekst(item.billede)}" target="_blank" rel="noopener">
         <img src="${tekst(item.billede)}" alt="${tekst(item.alt || item.titel)}">
         <span>Åbn i fuld størrelse ↗</span>
       </a>
@@ -182,6 +196,23 @@ function startOversigt() {
       </div><p class="grafiknavn" aria-live="polite">${tekst(item.alt || item.titel)}</p>` : ''}`;
   }
   dialog.addEventListener('click', e=>{
+    const start = e.target.closest('.afspil');
+    if (start) {
+      const film = dialog.querySelector('video');
+      start.hidden = true;
+      film.hidden = false;
+      film.focus({preventScroll:true});
+      film.play().catch(() => {
+        if (film.error && film.isConnected) {
+          const link = document.createElement('a');
+          link.href = film.src;
+          link.textContent = 'Åbn videoen direkte ↗';
+          link.className = 'textlink';
+          film.after(link);
+        }
+      });
+      return;
+    }
     const knap = e.target.closest('.miniaturer button');
     if (!knap) return;
     const billede = knap.querySelector('img');
@@ -194,6 +225,7 @@ function startOversigt() {
   dialog.addEventListener('close', ()=>dialog.querySelector('video')?.pause());
 
   function vis(n) {
+    dialog.querySelector('video')?.pause();
     index = (n+synlige.length)%synlige.length;
     const item = synlige[index];
     $('#visning').innerHTML = erFoto
