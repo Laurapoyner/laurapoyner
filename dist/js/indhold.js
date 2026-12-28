@@ -4,7 +4,8 @@
 const kontakt = {
   email: 'laurapoyner@hotmail.com',
   foto: 'seenbypoyner',
-  github: 'Laurapoyner'
+  github: 'Laurapoyner',
+  linkedin: 'https://www.linkedin.com/in/laurapoyner/'
 };
 
 const projekter = [

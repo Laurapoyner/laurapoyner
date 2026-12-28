@@ -12,7 +12,10 @@ const menu = [
 
 const tegn = {
   mail: '<rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/>',
-  instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.25"/><circle cx="17.5" cy="6.5" r=".65" fill="currentColor"/>',
+  instagram: '<g stroke-width="2.05"><rect x="1.8" y="1.8" width="20.4" height="20.4" rx="6"/><circle cx="12" cy="12" r="4.8"/></g><circle cx="18.05" cy="5.95" r="1.36" fill="currentColor" stroke="none"/>',
+  linkedin: '<path fill="currentColor" stroke="none" fill-rule="evenodd" d="M2.6 1h18.8A1.6 1.6 0 0 1 23 2.6v18.8a1.6 1.6 0 0 1-1.6 1.6H2.6A1.6 1.6 0 0 1 1 21.4V2.6A1.6 1.6 0 0 1 2.6 1ZM6 4.1a1.92 1.92 0 1 0 0 3.84A1.92 1.92 0 1 0 6 4.1ZM4.35 9.4v10.35h3.3V9.4Zm5.4 0v10.35h3.26v-5.12c0-1.35.27-2.67 1.98-2.67 1.69 0 1.72 1.56 1.72 2.76v5.03h3.25v-5.69c0-2.79-.6-4.94-3.85-4.94-1.57 0-2.63.87-3.07 1.68h-.06V9.4Z"/>',
+  github: '<path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.04 1.77 2.71 1.26 3.38.96.1-.75.41-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.19-3.12-.12-.29-.52-1.48.11-3.08 0 0 .98-.31 3.19 1.19a11 11 0 0 1 5.82 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.79.12 3.08.74.81 1.19 1.85 1.19 3.12 0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.06.79 2.15v3.19c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>',
+  op: '<path d="M12 21V3m-7 7 7-7 7 7"/>',
   web: '<path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/>',
   foto: '<rect x="2" y="6" width="20" height="15" rx="3"/><path d="m7 6 2-3h6l2 3"/><circle cx="12" cy="13" r="4"/>',
   video: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18M8 3l3 6m3-6 3 6m-7 3v6l5-3z"/>',
@@ -86,12 +89,21 @@ if (side === 'om') {
 function tekst(s) {
   return String(s ?? '').replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 }
-const instagram = (navn, stil='textlink') => `<a class="${stil}" href="https://www.instagram.com/${navn}/" target="_blank" rel="noopener noreferrer">${ikon('instagram')}@${navn}</a>`;
+const profiler = {
+  instagram: [`https://www.instagram.com/${kontakt.foto}/`, '@' + kontakt.foto],
+  github: [`https://github.com/${kontakt.github}`, 'GitHub'],
+  linkedin: [kontakt.linkedin, 'LinkedIn']
+};
+function profil(type, stil = 'footer-link') {
+  const [url, navn] = profiler[type];
+  const label = type === 'instagram' ? ` aria-label="Instagram ${navn}"` : '';
+  return `<a class="${stil}" href="${tekst(url)}"${label} target="_blank" rel="noopener noreferrer">${ikon(type)}${tekst(navn)}</a>`;
+}
 
 $('#top').innerHTML = `<div class="wrap bar">
   <a class="brand" href="index.html" aria-label="Laura Poyner – Forside"><img width="94" height="64" src="ikoner/lp.svg" alt="LP"></a>
   <nav aria-label="Hovedmenu" id="menu">${menu.map(([key,label,link]) =>
-    `<a href="${link}" ${key===side?'aria-current="page"':''}>${tekst(label)}</a>`).join('')}</nav>
+    `<a href="${link}" ${key===side?'aria-current="page"':''}>${tekst(label)}<span class="menu-streg" aria-hidden="true"></span></a>`).join('')}</nav>
   <a class="button contact" href="#kontakt">${ikon('mail')}Kontakt</a>
   <button type="button" class="menu-toggle" aria-label="Åbn menu" aria-controls="menu" aria-expanded="false">${ikon('menu')}</button>
 </div>`;
@@ -114,12 +126,17 @@ $('#kontakt').innerHTML = `<div class="strandfelt">
     <div class="colophon">
       <span>© ${new Date().getFullYear()} Laura Poyner</span>
       <span>${ikon('sted')}Hvide Sande, Danmark</span>
-      ${instagram(kontakt.foto,'footer-link')}
-      <a href="https://github.com/${kontakt.github}" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="#top">Til toppen</a>
+      <div class="profiler">
+        ${profil('instagram')}
+        ${profil('github')}
+        ${profil('linkedin')}
+      </div>
+      <a class="footer-link" href="#top">${ikon('op')}Til toppen</a>
     </div>
   </div>`;
-if ($('#foto-profil')) $('#foto-profil').innerHTML = instagram(kontakt.foto,'button');
+if ($('#foto-profil')) $('#foto-profil').innerHTML = profil('instagram','button');
+if ($('#kode-profil')) $('#kode-profil').innerHTML = profil('github','textlink');
+if ($('#cv-profil')) $('#cv-profil').innerHTML = profil('linkedin','textlink');
 
 const menuKnap = $('.menu-toggle');
 function visMenu(open) {
