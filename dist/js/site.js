@@ -125,6 +125,21 @@ function lagerIllustration() {
 }
 
 function motiv(item) {
+  if (item.format === 'annoncer' && item.soegeeksempel) {
+    const [fil, navn] = item.serie[0];
+    return `<div class="annoncecover">
+      <div><strong>Meta Ads</strong>
+        <img loading="lazy" src="${tekst(fil)}" alt="Facebook-annonce for ${tekst(navn.toLowerCase())}">
+      </div>
+      <div><strong>Google Ads</strong>
+        <div class="soegefelt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>${tekst(navn.toLowerCase())} til kvinder</div>
+        <div class="annonceudsnit"><small>Fiktiv søgeannonce</small>
+          <span>${tekst(item.soegeeksempel.titel)}</span>
+          ${tekst(item.soegeeksempel.beskrivelse)}
+        </div>
+      </div>
+    </div>`;
+  }
   if (item.illustration === 'lager') return lagerIllustration();
   if (item.fil) return `<img loading="lazy" class="photo" src="${tekst(item.fil)}" alt="${tekst(item.alt)}">`;
   if (item.film) return item.film.length === 1

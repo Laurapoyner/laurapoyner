@@ -207,10 +207,18 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
 .item[href="#dragons-proevetraening"] .film,.case-content:has(video[src*="dragons"]) .film{background:#211419}
 .item[href="#dragons-proevetraening"] .film::after{background:linear-gradient(90deg,#211419 43%,transparent 66%)}
 .film:has(img[src*="dragons"]) .film-sport::before{display:none}
-.annoncer,.annoncepar{background:linear-gradient(135deg,#e1e9f4,#bbcce1)}
-.annoncer img{width:auto;height:85%;box-shadow:0 2cqw 5cqw #081f4f40;border-radius:1cqw}
-.annoncer img:first-child{transform:translateX(-34%) rotate(-4deg)}
-.annoncer img:last-child{transform:translateX(89%) rotate(5deg)}
+.annoncecover,.annoncepar{background:linear-gradient(135deg,#e1e9f4,#bbcce1)}
+.annoncecover{height:100%;display:grid;grid-template-columns:24cqw 54cqw;gap:7cqw;place-content:center;color:var(--navy);transition:transform .5s ease}
+.annoncecover strong{display:block;font-size:4.7cqw;letter-spacing:-.04em;line-height:1.2;margin-bottom:2.4cqw}
+.annoncecover img,.soegefelt,.annonceudsnit{background:white;border-radius:1.65cqw;box-shadow:0 1.2cqw 3.2cqw #203a6926}
+.annoncecover img{width:100%}
+.soegefelt,.annonceudsnit{font:2.55cqw/1.35 Arial,sans-serif;letter-spacing:normal;color:#34383e}
+.soegefelt{display:flex;align-items:center;gap:2cqw;border-radius:8cqw;padding:2.4cqw 3cqw;margin-bottom:2.5cqw}
+.soegefelt svg{width:3.3cqw;color:#53617a}
+.annoncecover>div:last-child{display:flex;flex-direction:column}
+.annonceudsnit{flex:1;display:flex;flex-direction:column;justify-content:center;padding:3.4cqw;font-size:2.8cqw}
+.annonceudsnit small{font-weight:bold;font-size:2.4cqw}
+.annonceudsnit span{display:block;margin:1.6cqw 0;color:#1a3797;font-size:3.75cqw;line-height:1.16}
 .annoncepar{display:flex;align-items:start;gap:4%;justify-content:center;padding:6% 3% 4%;border-radius:.9rem;container-type:inline-size}
 .annoncepar a{display:grid;justify-items:center;gap:.8rem;text-align:center;font-size:clamp(.72rem,4cqw,.95rem);font-weight:bold;cursor:zoom-in}
 .annoncepar a:first-child{width:53%}
