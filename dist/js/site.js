@@ -4,7 +4,7 @@ const $ = selector => document.querySelector(selector);
 const side = document.body.dataset.side;
 const menu = [
   ['forside', 'Forside', 'index.html'],
-  ['projekter', 'Projekter', 'projekter.html'],
+  ['projekter', 'Hjemmesider & webapps', 'projekter.html'],
   ['some-cases', 'SoMe & grafik', 'some-cases.html'],
   ['billeder', 'Billeder', 'billeder.html'],
   ['om', 'Om mig', 'om-mig.html']
@@ -32,7 +32,7 @@ const instagram = (navn, stil='textlink') => `<a class="${stil}" href="https://w
 $('#top').innerHTML = `<div class="wrap bar">
   <a class="brand" href="index.html" aria-label="Laura Poyner – Forside"><img width="94" height="64" src="ikoner/lp.svg" alt="LP"></a>
   <nav aria-label="Hovedmenu" id="menu">${menu.map(([key,label,link]) =>
-    `<a href="${link}" ${key===side?'aria-current="page"':''}>${label}</a>`).join('')}</nav>
+    `<a href="${link}" ${key===side?'aria-current="page"':''}>${tekst(label)}</a>`).join('')}</nav>
   <a class="button contact" href="#kontakt">${ikon('mail')}Kontakt</a>
   <button type="button" class="menu-toggle" aria-label="Åbn menu" aria-controls="menu" aria-expanded="false">${ikon('menu')}</button>
 </div>`;
@@ -144,14 +144,14 @@ function motiv(item) {
 
 if ($('#udvalg')) {
   const felter = [
-    ['web','Projekter','Hjemmesider og interne systemer',projekter[0],'projekter'],
+    ['web','Hjemmesider & webapps','Fra turneringstilmelding til lagerstyring',projekter[0],'projekter'],
     ['video','SoMe & grafik','Video, kampagner og grafisk design',cases[0],'some-cases'],
     ['foto','Billeder','Sport, portrætter og dyr',fotos[0],'billeder']
   ];
   $('#udvalg').innerHTML = felter.filter(f=>f[3]).map(([icon,titel,beskrivelse,item,url]) =>
     `<a href="${url}.html" class="feature">
       <div class="media">${motiv(item)}</div>
-      <h3>${ikon(icon)}${titel}</h3>
+      <h3>${ikon(icon)}${tekst(titel)}</h3>
       <p>${beskrivelse}</p>
     </a>`).join('');
 }

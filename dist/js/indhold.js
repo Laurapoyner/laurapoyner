@@ -67,7 +67,7 @@ const projekter = [
   {
     id: 'flagtraening',
     titel: 'Træningsplan til flag football',
-    kategori: 'Hjemmesider',
+    kategori: 'Webapps',
     kort: 'En webapp til at finde øvelser og holde styr på tiden ude på banen.',
     billede: 'billeder/flag-computer.webp',
     mobil: 'billeder/flag-mobil.webp',
