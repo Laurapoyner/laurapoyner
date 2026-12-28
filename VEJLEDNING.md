@@ -26,7 +26,7 @@ Du kan frit blande høj- og bredformat. Galleriet beskærer forhåndsvisningerne
 
 ### Del en ny case
 
-Kopiér et objekt i `projekter` eller `cases` i samme fil. Ret titel og tekster, og giv casen et kort, unikt `id` uden mellemrum. Feltet `billede` kan indeholde en sti som `billeder/butik.webp`. Til en mobil plukliste kan du bruge formatet `plukliste`. I Salg & lager indeholder `ekstra` den anden visning, som har sit eget billedpar og sin egen forklaring. Brug helst et bredt skærmbillede uden kundeoplysninger eller interne nøgletal. I en SoMe-case kan du også bruge et opslag i højformat.
+Kopiér et objekt i `projekter` eller `cases` i samme fil. Ret titel og tekster, og giv casen et kort, unikt `id` uden mellemrum. Feltet `billede` kan indeholde en sti som `billeder/butik.webp`. Til en mobil plukliste kan du bruge formatet `plukliste`. Brug kun illustrationen med fiktive tal til Salg & lager. Skærmbilleder fra analysesystemet skal holdes ude af porteføljen, også i andre cases. Brug helst et bredt skærmbillede uden kundeoplysninger eller interne nøgletal. I en SoMe-case kan du også bruge et opslag i højformat.
 
 Hvis en case passer under flere filtre, kan du sætte `kategori: 'SoMe'` og `ogsaa: ['Grafisk design']` på samme case. Den vises én gang i oversigten og kan findes under begge filtre.
 

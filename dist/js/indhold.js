@@ -45,18 +45,9 @@ const projekter = [
     titel: 'Salg & lager',
     kategori: 'Systemer',
     kort: 'Hvilke varer skal vi bestille igen? Jeg koblede data fra kassesystemets API med tidligere sæsoners salg og lager.',
-    billede: 'billeder/salg-computer.webp',
-    mobil: 'billeder/salg-mobil.webp',
-    alt: 'Salgsoverblik med valg af butik, periode og salgstype',
-    visning: 'Salg',
-    indsigt: 'Sammenlign omsætning, antal solgte varer og bruttoavance med samme periode sidste år. Se forskellen på butikker, mærker og varegrupper, eller adskil live-shopping fra øvrigt webshopsalg.',
-    ekstra: {
-      visning: 'Lager',
-      billede: 'billeder/lager-computer.webp',
-      mobil: 'billeder/lager-mobil.webp',
-      alt: 'Lageranalyse med filtre for salgshastighed og lagerbinding',
-      indsigt: 'Se, hvor længe en vare har ligget på lager, hvor meget kapital den binder, og hvor stor en andel der er solgt. Sammenhold lageret med 3, 6 eller 12 måneders salg, og find fx varer helt uden salg.'
-    },
+    illustration: 'lager',
+    salg: 'Sammenlign omsætning, antal solgte varer og bruttoavance med samme periode sidste år, fordelt på butikker, mærker og varegrupper.',
+    lager: 'Se lagerets alder, hvor meget kapital varerne binder, og hvor stor en andel der er solgt på 3, 6 eller 12 måneder.',
     fag: ['API-integration', 'Dataanalyse', 'Indkøb'],
     opgave: 'Da HUSET skiftede kassesystem, blev det svært at sammenligne nye salgstal med tidligere sæsoner. Før næste indkøb skulle vi kunne se, hvad der solgte godt, og hvor vi havde købt for meget hjem.',
     loesning: 'Systemet henter automatisk salgs- og lagerdata via kassesystemets API og samler dem med historiske data fra det tidligere system. Indkøberen kan gå fra et mærke til en enkelt model og se, om den sorte trøje skal genbestilles i alle størrelser eller kun i medium.',
@@ -306,13 +297,12 @@ const cases = [
     format: 'livesalg',
     billede: 'billeder/live-invitation.webp',
     alt: 'Invitation til Pre Black Friday med stylingtips og live-shopping',
-    serie: [['billeder/live-filter.webp', 'Salgsoverblik med live-shopping fra Sprii valgt som salgstype']],
     fag: ['Live-shopping', 'Sprii', 'Shopify'],
     opgave: 'Hvordan falder jakken, når man har den på? Og hvad kan man sætte den sammen med? Vi ville give kunderne mulighed for at stille de samme spørgsmål hjemmefra, som de ville stille i butikken.',
     loesning: 'Før Black Friday inviterede vi til live-shopping på Facebook. Under udsendelsen viste vi tøjet i bevægelse, satte det sammen på forskellige måder og svarede på spørgsmål. Med Sprii kunne vi knytte de viste varer til vores Shopify-webshop.',
     rolle: 'Jeg arbejdede med indholdet, annonceringen og den tekniske opsætning. Da jeg senere byggede vores analyseværktøj, lavede jeg et filter, så vi kunne se salget fra Sprii for sig og sammenligne det med resten af webshoppens salg.',
     relateret: 'projekter.html#lageranalyse',
-    henvisning: 'Se analyseværktøjet til salg og lager'
+    henvisning: 'Læs om salgs- og lageranalysen'
   }
 ];
 

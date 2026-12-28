@@ -49,14 +49,9 @@ for (const [type, liste] of Object.entries(data)) {
         assert(i.billede && i.mobil && i.alt && i.billede !== i.mobil, 'Tjek computer- og mobilbillede i ' + i.id);
         tjekFil(i.mobil);
       }
-      if (i.ekstra) {
-        for (const v of [i, i.ekstra]) {
-          assert(v.visning && v.indsigt && v.alt && v.mobil !== v.billede, 'Tjek visning i '+i.id);
-          tjekFil(v.billede);
-          tjekFil(v.mobil);
-        }
-      }
-      if (i.kategori === 'Video') {
+      if (i.id === 'lageranalyse') {
+        assert(i.illustration === 'lager' && i.salg && i.lager && !i.billede && !i.mobil, 'Brug kun illustrationen til Salg & lager');
+      } else if (i.kategori === 'Video') {
         assert(i.film?.length && new Set(i.film.map(k=>k.video)).size === i.film.length, 'Manglende eller gentaget video i ' + i.id);
         for (const k of i.film) {
           assert(k.titel?.trim() && k.alt?.trim() && /^\d+:[0-5]\d$/.test(k.tid), 'Tjek videotekst og tid i ' + i.id);

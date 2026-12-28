@@ -116,7 +116,16 @@ function enheder(item, aabn = false) {
   </div>`;
 }
 
+// Fiktive tal. Ingen skærmbilleder fra det interne analysesystem.
+function lagerIllustration() {
+  const stock = `<div class="stock"><strong>Salg & lager</strong><div><b>Omsætning<br>178.430 kr.</b><b>Varer solgt<br>462</b><b>Lager<br>1.085 stk.</b></div>
+    <svg viewBox="0 0 280 60"><path d="M0 10H280M0 30H280 M0 50H280" stroke="#e2e8f4"/><path d="M0 52L24 45 47 48 78 22 110 33 130 23 165 27 210 8 233 16 268 6" stroke="#3e5f9d" stroke-width="2.5" fill="none"/></svg>
+    <div class="columns"><span>Modeller</span><span>Solgt</span><span>På lager</span><span>Skjorter</span><span>147</span><span>276</span></div></div>`;
+  return `<div aria-hidden="true" class="mock lager"><div class="laptop">${stock}</div></div>`;
+}
+
 function motiv(item) {
+  if (item.illustration === 'lager') return lagerIllustration();
   if (item.fil) return `<img loading="lazy" class="photo" src="${tekst(item.fil)}" alt="${tekst(item.alt)}">`;
   if (item.film) return item.film.length === 1
     ? videoforside(item.film[0])
@@ -179,7 +188,7 @@ function startOversigt() {
     $('.result').textContent = antal+' '+navne[antal===1?0:1];
     note.hidden = true;
     grid.innerHTML = synlige.map(i=>`<a href="#${i.id}" class="item" aria-haspopup="dialog">
-      <div class="media">${motiv(i)}</div>
+      <div class="media">${motiv(i)}${i.illustration ? '<span class="sample">Illustration</span>' : ''}</div>
       ${erFoto?'':`<div class="description"><span>${tekst(kategorierFor(i).join(' · '))}</span><h2>${tekst(i.titel)}</h2><p>${tekst(i.kort)}</p><span class="read">${side==='projekter'?'Se projekt':'Læs case'}</span></div>`}
     </a>`).join('');
   }
@@ -205,22 +214,16 @@ function startOversigt() {
       <div class="web-links">
         <a href="${tekst(item.billede)}" target="_blank" rel="noopener">Computer ↗</a>
         <a href="${tekst(item.mobil)}" target="_blank" rel="noopener">Mobil ↗</a>
-      </div>${item.indsigt ? `<p class="indsigt">${tekst(item.indsigt)}</p>` : ''}`;
+      </div>`;
   }
 
   function caseMedie(item) {
     if (item.format === 'annoncer') return annonceeksempler([[item.billede, item.alt], ...item.serie]);
-    if (item.format === 'livesalg') {
-      const fotos = [[item.billede,item.alt], ...item.serie];
-      return `<div class="live-fotos">${fotos.map(([fil,alt],n)=>`
-        <a href="${tekst(fil)}" target="_blank" rel="noopener">
-          <img src="${tekst(fil)}" alt="${tekst(alt)}">
-          <span>${n?'Filter til salg fra Sprii':'Invitationen på Facebook'}&nbsp;↗</span>
-        </a>`).join('')}</div>`;
-    }
-    if (item.ekstra) return `<div class="analysevalg" role="group" aria-label="Vælg analyse">
-      ${[item,item.ekstra].map((v,n)=>`<button type="button" aria-pressed="${n===0}" data-analyse="${n}">${tekst(v.visning)}</button>`).join('')}
-      </div><div class="analysevisning" aria-live="polite">${webVisning(item)}</div>`;
+    if (item.illustration === 'lager') return `<figure>
+      <div class="media analysefoto">${lagerIllustration()}</div>
+      <figcaption class="example-caption">Illustration med fiktive tal</figcaption>
+    </figure>
+    <dl class="indsigt"><dt>Salg</dt><dd>${tekst(item.salg)}</dd><dt>Lager</dt><dd>${tekst(item.lager)}</dd></dl>`;
     if (item.mobil) return webVisning(item);
     if (item.film) {
       const film = item.film;
@@ -245,14 +248,6 @@ function startOversigt() {
       </div><p class="grafiknavn" aria-live="polite">${tekst(item.alt || item.titel)}</p>` : ''}`;
   }
   dialog.addEventListener('click', e=>{
-    const valg = e.target.closest('[data-analyse]');
-    if (valg) {
-      const item = synlige[index];
-      const visning = valg.dataset.analyse === '1' ? {...item.ekstra, id:item.id} : item;
-      dialog.querySelectorAll('[data-analyse]').forEach(b=>b.setAttribute('aria-pressed', b===valg));
-      dialog.querySelector('.analysevisning').innerHTML = webVisning(visning);
-      return;
-    }
     const start = e.target.closest('.afspil');
     if (start) {
       const film = dialog.querySelector('video');
