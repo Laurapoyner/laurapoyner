@@ -217,6 +217,21 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
 .annoncepar a:last-child{width:36%}
 .annoncepar span{overflow-wrap:anywhere;letter-spacing:-.03em}
 .annoncepar img{height:min(65cqw,49dvh);width:auto;border-radius:.4rem;box-shadow:0 .4rem 1rem #203a6926}
+.soegeannonce{margin-top:1.15rem}
+.soegeannonce figcaption{font-size:.92rem;font-weight:bold;margin-bottom:.6rem}
+.soegeresultat{background:#fff;color:#34383e;padding:1rem 1.25rem;border-radius:.9rem;letter-spacing:0;font: .94rem/1.4 Arial,sans-serif}
+.soegeresultat>small{font-weight:bold;font-size:.81rem}
+.afsender{display:flex;align-items:center;gap:.6rem;margin:.75rem 0 .45rem;line-height:1.25}
+.afsender small{display:block;color:#575c60}
+.afsender b{display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:#f8eeee;color:#a52725;font-size:1.05rem}
+.soegeresultat strong{display:block;font-size:1.22rem;font-weight:400;color:#1a3797;line-height:1.25;margin-bottom:.32rem}
+.case-visual:has(.soegeannonce){position:static}
+@media(max-width:940px){
+  .case-content:has(.soegeannonce) .case-visual,.case-content:has(.soegeannonce) .case-text{display:contents}
+  .case-content:has(.soegeannonce){gap:0}
+  .case-content:has(.soegeannonce) .annoncepar{grid-row:9;margin-top:1rem}
+  .case-content:has(.soegeannonce) .soegeannonce{grid-row:12}
+}
 .case-text .annoncepar{padding:1rem;margin-top:1.3rem;gap:8%}
 .case-text .annoncepar a{width:40%;font-size:.87rem}
 .case-text .annoncepar img{height:min(56cqw,12rem)}

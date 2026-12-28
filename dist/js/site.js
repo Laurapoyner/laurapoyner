@@ -209,6 +209,19 @@ function startOversigt() {
       </a>`).join('')}</div>`;
   }
 
+  // Skriv eksemplet som tekst, så der aldrig skal bruges et skærmbillede fra en annoncekonto.
+  function soegeannonce(eksempel) {
+    return `<figure class="soegeannonce">
+      <figcaption>Google Ads · Fiktiv søgeannonce</figcaption>
+      <div class="soegeresultat">
+        <small>Sponsoreret</small>
+        <div class="afsender"><b aria-hidden="true">H</b><span>HUSET Hvide Sande<small>husethvs.dk</small></span></div>
+        <strong>${tekst(eksempel.titel)}</strong>
+        <p>${tekst(eksempel.beskrivelse)}</p>
+      </div>
+    </figure>`;
+  }
+
   function webVisning(item) {
     return `<div class="media web-par">${enheder(item, true)}</div>
       <div class="web-links">
@@ -218,7 +231,10 @@ function startOversigt() {
   }
 
   function caseMedie(item) {
-    if (item.format === 'annoncer') return annonceeksempler([[item.billede, item.alt], ...item.serie]);
+    if (item.format === 'annoncer') {
+      const opslag = annonceeksempler([[item.billede, item.alt], ...item.serie]);
+      return item.soegeeksempel ? opslag + soegeannonce(item.soegeeksempel) : opslag;
+    }
     if (item.illustration === 'lager') return `<figure>
       <div class="media analysefoto">${lagerIllustration()}</div>
       <figcaption class="example-caption">Illustration med fiktive tal</figcaption>
@@ -297,8 +313,13 @@ function startOversigt() {
             <h2 id="modal-heading">${tekst(item.titel)}</h2>
             <ul class="tags">${item.fag.map(f=>`<li>${tekst(f)}</li>`).join('')}</ul>
             <h3>Opgaven</h3><p>${tekst(item.opgave)}</p>
-            <h3>Min løsning</h3><p>${tekst(item.loesning)}</p>
-            <h3>Min rolle</h3><p>${tekst(item.rolle)}</p>
+            ${item.google ? `
+              <h3>Min rolle</h3><p>${tekst(item.rolle)}</p>
+              <h3>Meta Ads</h3><p>${tekst(item.loesning)}</p>
+              <h3>Google Ads</h3><p>${tekst(item.google)}</p>` : `
+              <h3>Min løsning</h3><p>${tekst(item.loesning)}</p>
+              <h3>Min rolle</h3><p>${tekst(item.rolle)}</p>`}
+            ${item.analytics ? `<h3>Google Analytics 4</h3><p>${tekst(item.analytics)}</p>` : ''}
             ${item.film && item.serie ? annonceeksempler(item.serie) : ''}
             ${item.link?`<a class="button" href="${tekst(item.link)}" target="_blank" rel="noopener noreferrer">${tekst(item.linktekst||'Se mere')}</a>`:''}
             ${item.relateret?`<p><a class="textlink" href="${tekst(item.relateret)}">${tekst(item.henvisning)} →</a></p>`:''}
