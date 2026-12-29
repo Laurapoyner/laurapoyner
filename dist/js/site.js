@@ -16,10 +16,11 @@ if (titel) {
   function boelge(lag) {
     const linjer = Array.from({length: 8}, (_, i) => {
       const d = 'M0 ' + (76 - i * 3) + ' C180 ' + (5 + i * 14) + ' 295 ' + (208 - i * 8) +
-        ' 520 106 S785 ' + (-40 + i * 14) + ' 1000 ' + (91 - i * 4);
+        ' 520 106 S785 ' + (-40 + i * 14) + ' 1000 ' + (91 - i * 4) +
+        ' S1280 ' + (166 - i * 12) + ' 1480 82 S1750 ' + (12 + i * 14) + ' 2000 97';
       return '<path d="' + d + '" vector-effect="non-scaling-stroke"/>';
     });
-    return `<svg class="boelge ${lag}" aria-hidden="true" focusable="false" viewBox="0 0 1000 170" preserveAspectRatio="none" fill="none" stroke="currentColor">
+    return `<svg class="boelge ${lag}" aria-hidden="true" focusable="false" viewBox="0 0 2000 170" preserveAspectRatio="none" fill="none" stroke="currentColor">
       ${linjer.join('')}
     </svg>`;
   }
@@ -128,7 +129,7 @@ $('#kontakt').innerHTML = `<div class="strandfelt">
     </div>
   </div>`;
 if ($('#foto-profil')) $('#foto-profil').innerHTML = profil('instagram','button');
-if ($('#kode-profil')) $('#kode-profil').innerHTML = profil('github','textlink');
+if ($('#kode-profil')) $('#kode-profil').innerHTML = profil('github','button outline');
 if ($('#cv-profil')) $('#cv-profil').innerHTML = profil('linkedin','textlink');
 
 // Lad stregen flytte sig fra den forrige menuplacering uden at forsinke navigationen.
@@ -586,7 +587,7 @@ if ($('#udvalg')) {
     dialog.setAttribute('aria-label', reel.titel);
     dialog.innerHTML = `<button type="button" autofocus>Luk ${ikon('luk')}</button>
       ${filmvisning(reel.film[0])}
-      <a class="textlink" href="some-cases.html#talentcamp">Læs om videoen →</a>`;
+      <a class="button videre" href="some-cases.html#talentcamp">Læs om videoen</a>`;
     document.body.append(dialog);
     const film = dialog.querySelector('video');
     $('#udvalg .film button').onclick = () => {
@@ -614,7 +615,7 @@ if (side === 'billeder') {
         <h2 id="film-titel">Rookie Day</h2>
         <p>Hvordan spiller man flag football? Til Rookie Day lod jeg spillerne forklare det. Jeg klippede deres svar sammen med nærbilleder fra banen og droneoptagelser, så man kan følge både bolden og spillernes løb.</p>
         <p>Jeg filmede, klippede og udgav alle fire videoer i serien.</p>
-        <a class="textlink" href="some-cases.html#videoer">Se flere videoer under SoMe &amp; grafik →</a>
+        <a class="button videre" href="some-cases.html#videoer">Se flere videoer under SoMe &amp; grafik</a>
       </div>
     </section>`);
     const film = $('.foto-film video');
@@ -780,7 +781,7 @@ function startOversigt() {
           const link = document.createElement('a');
           link.href = film.src;
           link.textContent = 'Åbn videoen direkte ↗';
-          link.className = 'textlink';
+          link.className = 'button';
           film.after(link);
         }
       });
@@ -833,7 +834,7 @@ function startOversigt() {
             ${item.film && item.serie ? annonceeksempler(item.serie) : ''}
             ${item.link?`<a class="button" href="${tekst(item.link)}" target="_blank" rel="noopener noreferrer">${tekst(item.linktekst||'Se mere')}</a>`:''}
             ${item.foto || item.grafik ? `<button type="button" class="eksempel" aria-haspopup="dialog" data-eksempel="${tekst(item.foto || item.grafik)}">${ikon('foto')}${tekst(item.henvisning)}</button>` : ''}
-            ${item.relateret?`<p><a class="textlink" href="${tekst(item.relateret)}">${tekst(item.henvisning)} →</a></p>`:''}
+            ${item.relateret?`<a class="button videre" href="${tekst(item.relateret)}">${tekst(item.henvisning)}</a>`:''}
           </div>
         </article>`;
     bindWebfilm(dialog);

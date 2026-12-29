@@ -35,6 +35,13 @@ p{line-height:1.55;text-wrap:pretty}
 .button.outline{color:var(--blue);background:transparent}
 .button:hover,.button:focus-visible{background:var(--navy);color:var(--cream);border-color:var(--navy)}
 .button:focus-visible{outline-color:var(--blue)}
+.button.videre{max-width:100%;text-align:center;text-wrap:balance;line-height:1.3}
+.videre::after{
+  content:"";width:1.1em;height:1.1em;flex:none;background:currentColor;
+  clip-path:polygon(5% 46%,74% 46%,48% 20%,55% 13%,92% 50%,55% 87%,48% 80%,74% 54%,5% 54%);
+  transition:transform .2s
+}
+.videre:is(:hover,:focus-visible)::after{transform:translateX(3px)}
 .textlink{display:inline-flex;align-items:center;gap:.4rem;border-bottom:1px solid;font-weight:700;padding-bottom:.12rem;color:var(--blue)}
 .textlink:hover{color:var(--navy)}
 .actions{display:flex;flex-wrap:wrap;gap:.85rem;align-items:center;margin-top:2.1rem}
@@ -147,24 +154,24 @@ body[data-side="billeder"] #kontakt{--kyst:clamp(2rem,4.2vw,4.5rem)}
 .page-head{overflow:clip}
 .page-head h1,.about h1{width:fit-content;position:relative;isolation:isolate}
 .boelge{
-  position:absolute;pointer-events:none;max-width:none;left:-18%;width:145%;top:-23%;height:154%;
-  mask-image:linear-gradient(90deg,transparent,#000 22% 76%,transparent);
+  position:absolute;pointer-events:none;max-width:none;left:calc(min(50vw - var(--gutter),var(--max) / 2) - 66vw);width:132vw;top:-23%;height:154%;
+  mask-image:linear-gradient(90deg,transparent,#000 5% 95%,transparent);
   transform-origin:center;stroke-width:1.15
 }
 .boelge.bag{z-index:-1;opacity:.115}
-.boelge.lys{z-index:-1;color:#86b1e0;opacity:.16;transform:scaleY(-.74) rotate(2deg)}
+.boelge.lys{z-index:-1;color:#86b1e0;opacity:.16;transform:scaleY(-.74)}
 @media(prefers-reduced-motion:no-preference){
   .boelge.bag{animation:driv-bag 10s ease-in-out infinite alternate}
   .boelge.lys{animation:driv-lys 8s ease-in-out infinite alternate}
   .rays{animation:straaler 5s ease-in-out infinite;transform-origin:bottom left}
 }
 @keyframes driv-bag{
-  from{transform:translate(-9%,-4%) scaleY(.88) skewY(-1deg)}
-  to{transform:translate(8%,3%) scaleY(1.05) skewY(1deg)}
+  from{transform:translate(-9%,-4%) scaleY(.88)}
+  to{transform:translate(8%,3%) scaleY(1.05)}
 }
 @keyframes driv-lys{
-  from{transform:translate(7%,6%) scaleY(-.75) skewY(-2deg)}
-  to{transform:translate(-10%,-5%) scaleY(-1) skewY(2deg)}
+  from{transform:translate(7%,6%) scaleY(-.75)}
+  to{transform:translate(-10%,-5%) scaleY(-1)}
 }
 @keyframes straaler{50%{transform:scale(1.05) rotate(-3deg)}}
 .page-head .wrap{padding-block:clamp(2.4rem,4.2vw,5rem) clamp(3rem,5vw,5.5rem);position:relative}
@@ -218,7 +225,7 @@ details[open] [data-tegning]>.icon,.resume-grid .icon.synlig{animation:udstyr-ik
 .foto-film a{margin-top:1.4rem}
 dialog.forside-film{width:min(90vw,42dvh);text-align:center;overflow:auto;padding:.45rem .65rem 1rem}
 .forside-film button{margin-left:auto;display:flex;align-items:center;min-height:44px;gap:.4rem;padding:0 .4rem}
-.forside-film .textlink{margin-top:.8rem}
+.forside-film .videre{margin-top:.8rem}
 @media(max-width:650px){
   .foto-film{grid-template-columns:1fr;gap:1.45rem}
   .foto-film video{width:min(78%,37dvh)}
@@ -372,7 +379,8 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
 .lightbox .viewer-bar{background:var(--navy)}
 .lightbox figure img{height:min(66dvh,137vw);width:100%;object-fit:contain}
 .lightbox figcaption{text-align:center;margin:1rem auto 0}
-.about .intro{padding-block:3rem 5rem}
+.about .intro{padding-block:3rem 5rem;z-index:auto}
+.om-portraet{display:none}
 .about .intro .lead{max-width:45ch}
 .about .art{display:flex;align-items:end;justify-content:center}
 .about .code{top:12%;left:10%}
@@ -398,7 +406,18 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
 .resume-grid h4{font-size:clamp(1.18rem,1.52vw,1.4rem);letter-spacing:-.03em;margin:.22rem 0 .46rem;line-height:1.2}
 .resume-grid p{color:#f1f3fa;font-size:1.025rem}
 .life blockquote{font-size:clamp(1.45rem,2.1vw,2.15rem);line-height:1.35;letter-spacing:-.04em;color:var(--blue);align-self:center}
-.life .textlink{margin-top:.5rem}
+.life .videre{margin-top:.5rem}
+.resume{padding-bottom:clamp(2rem,4vw,4rem)}
+.glimt-fra-banen{background:linear-gradient(var(--navy) 50%,var(--paper) 50%)}
+.glimt-fra-banen .wrap{
+  display:grid;grid-template-columns:1fr 1.13fr 1.34fr 1.13fr 1fr;
+  gap:clamp(.65rem,1.3vw,1.35rem);align-items:center
+}
+.glimt-fra-banen img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:clamp(.6rem,1.3vw,1.2rem)}
+.glimt-fra-banen img:nth-child(2){object-position:50% top}
+.glimt-fra-banen img:nth-child(4){object-position:50% top}
+.glimt-fra-banen img:nth-child(5){object-position:50% bottom}
+.glimt-fra-banen+.life{padding-top:clamp(2.4rem,4.4vw,4rem)}
 #arbejde,#erfaring{scroll-margin-top:-1rem}
 
 /* Eksempler fra de færdige projekter */
@@ -556,13 +575,17 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
 .indsigt dd{margin:.15rem 0 0}
 .case-visual .media.livefoto{aspect-ratio:1.52}
 .case-content>*{min-width:0}
-.case-text .textlink{margin-top:1.3rem;display:inline-block}
+
 .original{display:grid;justify-items:center;gap:.7rem;cursor:zoom-in}
 .original img{max-height:46dvh;border-radius:.6rem;box-shadow:0 .4rem 1.4rem #203a6917}
 .original.grafik{grid-template-rows:min(46dvh,98vw,34rem) auto;align-items:center}
 .original.grafik img{max-height:100%;object-fit:contain}
 .original span,.grafiknavn{font-size:.92rem;text-align:center}
-.original span{text-decoration:underline;text-underline-offset:.2em}
+.original>span{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  padding:.55rem 1rem;border-radius:2rem;color:var(--navy);border:1px solid var(--rule);font-weight:700
+}
+.original:is(:hover,:focus-visible)>span{color:var(--cream);background:var(--blue)}
 .miniaturer{display:flex;gap:.3rem;justify-content:center;margin:.9rem auto .5rem}
 .viewer .miniaturer button{padding:.15rem;min-width:0;min-height:44px;width:4rem;border-radius:.4rem;border:2px solid transparent;justify-content:center}
 .viewer .miniaturer button[aria-pressed=true]{border-color:var(--blue)}
@@ -653,9 +676,17 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
   .feature h3{font-size:1.18rem}
   .feature p{font-size:1rem}
   .feature .media{aspect-ratio:1.08}
-  .about .intro{padding:2rem 0 0}
+  .about .intro{padding:1rem 0 0}
+  .om-top{display:flex;align-items:center;justify-content:space-between}
+  .om-top h1{font-size:clamp(2.95rem,13.7vw,4.6rem)}
+  .om-portraet{display:block;position:relative;width:min(30vw,9rem);aspect-ratio:1;margin-right:3%;color:var(--blue)}
+  .om-portraet img{position:absolute;inset:auto 0 0;width:100%;height:106%;object-fit:cover;object-position:50% top;border-radius:48% 48% 50% 50%}
+  .om-portraet::before{content:"";position:absolute;inset:7% 0 0;border-radius:50%;background:#c9d8ee}
+  .om-portraet svg{position:absolute;width:24%;right:-6%;top:5%}
+  .about .intro p:not(.lead){margin-block:.85rem;font-size:1.04rem}
+  .about .actions{margin-top:1.25rem}
   .about .hero-grid{display:block}
-  .about .art{height:21rem}
+  .about .art{height:clamp(15rem,68vw,21rem);margin-top:1.3rem}
   .player{height:100%;width:auto}
   .about .code{font-size:2rem;width:110%}
   .skills-grid,.resume-grid,.contact-grid{grid-template-columns:1fr;gap:2.5rem}
@@ -693,6 +724,13 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
   .feature .media,.items:not(.gallery) .media{aspect-ratio:1.44}
   .skills,.life,.resume{padding-block:3.1rem}
   .resume .ruled{gap:1rem}
+  .resume{padding-bottom:2rem}
+  .glimt-fra-banen .wrap{grid-template-columns:1fr 1.22fr 1fr;gap:2vw}
+  .glimt-fra-banen img:is(:first-child,:last-child){display:none}
+  .glimt-fra-banen img{aspect-ratio:3/4}
+  .button.videre{padding:.75rem 1.08rem;font-size:.95rem;gap:.45rem}
+  .case-text .button{max-width:100%;text-align:center}
+  .about .intro .lead{margin-top:1rem}
   .page-head .wrap{padding-block:2rem 2.4rem}
   .page-head .lead{font-size:1.08rem}
   
@@ -719,7 +757,7 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
   .intro .button{padding:.7rem .85rem;font-size:.92rem}
   .intro .lead{font-size:1.03rem}
   .intro .actions{gap:.45rem}
-  .hero .art{height:86vw}
+  .hero:not(.about) .art{height:86vw}
 }
 @media(max-width:1030px){
   .colophon{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.6rem 1rem;padding-top:1rem}
