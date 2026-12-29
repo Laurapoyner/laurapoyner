@@ -197,12 +197,16 @@ function videoforside(item, titel = item.titel, tid = item.tid) {
 const webfilm = new Set(['huset', 'west-coast-combat', 'copenhagen-bowl']);
 const mindreBevaegelse = matchMedia('(prefers-reduced-motion: reduce)');
 
-// Tre pladser i samme bevægelse. Det bageste foto skiftes først, når det har været i midten.
+// De tre synlige fotos er starten på serien. Næste foto kommer ind fra højre.
 function fotokarrusel(felt) {
   const kort = [...felt.querySelectorAll('.fotokort')];
-  const [venstre, midten, hoejre] = kort.map(k => k.querySelector('img').getAttribute('src'));
-  const serie = [...new Set([midten, hoejre, venstre, ...fotos.map(f => f.fil)])];
-  let indeks = 2, aktiv = false, timer, henter = false, animationer = [];
+  const synlige = kort.map(k => k.querySelector('img').getAttribute('src'));
+  // Spred hundebillederne ud, også hen over overgangen til næste omgang.
+  const naeste = ['smil', 'flag', 'strandloeb', 'sparring', 'klitter', 'hvalp']
+    .map(id => fotos.find(f => f.id === id)?.fil).filter(Boolean);
+  const serie = [...new Set([...synlige, ...naeste, ...fotos.map(f => f.fil)])];
+  let indeks = synlige.length % serie.length;
+  let aktiv = false, timer, henter = false, animationer = [];
   const rytme = {duration: 1850, easing: 'cubic-bezier(.42,0,.32,1)', fill: 'both'};
 
   function planlaeg() {
