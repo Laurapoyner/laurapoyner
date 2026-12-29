@@ -68,6 +68,7 @@ nav a:not([aria-current]):hover .menu-streg{transform:scaleX(1);opacity:.3}
 .hero{overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:51% 49%;align-items:center;position:relative;min-height:clamp(29rem,38.8vw,38rem)}
 .intro{position:relative;z-index:1;padding-block:2.3rem 4.4rem}
+.hero:not(.about) .art{z-index:2}
 .hello{font-size:clamp(1.3rem,1.86vw,1.875rem);letter-spacing:-.04em;margin-bottom:.6rem}
 .intro h1 img{width:100%;margin-left:-1.45%}
 .lead{font-size:clamp(1.125rem,1.48vw,1.44rem);max-width:40ch;line-height:1.49;letter-spacing:-.024em}
@@ -150,9 +151,10 @@ body[data-side="billeder"] #kontakt{--kyst:clamp(2rem,4.2vw,4.5rem)}
 #cv-profil .textlink{color:inherit;vertical-align:middle;border:1px solid var(--lightrule);padding:.55rem 1.15rem;border-radius:4rem;min-height:44px;gap:.55rem}
 #cv-profil .textlink:is(:hover,:focus-visible){background:var(--cream);color:var(--navy)}
 #kontakt a:hover,#kopier:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
-/* Undersider */
+/* Bølger bag sidetitlerne */
 .page-head{overflow:clip}
-.page-head h1,.about h1{width:fit-content;position:relative;isolation:isolate}
+.page-head h1,.about h1{width:fit-content}
+.page-head h1,.hero h1{position:relative;isolation:isolate}
 .boelge{
   position:absolute;pointer-events:none;max-width:none;left:calc(min(50vw - var(--gutter),var(--max) / 2) - 66vw);width:132vw;top:-23%;height:154%;
   mask-image:linear-gradient(90deg,transparent,#000 5% 95%,transparent);
@@ -221,7 +223,7 @@ details[open] [data-tegning]>.icon,.resume-grid .icon.synlig{animation:udstyr-ik
 @keyframes udstyr-ikon{from{transform:scale(.88) translateY(3px)}}
 .side-intro .genvej{padding:.68rem 1.15rem;min-height:44px;gap:.45rem}
 .side-intro>.genvej{margin-top:1rem}
-.genvej .icon{transform:rotate(180deg);width:1.12em;height:1.12em}
+.genvej .icon{color:inherit;width:1.18em;height:1.18em}
 #foto-profil{display:flex;align-items:stretch;flex-wrap:wrap;gap:.65rem;margin-top:1.3rem;container-type:inline-size}
 #foto-profil .button{padding:.75rem 1.1rem;min-height:44px;gap:.42rem}
 #foto-profil .kort-tekst{display:none}

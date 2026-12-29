@@ -11,7 +11,7 @@ const menu = [
 ];
 
 // Begge lag ligger bag overskriften.
-const titel = $('.page-head h1, .about h1');
+const titel = $('.page-head h1, .hero h1');
 if (titel) {
   function boelge(lag) {
     const linjer = Array.from({length: 8}, (_, i) => {
@@ -943,7 +943,6 @@ function startOversigt() {
   const genvej = $('.side-intro .genvej');
   const ekstra = $('.ekstra');
   if (genvej && ekstra) {
-    genvej.insertAdjacentHTML('beforeend', ikon('op'));
     // Ved direkte links kan skrifterne flytte oversigten efter browserens første rul.
     if (location.hash === genvej.hash) {
       window.addEventListener('load', async () => {
