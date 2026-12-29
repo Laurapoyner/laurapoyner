@@ -2,7 +2,7 @@
 // Billeder og videoer ligger i dist/billeder og dist/video.
 // Tilføj en case ved at kopiere et helt objekt. Brug et unikt id uden mellemrum.
 const kontakt = {
-  email: 'laurapoyner@hotmail.com',
+  email: 'hej@laurapoyner.dk',
   foto: 'seenbypoyner',
   github: 'Laurapoyner',
   linkedin: 'https://www.linkedin.com/in/laurapoyner/'
