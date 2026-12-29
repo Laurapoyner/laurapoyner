@@ -129,7 +129,7 @@ $('#kontakt').innerHTML = `<div class="strandfelt">
     </div>
   </div>`;
 if ($('#foto-profil')) $('#foto-profil').insertAdjacentHTML('afterbegin', profil('instagram','button'));
-if ($('#kode-profil')) $('#kode-profil').innerHTML = profil('github','button outline');
+if ($('#kode-profil')) $('#kode-profil').innerHTML = profil('github','button');
 if ($('#cv-profil')) $('#cv-profil').innerHTML = profil('linkedin','textlink');
 
 // Lad stregen flytte sig fra den forrige menuplacering uden at forsinke navigationen.
@@ -683,7 +683,7 @@ if ($('#udvalg')) {
 if (side === 'billeder') {
   const klip = cases.find(c => c.id === 'rookie-day')?.film[2];
   if (klip) {
-    $('#foto-profil .genvej').insertAdjacentHTML('beforebegin', `<a class="button" href="#rookie-video" aria-label="Videoeksempel fra Rookie Day">
+    $('#foto-profil .genvej').insertAdjacentHTML('beforebegin', `<a class="button outline" href="#rookie-video" aria-label="Videoeksempel fra Rookie Day">
       <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.4a1 1 0 0 1 1.5-.86l9.3 5.6a1 1 0 0 1 0 1.72l-9.3 5.6A1 1 0 0 1 3 13.6Z"/></svg>
       <span>Video<span class="lang-tekst">eksempel</span></span>
     </a>`);
