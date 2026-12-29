@@ -80,8 +80,8 @@
       serie: ['Player profile · Agnete Kiørboe', 'Final score · Denmark beat Poland 32–28', 'Denmark’s tournament roster', 'Group stage schedule', 'After the tournament · Head coach Lars Abrahamsen shares his highlight'],
       fag: ['Canva', 'Event coverage', 'Graphic design'],
       opgave: 'Fans following from home needed to know who made the team, when Denmark was playing and how the games went.',
-      loesning: 'Before the tournament, I introduced the squads and players. I posted a preview and a final score for every game Denmark’s women’s and men’s teams played. The women’s game against Poland is one example. After the tournament, I shared the head coach’s answers to three questions in a carousel.',
-      rolle: 'I managed Denmark’s social media coverage throughout the tournament and designed Canva templates I could adapt for each game. Here’s a selection of my posts about the women’s team.'
+      loesning: 'Before the tournament, I designed Canva templates for game previews and results. Right on the sideline, I could transfer a photo I’d taken during the game to my phone, drop it into the template and add the score. That way, I could post the result just after the final whistle without needing my laptop.',
+      rolle: 'I managed Denmark’s social media coverage. I introduced the players and squads, then posted a preview and a result for every game the women’s and men’s teams played. After the tournament, I shared the head coach’s answers to three questions in a carousel. Here are some of my posts about the women’s team, including their game against Poland.'
     },
     'huset-annoncer': {
       titel: 'Digital advertising for HUSET',

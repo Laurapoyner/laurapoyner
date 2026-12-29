@@ -136,8 +136,8 @@ const cases = [
     ],
     fag: ['Canva', 'Eventdækning', 'Grafisk design'],
     opgave: 'De, der fulgte med hjemmefra, skulle kunne se, hvem der var udtaget, hvornår Danmark spillede, og hvordan kampene gik.',
-    loesning: 'Før EM præsenterede jeg trupperne og spillerne. Jeg lavede en optakt og et resultatopslag til hver eneste kamp, både for kvinde- og herrelandsholdet. Kvindernes kamp mod Polen er ét eksempel. Efter EM delte jeg cheftrænerens svar på tre spørgsmål i en karrusel.',
-    rolle: 'Jeg stod for Danmarks samlede dækning på sociale medier under EM. Jeg designede skabeloner i Canva, som jeg tilpassede fra kamp til kamp. Her viser jeg et udpluk af opslagene om kvindelandsholdet.'
+    loesning: 'Inden EM lavede jeg skabeloner i Canva til kampoptakter og resultater. Fra sidelinjen kunne jeg overføre et af mine billeder fra kampen til telefonen, sætte det ind i skabelonen og tilføje resultatet. Så kunne jeg dele opslaget lige efter slutfløjt uden at skulle have computeren frem.',
+    rolle: 'Jeg stod for Danmarks samlede dækning på sociale medier. Før EM præsenterede jeg trupperne og spillerne. Under EM lavede jeg optakter og resultatopslag til hver kamp for både kvinde- og herrelandsholdet. Efter EM delte jeg cheftrænerens svar på tre spørgsmål i en karrusel. Her viser jeg et udpluk af opslagene om kvindelandsholdet, blandt andet fra kampen mod Polen.'
   },
   {
     id: 'huset-annoncer',
