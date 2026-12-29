@@ -3,8 +3,8 @@
   const id = 'G-19F4KL5J1K';
   const key = 'lp-statistics-v1';
   const lifetime = 180 * 86400;
-  const en = document.documentElement.lang === 'en';
-  const t = (da, english) => en ? english : da;
+  const lang = document.documentElement.lang;
+  const t = (da,de,en) => lang==='de'?de:lang==='en'?en:da;
   const read = () => {
     try {
       const choice = JSON.parse(localStorage.getItem(key));
@@ -44,36 +44,49 @@
     }
     if(active) location.reload();
   }
-  const styles = document.createElement('style');
-  styles.textContent = `
-    #lp-choice{position:fixed;z-index:10000;bottom:max(14px,env(safe-area-inset-bottom));right:clamp(12px,3vw,40px);width:min(410px,calc(100vw - 24px));max-height:85dvh;overflow:auto;background:#fff;color:#203a69;padding:22px;border-radius:20px;box-shadow:0 6px 40px #10234830;border:1px solid #dfe5ef;font-size:15px;line-height:1.45}
-    #lp-choice h2{font-size:21px;letter-spacing:-.03em;margin:0 0 10px}
-    #lp-choice p{margin:8px 0}
-    #lp-choice summary,#lp-choice a,#lp-settings{text-decoration:underline;text-underline-offset:3px}
-    #lp-choice details{font-size:14px}
-    #lp-choice div{display:flex;gap:12px;margin:18px 0 2px}
-    #lp-choice button{flex:1;background:#3e5f9d;color:white;font-weight:700;border-radius:30px;padding:12px 4px}
-    #lp-choice button:hover{background:#203a69}
-    #lp-choice button:focus-visible{outline-color:#203a69}
-    #lp-settings{display:block;font-size:14px;padding:10px 0}
+  const site=0;
+  const personal = site===0;
+  const accent=['#31538d','#16242c','#112b46','#173842'][site];
+  const settings=document.createElement('button');
+  settings.type='button';
+  settings.id='hv-settings';
+  settings.textContent=t('Cookieindstillinger','Cookie-Einstellungen','Cookie settings');
+  const foot=document.querySelector(['#kontakt .colophon','.legals .siteCredit','footer .wrap','footer .wrap'][site]);
+  if(site===1 && foot) foot.before(settings);
+  else ((personal?foot?.parentElement:foot)||document.querySelector('footer')||document.body).append(settings);
+  const css=document.createElement('style');
+  css.textContent=`
+    #hv-settings{display:block;color:inherit;background:none;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit;font-size:13px;padding:8px 0}
+    #hv-choice,#hv-choice *{box-sizing:border-box;letter-spacing:normal;text-transform:none;text-align:left}
+    #hv-choice{--ink:${accent};position:fixed;inset:auto max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) auto;z-index:2147483600;width:min(294px,calc(100vw - 24px));max-height:80dvh;overflow:auto;background:rgba(251,253,255,.94);border:1px solid #ffffffcf;box-shadow:0 6px 25px #0a162628,0 1px 3px #0a16261a;color:var(--ink);border-radius:18px;padding:13px 15px;margin:0;font:400 14px/1.35 "DM Sans",Arial,sans-serif}
+    @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#hv-choice{background:rgba(249,252,255,.8);-webkit-backdrop-filter:blur(19px) saturate(140%);backdrop-filter:blur(19px) saturate(140%)}}
+    #hv-choice[hidden],#hv-choice [hidden]{display:none!important}
+    #hv-choice p{font:inherit;margin:0 0 4px;color:inherit}
+    #hv-choice a,#hv-choice button{font:inherit;cursor:pointer;background:none;color:inherit;border:0;padding:0;margin:0;min-width:0;min-height:0}
+    #hv-choice a,#hv-choice .info{font-size:13px;text-decoration:underline;text-underline-offset:2px;color:inherit}
+    #hv-choice section{display:block;position:static;background:none;padding:8px 0;margin:0;font-size:13px;min-height:0}
+    #hv-choice div{display:flex;gap:8px;margin:10px 0 0}
+    #hv-choice div button{flex:1;background:var(--ink);color:white;font-weight:700;border-radius:26px;padding:9px 2px;text-align:center}
+    #hv-choice div button:hover{filter:brightness(1.25)}
+    #hv-choice :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+    @media(prefers-reduced-transparency:reduce){#hv-choice{background:white}}
   `;
-  document.head.append(styles);
-  const settings = document.createElement('button');
-  settings.id='lp-settings';
-  settings.textContent=t('Cookieindstillinger','Cookie settings');
-  (document.querySelector('#kontakt .colophon')?.parentElement || document.body).append(settings);
+  document.head.append(css);
   const box=document.createElement('aside');
-  box.id='lp-choice';
-  box.setAttribute('aria-labelledby','lp-title');
-  box.innerHTML=`<h2 id="lp-title">${t('Må jeg bruge statistikcookies?', 'May I use analytics cookies?')}</h2>
-    <p>${t('Med dit ja bruger jeg Google Analytics til at se, hvilke sider folk besøger, og hvilke links de klikker på. Du kan ændre dit valg nederst på siden.', 'With your permission, I use Google Analytics to see which pages people visit and which links they click. You can change your choice in the footer.')}</p>
-    <details><summary>${t('Om cookies og privatliv','Cookies and privacy')}</summary>
-    <p>${t('Jeg, Laura Poyner, bruger din tilladelse til at måle og forbedre min portfolio. Google Ireland modtager bl.a. oplysninger om enhed, besøg, henvisninger og interaktioner. Data kan blive behandlet i USA. Annoncefunktioner er slået fra.', 'I’m Laura Poyner. With your consent I measure and improve my portfolio. Google Ireland receives device, visit, referral and interaction data. Data may be processed in the US. Advertising features are disabled.')}</p>
-    <p>${t('Google bruger _ga og _ga_19F4KL5J1K til at kende besøg og browsere fra hinanden i op til 180 dage. Dit valg gemmes lokalt i 180 dage. Vælg Afvis for at trække samtykket tilbage og slette statistikkens cookies.', 'Google uses _ga and _ga_19F4KL5J1K to distinguish visits and browsers for up to 180 days. Your choice is saved locally for 180 days. Choose Decline to withdraw consent and clear analytics cookies.')}</p>
-    <p>${t('Kontakt mig om indsigt, rettelse eller sletning på','For access, correction or deletion, contact')} <a href="mailto:hej@laurapoyner.dk">hej@laurapoyner.dk</a>. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">${t('Googles databrug','How Google uses data')}</a> · <a href="https://www.datatilsynet.dk/" target="_blank" rel="noopener noreferrer">${t('Klag til Datatilsynet','File a complaint')}</a></p></details>
-    <div><button>${t('Afvis','Decline')}</button><button>${t('Acceptér','Accept')}</button></div>`;
+  box.id='hv-choice';
+  box.setAttribute('aria-labelledby','hv-title');
+  const label=t('Om cookies','Über Cookies','About cookies');
+  const href=personal?t('/cookies.html','','/cookies-en.html'):t('/privatlivspolitik/','/de/datenschutz/','/en/privacy/')+'#analytics';
+  const notice=t(personal?'Må jeg bruge cookies til besøgsstatistik med Google Analytics?':'Må vi bruge cookies til besøgsstatistik med Google Analytics?','Dürfen wir Cookies für Besucherstatistiken mit Google Analytics verwenden?',personal?'May I use Google Analytics cookies to measure visits?':'May we use Google Analytics cookies to measure visits?');
+  box.innerHTML=`<p id="hv-title">${notice}</p>${site<2?'<a href="'+href+'">'+label+'</a>':'<button type="button" class="info" aria-expanded="false" aria-controls="hv-more">'+label+'</button><section hidden id="hv-more"></section>'}
+  <div><button type="button">${t('Afvis','Ablehnen','Decline')}</button><button type="button">${t('Acceptér','Akzeptieren','Accept')}</button></div>`;
+  if(site>=2){
+    const info=box.querySelector('.info'),more=box.querySelector('section');
+    more.innerHTML=t('<p>West Coast Combat bruger kun Google Analytics efter dit samtykke. Vi ser på besøg og klik for at forbedre siden. Google Ireland modtager oplysninger om enhed, besøg og henvisninger. Data kan behandles i USA. Annoncefunktioner er slået fra.</p><p>_ga og _ga_'+id.slice(2)+' skelner mellem besøg og browsere i op til 180 dage. Dit valg gemmes lokalt i 180 dage. Vælg Cookieindstillinger nederst og derefter Afvis for at trække samtykket tilbage og slette disse cookies.</p><a href="#kontakt">Kontakt klubben</a> · <a href="https://www.datatilsynet.dk/">Datatilsynet</a>','','<p>With your consent, Copenhagen Bowl uses Google Analytics to improve the site. Google Ireland receives device, visit, referrer and click data, which may be processed in the US. Advertising features are off.</p><p>_ga and _ga_'+id.slice(2)+' distinguish browsers and sessions for up to 180 days. Your choice is saved locally for 180 days. To withdraw consent and clear these cookies, choose Cookie settings in the footer and then Decline.</p><a href="#contact">Contact us</a> · <a href="https://www.datatilsynet.dk/">Danish Data Protection Agency</a>');
+    info.onclick=()=>{more.hidden=!more.hidden;info.setAttribute('aria-expanded',String(!more.hidden))};
+  }
   document.body.append(box);
-  const buttons=box.querySelectorAll('button');
+  const buttons=box.querySelectorAll('div button');
   settings.onclick=()=>{box.hidden=false;buttons[0].focus();};
   box.onkeydown=e=>{if(e.key==='Escape'){box.hidden=true;settings.focus();}};
   buttons.forEach((b,i)=>b.onclick=()=>{
@@ -84,7 +97,7 @@
   });
   function sync(){
     const choice=read();
-    box.hidden=choice!==null;
+    box.hidden=choice!==null || document.body.hasAttribute('data-privacy') || (location.hash==='#analytics' && !!document.querySelector('.privacyPage'));
     if(choice===true) enable(); else disable();
   }
   window.addEventListener('storage',e=>{if(e.key===key || !e.key) sync();});
