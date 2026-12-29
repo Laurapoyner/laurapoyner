@@ -37,7 +37,7 @@ const projekter = [
     fag: ['Webudvikling', 'SEO', 'Holdtilmelding', 'SportApp API'],
     opgave: 'Før et hold beslutter sig for at tage til København, skal det kunne finde turneringen, se hvilken division det passer ind i og læse reglerne. Når holdet er klar, skal det være nemt at tilmelde sig.',
     loesning: 'Jeg har arbejdet med søgemaskineoptimering (SEO), så hold kan finde Copenhagen Bowl, når de søger efter flag football-turneringer. På forsiden har jeg samlet dato, spillested og en tydelig vej til tilmelding. Under turneringen kan spillere og tilskuere følge kampprogram, livescore og stillinger via SportApps API eller se udvalgte kampe på livestream.',
-    rolle: 'Jeg udvikler og driver hjemmesiden og står for SEO og integrationen med SportApp. Som en del af det frivillige team står jeg også for turneringens sociale medier.',
+    rolle: 'Jeg udvikler og driver hjemmesiden og står for SEO og integrationen med SportApp. Jeg deler ansvaret for turneringens sociale medier med andre frivillige.',
     link: 'https://copenhagenbowl.com/',
     linktekst: 'Besøg Copenhagen Bowl',
     grafik: 'copenhagen-bowl',
@@ -251,7 +251,7 @@ const cases = [
     fag: ['Canva', 'Instagram', 'Grafisk design'],
     opgave: 'Med 110 hold til Copenhagen Bowl skulle deltagerne hurtigt kunne finde deres eget hold og se, hvem de skulle møde.',
     loesning: 'Jeg delte opslagene op efter division. På holdlisterne viser flag, hvor holdene kommer fra. Da puljerne var klar, fik hver pulje sin egen boks, så man kan aflæse den på en telefon.',
-    rolle: 'Jeg står for turneringens sociale medier og har lavet grafikken til både holdpræsentationer og puljeinddeling.',
+    rolle: 'Jeg deler ansvaret for turneringens sociale medier med andre frivillige. Jeg har lavet grafikken til både holdpræsentationer og puljeinddeling.',
     relateret: 'projekter.html#copenhagen-bowl',
     henvisning: 'Se hjemmesiden og integrationen med SportApp'
   },
