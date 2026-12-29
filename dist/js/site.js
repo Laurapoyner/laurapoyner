@@ -10,7 +10,7 @@ const menu = [
   ['om', 'Om mig', 'om-mig.html']
 ];
 
-// To lette bølger på hver sin side af bogstaverne.
+// Begge lag ligger bag overskriften.
 const titel = $('.page-head h1, .about h1');
 if (titel) {
   function boelge(lag) {
@@ -24,7 +24,7 @@ if (titel) {
     </svg>`;
   }
   titel.insertAdjacentHTML('afterbegin', boelge('bag'));
-  titel.insertAdjacentHTML('beforeend', boelge('foran'));
+  titel.insertAdjacentHTML('beforeend', boelge('lys'));
 }
 
 const tegn = {
