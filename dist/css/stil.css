@@ -216,8 +216,6 @@ body[data-side="billeder"] #kontakt{--kyst:clamp(2rem,4.2vw,4.5rem)}
 .kurser li:last-child{border-bottom:1px solid var(--rule)}
 :is(.ekstra,.accordions) summary::after{content:"+";transition:transform .28s}
 .ekstra[open] summary::after,.accordions details[open] summary::after{content:"+";transform:rotate(45deg)}
-.blaende{flex:none;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
-details[open] .blaende{transform:rotate(120deg)}
 .foto-udstyr dl{margin:0 0 .9rem;--ikon:1.72rem}
 .foto-udstyr dl>div{position:relative;padding:.9rem 0 .9rem calc(var(--ikon) + .9rem);border-top:1px solid var(--rule)}
 .foto-udstyr dl>div:last-child{border-bottom:1px solid var(--rule)}
@@ -380,6 +378,7 @@ dialog.forside-film{width:min(90vw,42dvh);text-align:center;overflow:auto;paddin
 .gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3rem}
 .gallery .media{aspect-ratio:2/3}
 .gallery a[href="#smil"] img{object-position:center top}
+:is(.gallery,.fotokort) img[src$="/spidey-squad.webp"]{transform:scale(1.13);transform-origin:center bottom}
 .gallery .photo{object-fit:cover}
 .gallery a{cursor:zoom-in}
 body:has(dialog[open]){overflow:hidden}

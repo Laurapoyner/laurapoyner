@@ -338,6 +338,7 @@ const fotos = [
   { id: 'sparring', fil: 'billeder/sparring.webp', kategori: 'Sport', alt: 'To udøvere træner spark og parader på måtten' },
   { id: 'smil', fil: 'billeder/smil.webp', kategori: 'Portræt', alt: 'Et smil over skulderen i lyset fra vinduet' },
   { id: 'flag', fil: 'billeder/flag.webp', kategori: 'Sport', alt: 'En spiller løfter bolden, mens en forsvarer griber efter flaget' },
+  { id: 'spidey-squad', fil: 'billeder/spidey-squad.webp', kategori: 'Portræt', alt: 'En smilende spiller med fletninger og sort Spidey Squad-trøje i sollyset' },
   { id: 'klitter', fil: 'billeder/klitter.webp', kategori: 'Portræt', alt: 'To børn og en hund i modlys i klitterne' },
   { id: 'raptors', fil: 'billeder/raptors.webp', kategori: 'Sport', alt: 'En quarterback i nissehue gør klar til at kaste' },
   { id: 'kram', fil: 'billeder/kram.webp', kategori: 'Portræt', alt: 'Et tæt kram foran den mørke baggrund' },
