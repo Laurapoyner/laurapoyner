@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="da"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Mailsignatur · Laura Poyner</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#edf2f9;color:#203960;font:16px/1.45 system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{width:min(450px,96vw);padding:clamp(12px,5vw,36px);background:white;box-shadow:0 10px 40px #2039600d;border-radius:22px}
+h1{font-size:24px;letter-spacing:-.04em;margin:8px 0 20px}
+#signature{padding:24px 0;border-block:1px solid #dfe6f2}
+button{border:none;border-radius:32px;background:#3e5f9d;color:white;padding:14px;width:100%;margin-top:24px;font:600 16px system-ui;cursor:pointer}
+button:hover{background:#203960}
+p{margin:12px 0 4px;color:#465974;font-size:14px}
+</style></head>
+<body><main>
+<h1>Din mailsignatur</h1>
+<div id="signature"><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,sans-serif">
+<tr><td colspan="2" style="color:#203960;font:14px/21px Arial,sans-serif;padding-bottom:14px">Med venlig hilsen</td></tr>
+<tr><td valign="middle" style="padding-right:14px;border-right:2px solid #b5c9e6"><a href="https://laurapoyner.dk/" aria-label="Laura Poyner"><img src="https://laurapoyner.dk/billeder/laura-logo.png" alt="" width="83" height="83" style="display:block;border:0"></a></td>
+<td valign="middle" style="padding-left:14px;font:14px/21px Arial,sans-serif;color:#203960"><strong style="font:700 19px/25px Arial,sans-serif;color:#203960">Laura Poyner</strong><br>Datamatiker &amp; webudvikler<br><a style="color:#3e5f9d;text-decoration:underline;font-weight:bold" href="https://laurapoyner.dk/">laurapoyner.dk</a></td></tr></table></div>
+<button type="button">Kopiér hele signaturen</button>
+<p role="status">Indsæt signaturen i Outlook, og gem ændringen.</p>
+</main>
+<script>
+const box=document.querySelector('#signature'),button=document.querySelector('button'),notice=document.querySelector('[role=status]');
+const plain=['Med venlig hilsen','','Laura Poyner','Datamatiker & webudvikler','https://laurapoyner.dk'].join('\n');
+button.onclick=async()=>{
+  const html=box.innerHTML;
+  try{
+    await navigator.clipboard.write([new ClipboardItem({
+      'text/html':new Blob([html],{type:'text/html'}),
+      'text/plain':new Blob([plain],{type:'text/plain'})
+    })]);
+  }catch{
+    const selection=window.getSelection(), range=document.createRange();
+    range.selectNodeContents(box);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    let ok=false;
+    try{ok=document.execCommand('copy')}catch{}
+    if(!ok){notice.textContent='Signaturen er markeret. Vælg Kopiér i menuen, eller tryk Ctrl+C.';return}
+    selection.removeAllRanges();
+  }
+  button.textContent='Kopieret ✓';
+  notice.textContent='Du kan nu indsætte hele signaturen i Outlook.';
+};
+</script></body></html>
