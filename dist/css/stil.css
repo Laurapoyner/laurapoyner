@@ -219,10 +219,26 @@ details[open] .blaende{transform:rotate(120deg)}
 details[open] [data-tegning]>.icon,.resume-grid .icon.synlig{animation:udstyr-ikon .55s cubic-bezier(.25,.9,.32,1.3) var(--vent,0s) backwards}
 @keyframes udstyr-ind{from{opacity:0;transform:translateY(.5rem)}}
 @keyframes udstyr-ikon{from{transform:scale(.88) translateY(3px)}}
-#foto-profil{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.3rem}
+.side-intro .genvej{padding:.68rem 1.15rem;min-height:44px;gap:.45rem}
+.side-intro>.genvej{margin-top:1rem}
+.genvej .icon{transform:rotate(180deg);width:1.12em;height:1.12em}
+#foto-profil{display:flex;align-items:stretch;flex-wrap:wrap;gap:.65rem;margin-top:1.3rem;container-type:inline-size}
+#foto-profil .button{padding:.75rem 1.1rem;min-height:44px;gap:.42rem}
+#foto-profil .kort-tekst{display:none}
+@container (max-width:35rem){
+  #foto-profil .button{padding:.6rem .75rem;font-size:.95rem}
+  #foto-profil .lang-tekst{display:none}
+  #foto-profil .kort-tekst{display:inline}
+}
+@container (max-width:24rem){
+  #foto-profil .button{flex:1 0 auto;padding:.6rem .35rem;gap:.24rem;font-size:clamp(.8rem,4.2cqw,.95rem)}
+}
+@container (max-width:19rem){
+  #foto-profil .button:first-child .icon{display:none}
+}
 @media(max-width:480px){
-  #foto-profil{gap:.5rem}
-  #foto-profil .button{flex:1 0 auto;min-height:44px;gap:.3rem;font-size:clamp(.8rem,3.8vw,1rem);padding:.65rem .5rem}
+  #foto-profil{gap:.4rem}
+  .side-intro>.genvej{margin-top:.7rem;font-size:.95rem}
 }
 .foto-film{display:grid;grid-template-columns:minmax(0,18rem) minmax(0,31rem);align-items:center;justify-content:center;gap:clamp(2rem,6vw,6rem);padding-block:clamp(2.5rem,5vw,5rem)}
 .foto-film video,.forside-film video{display:block;width:100%;aspect-ratio:9/16;background:#0b1417;object-fit:cover;border-radius:1rem}

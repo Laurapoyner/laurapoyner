@@ -128,7 +128,7 @@ $('#kontakt').innerHTML = `<div class="strandfelt">
       <a class="footer-link" href="#top">${ikon('op')}Til toppen</a>
     </div>
   </div>`;
-if ($('#foto-profil')) $('#foto-profil').innerHTML = profil('instagram','button');
+if ($('#foto-profil')) $('#foto-profil').insertAdjacentHTML('afterbegin', profil('instagram','button'));
 if ($('#kode-profil')) $('#kode-profil').innerHTML = profil('github','button outline');
 if ($('#cv-profil')) $('#cv-profil').innerHTML = profil('linkedin','textlink');
 
@@ -683,9 +683,9 @@ if ($('#udvalg')) {
 if (side === 'billeder') {
   const klip = cases.find(c => c.id === 'rookie-day')?.film[2];
   if (klip) {
-    $('#foto-profil').insertAdjacentHTML('beforeend', `<a class="button" href="#rookie-video" aria-label="Videoeksempel fra Rookie Day">
+    $('#foto-profil .genvej').insertAdjacentHTML('beforebegin', `<a class="button" href="#rookie-video" aria-label="Videoeksempel fra Rookie Day">
       <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.4a1 1 0 0 1 1.5-.86l9.3 5.6a1 1 0 0 1 0 1.72l-9.3 5.6A1 1 0 0 1 3 13.6Z"/></svg>
-      Videoeksempel
+      <span>Video<span class="lang-tekst">eksempel</span></span>
     </a>`);
     $('.collection').insertAdjacentHTML('afterend', `<section class="foto-film wrap" id="rookie-video" aria-labelledby="film-titel">
       ${filmvisning(klip)}
@@ -935,8 +935,27 @@ function startOversigt() {
     dialog.scrollTop = 0;
   }
 
+  // Åbn inden browserens ankerhop, også ved gentagne klik på samme genvej.
+  const genvej = $('.side-intro .genvej');
+  const ekstra = $('.ekstra');
+  if (genvej && ekstra) {
+    genvej.insertAdjacentHTML('beforeend', ikon('op'));
+    // Ved direkte links kan skrifterne flytte oversigten efter browserens første rul.
+    if (location.hash === genvej.hash) {
+      window.addEventListener('load', async () => {
+        await document.fonts.ready;
+        if (location.hash === genvej.hash && ekstra.open) ekstra.scrollIntoView({behavior:'instant'});
+      }, {once:true});
+    }
+    genvej.addEventListener('click', e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      ekstra.open = true;
+    });
+  }
+
   function fraAdresse() {
     const id = location.hash.slice(1);
+    if (ekstra && id === ekstra.id) ekstra.open = true;
     if (side === 'some-cases' && id === 'videoer') {
       if (dialog.open) dialog.close();
       aabnetHer = false;
