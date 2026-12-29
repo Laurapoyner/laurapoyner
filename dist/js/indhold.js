@@ -123,7 +123,7 @@ const cases = [
     titel: 'EM i flag football · Paris 2025',
     kategori: 'SoMe',
     ogsaa: ['Grafisk design'],
-    kort: 'Jeg dækkede EM i Paris fra sidelinjen som SoMe-ansvarlig for det danske kvindelandshold.',
+    kort: 'Som SoMe-ansvarlig for Danmark dækkede jeg både kvinde- og herrelandsholdet under EM i Paris.',
     billede: 'billeder/em-kamp.webp',
     alt: 'Kampoptakt · Danmark mod Polen',
     format: 'opslag',
@@ -137,7 +137,7 @@ const cases = [
     fag: ['Canva', 'Eventdækning', 'Grafisk design'],
     opgave: 'De, der fulgte med hjemmefra, skulle kunne se, hvem der var udtaget, hvornår Danmark spillede, og hvordan kampene gik.',
     loesning: 'Før EM præsenterede jeg truppen og spillerne. Til kampen mod Polen lavede jeg både en optakt og et opslag med resultatet. Efter EM gav jeg plads til cheftrænerens egne ord i en karrusel med tre spørgsmål.',
-    rolle: 'Jeg stod for kvindelandsholdets sociale medier under EM og lavede grafikken til opslagene i Canva.'
+    rolle: 'Jeg havde ansvaret for Danmarks samlede dækning på sociale medier under EM. Her viser jeg et udvalg af de opslag, jeg lavede om kvindelandsholdet. Grafikken lavede jeg i Canva.'
   },
   {
     id: 'huset-annoncer',
