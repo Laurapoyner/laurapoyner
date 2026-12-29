@@ -103,7 +103,7 @@
     settings.before(privacy);
   }
   const notice=t('Må jeg bruge cookies til statistik?','Darf ich Cookies verwenden?','May I use cookies?');
-  const purpose=t('Jeg bager ellers selv 🍪','Besuchsstatistik (Google Analytics) · Klicks und Browserdaten. Du kannst widerrufen.','Visit statistics (Google Analytics) · clicks and browser info. You can withdraw consent.');
+  const purpose=t('Jeg byder på hjemmebag næste gang 🍪','Besuchsstatistik (Google Analytics) · Klicks und Browserdaten. Du kannst widerrufen.','Visit statistics (Google Analytics) · clicks and browser info. You can withdraw consent.');
   box.innerHTML=`<p id="hv-title">${notice}</p><p class="cookie-meta">${purpose}</p>${lang==='da'?'<span class="cookie-note">Google Analytics · <a href="'+href+'">Læs mere</a></span>':'<a href="'+href+'">'+label+'</a>'}<div><button type="button">${t('Afvis','Ablehnen','Decline')}</button><button type="button">${t('Acceptér','Akzeptieren','Accept')}</button></div>`;
   document.body.append(box);
   const buttons=box.querySelectorAll('div button');
