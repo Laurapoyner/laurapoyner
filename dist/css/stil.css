@@ -449,7 +449,14 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
 .frivillige-roller li+li{margin-top:1rem}
 .frivillige-roller li::marker{color:var(--blue)}
 .frivillige-roller strong{display:block;font-size:1.08em}
-.life blockquote{font-size:clamp(1.45rem,2.1vw,2.15rem);line-height:1.35;letter-spacing:-.04em;color:var(--blue);align-self:center;text-wrap:balance}
+.life blockquote{
+  position:relative;align-self:center;overflow:hidden;border-radius:1.35rem;
+  padding:clamp(1.55rem,2.8vw,2.8rem) clamp(1.4rem,3.2vw,3.25rem) 2.85em;
+  background:linear-gradient(145deg,#e1eaf8,#cadbf3);color:var(--navy);
+  font-size:clamp(1.35rem,2vw,2rem);line-height:1.35;letter-spacing:-.04em;text-wrap:balance
+}
+.citattegn{width:1.72em;color:var(--blue);margin-bottom:.65em}
+.citatboelge{position:absolute;inset:auto 0 0;width:100%;height:2.5em;color:var(--blue);opacity:.28;pointer-events:none}
 .life .videre{margin-top:.5rem}
 .resume{padding-bottom:clamp(2rem,4vw,4rem)}
 .glimt-fra-banen{background:linear-gradient(var(--navy) 50%,var(--paper) 50%)}
