@@ -75,16 +75,16 @@
   const box=document.createElement('aside');
   box.id='hv-choice';
   box.setAttribute('aria-labelledby','hv-title');
-  const label=t('Om cookies','Über Cookies','About cookies');
-  const href=personal?t('/cookies.html','','/cookies-en.html'):t('/privatlivspolitik/','/de/datenschutz/','/en/privacy/')+'#analytics';
-  const notice=t(personal?'Må jeg bruge cookies til besøgsstatistik med Google Analytics?':'Må vi bruge cookies til besøgsstatistik med Google Analytics?','Dürfen wir Cookies für Besucherstatistiken mit Google Analytics verwenden?',personal?'May I use Google Analytics cookies to measure visits?':'May we use Google Analytics cookies to measure visits?');
-  box.innerHTML=`<p id="hv-title">${notice}</p>${site<2?'<a href="'+href+'">'+label+'</a>':'<button type="button" class="info" aria-expanded="false" aria-controls="hv-more">'+label+'</button><section hidden id="hv-more"></section>'}
-  <div><button type="button">${t('Afvis','Ablehnen','Decline')}</button><button type="button">${t('Acceptér','Akzeptieren','Accept')}</button></div>`;
-  if(site>=2){
-    const info=box.querySelector('.info'),more=box.querySelector('section');
-    more.innerHTML=t('<p>West Coast Combat bruger kun Google Analytics efter dit samtykke. Vi ser på besøg og klik for at forbedre siden. Google Ireland modtager oplysninger om enhed, besøg og henvisninger. Data kan behandles i USA. Annoncefunktioner er slået fra.</p><p>_ga og _ga_'+id.slice(2)+' skelner mellem besøg og browsere i op til 180 dage. Dit valg gemmes lokalt i 180 dage. Vælg Cookieindstillinger nederst og derefter Afvis for at trække samtykket tilbage og slette disse cookies.</p><a href="#kontakt">Kontakt klubben</a> · <a href="https://www.datatilsynet.dk/">Datatilsynet</a>','','<p>With your consent, Copenhagen Bowl uses Google Analytics to improve the site. Google Ireland receives device, visit, referrer and click data, which may be processed in the US. Advertising features are off.</p><p>_ga and _ga_'+id.slice(2)+' distinguish browsers and sessions for up to 180 days. Your choice is saved locally for 180 days. To withdraw consent and clear these cookies, choose Cookie settings in the footer and then Decline.</p><a href="#contact">Contact us</a> · <a href="https://www.datatilsynet.dk/">Danish Data Protection Agency</a>');
-    info.onclick=()=>{more.hidden=!more.hidden;info.setAttribute('aria-expanded',String(!more.hidden))};
+  const label=t('Privatlivspolitik','Datenschutz','Privacy policy');
+  const href=personal?t('/privatlivspolitik.html','','/privacy.html'):t('/privatlivspolitik/','/de/datenschutz/','/en/privacy/')+'#analytics';
+  if(personal && !document.body.hasAttribute('data-privacy')){
+    const privacy=document.createElement('a');privacy.href=href;privacy.textContent=label;
+    privacy.style.cssText='display:inline-block;font-size:13px;text-decoration:underline;text-underline-offset:3px;margin:6px 16px 0 0';
+    settings.before(privacy);
   }
+  const notice=t(personal?'Må jeg bruge cookies?':'Må vi bruge cookies?','Dürfen wir Cookies verwenden?',personal?'May I use cookies?':'May we use cookies?');
+  const purpose=t('Google Analytics måler besøg, klik og enhedsdata med dit samtykke. Dit valg kan ændres.','Mit deiner Einwilligung misst Google Analytics Besuche, Klicks und Gerätedaten. Du kannst deine Wahl ändern.','With your consent, Google Analytics measures visits, clicks and device data. You can change your choice.');
+  box.innerHTML=`<p id="hv-title"><strong>${notice}</strong></p><p>${purpose}</p><a href="${href}">${label}</a><div><button type="button">${t('Afvis','Ablehnen','Decline')}</button><button type="button">${t('Acceptér','Akzeptieren','Accept')}</button></div>`;
   document.body.append(box);
   const buttons=box.querySelectorAll('div button');
   settings.onclick=()=>{box.hidden=false;buttons[0].focus();};
@@ -97,7 +97,7 @@
   });
   function sync(){
     const choice=read();
-    box.hidden=choice!==null || document.body.hasAttribute('data-privacy') || (location.hash==='#analytics' && !!document.querySelector('.privacyPage'));
+    box.hidden=choice!==null || document.body.hasAttribute('data-privacy') || !!document.querySelector('.privacyPage');
     if(choice===true) enable(); else disable();
   }
   window.addEventListener('storage',e=>{if(e.key===key || !e.key) sync();});
