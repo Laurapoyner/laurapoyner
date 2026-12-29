@@ -10,24 +10,25 @@ const menu = [
   ['om', 'Om mig', 'om-mig.html']
 ];
 
-// Hold dekorationen sammen med sidste ord, også på to linjer.
+// To lette bølger på hver sin side af bogstaverne.
 const titel = $('.page-head h1, .about h1');
 if (titel) {
-  const ord = titel.textContent.trim().split(' ');
-  const slut = document.createElement('span');
-  slut.className = 'titelslut';
-  slut.textContent = ord.pop();
-  slut.insertAdjacentHTML('beforeend', `<svg class="kreds" viewBox="-53 -53 106 106" aria-hidden="true">
-    <g transform="rotate(-32) scale(1 .5)">
-      <circle r="44" stroke="currentColor" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke" opacity=".48"/>
-      <g class="kredspunkt"><g transform="translate(44 0)"><ellipse class="kredsform" rx="5.6" ry="11.2" fill="currentColor"/></g></g>
-    </g>
-    <path d="M2-15Q3-2 14-1Q3 0 2 13Q1 0-10-1Q1-2 2-15" fill="currentColor"/>
-  </svg>`);
-  titel.replaceChildren(ord.length ? ord.join(' ')+' ' : '', slut);
+  function boelge(lag) {
+    const linjer = Array.from({length: 8}, (_, i) => {
+      const d = 'M0 ' + (76 - i * 3) + ' C180 ' + (5 + i * 14) + ' 295 ' + (208 - i * 8) +
+        ' 520 106 S785 ' + (-40 + i * 14) + ' 1000 ' + (91 - i * 4);
+      return '<path d="' + d + '" vector-effect="non-scaling-stroke"/>';
+    });
+    return `<svg class="boelge ${lag}" aria-hidden="true" focusable="false" viewBox="0 0 1000 170" preserveAspectRatio="none" fill="none" stroke="currentColor">
+      ${linjer.join('')}
+    </svg>`;
+  }
+  titel.insertAdjacentHTML('afterbegin', boelge('bag'));
+  titel.insertAdjacentHTML('beforeend', boelge('foran'));
 }
 
 const tegn = {
+  frem: '<path d="M3 12h17m-7-7 7 7-7 7"/>',
   mail: '<rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/>',
   instagram: '<g stroke-width="2.05"><rect x="1.8" y="1.8" width="20.4" height="20.4" rx="6"/><circle cx="12" cy="12" r="4.8"/></g><circle cx="18.05" cy="5.95" r="1.36" fill="currentColor" stroke="none"/>',
   linkedin: '<path fill="currentColor" stroke="none" fill-rule="evenodd" d="M2.6 1h18.8A1.6 1.6 0 0 1 23 2.6v18.8a1.6 1.6 0 0 1-1.6 1.6H2.6A1.6 1.6 0 0 1 1 21.4V2.6A1.6 1.6 0 0 1 2.6 1ZM6 4.1a1.92 1.92 0 1 0 0 3.84A1.92 1.92 0 1 0 6 4.1ZM4.35 9.4v10.35h3.3V9.4Zm5.4 0v10.35h3.26v-5.12c0-1.35.27-2.67 1.98-2.67 1.69 0 1.72 1.56 1.72 2.76v5.03h3.25v-5.69c0-2.79-.6-4.94-3.85-4.94-1.57 0-2.63.87-3.07 1.68h-.06V9.4Z"/>',
@@ -520,15 +521,16 @@ function bindFotoglimt(felt) {
 if ($('#udvalg')) {
   const reel = cases.find(c => c.id === 'talentcamp');
   const felter = [
-    ['web','Hjemmesider & webapps','Webudvikling, integrationer og automatisering',projekter[0],'projekter'],
-    ['video','SoMe & grafik','Video, kampagner og grafisk design',reel,'some-cases'],
-    ['foto','Billeder','Fotografering, billedredigering og video',fotos[0],'billeder']
+    ['web','Hjemmesider & webapps','Se projekter','Webudvikling, integrationer og automatisering',projekter[0],'projekter'],
+    ['video','SoMe & grafik','Se cases','Video, kampagner og grafisk design',reel,'some-cases'],
+    ['foto','Billeder','Se billeder','Fotografering, billedredigering og video',fotos[0],'billeder']
   ];
-  $('#udvalg').innerHTML = felter.filter(f=>f[3]).map(([icon,titel,beskrivelse,item,url]) =>
+  $('#udvalg').innerHTML = felter.filter(f=>f[4]).map(([icon,titel,handling,beskrivelse,item,url]) =>
     `<article class="feature">
       <div class="media">${motiv(item)}${item.film || webfilm.has(item.id) ? glasKnap('Afspil ' + item.titel) : ''}</div>
-      <h3><a href="${url}.html">${ikon(icon)}${tekst(titel)}</a></h3>
+      <h3>${ikon(icon)}${tekst(titel)}</h3>
       <p>${beskrivelse}</p>
+      <a class="read" href="${url}.html">${handling}${ikon('frem')}</a>
     </article>`).join('');
   bindWebfilm($('#udvalg'));
   const foto = $('#udvalg .photo');
@@ -643,7 +645,7 @@ function startOversigt() {
     note.hidden = true;
     grid.innerHTML = synlige.map(i=>`<a href="#${i.id}" class="item" aria-haspopup="dialog">
       <div class="media">${motiv(i)}${i.illustration ? '<span class="sample">Illustration</span>' : ''}</div>
-      ${erFoto?'':`<div class="description"><span>${tekst(kategorierFor(i).join(' · '))}</span><h2>${tekst(i.titel)}</h2><p>${tekst(i.kort)}</p><span class="read">${side==='projekter'?'Se projekt':'Læs case'}</span></div>`}
+      ${erFoto?'':`<div class="description"><span>${tekst(kategorierFor(i).join(' · '))}</span><h2>${tekst(i.titel)}</h2><p>${tekst(i.kort)}</p><span class="read">${side==='projekter'?'Se projekt':'Læs case'}${ikon('frem')}</span></div>`}
     </a>`).join('');
     bindWebfilm(grid);
   }
