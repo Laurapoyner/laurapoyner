@@ -907,7 +907,7 @@ body[data-side="om"]{--overlap:clamp(5.5rem,8vw,8rem)}
 .language a[aria-current]{background:var(--blue);color:var(--cream)}
 .language a:not([aria-current]):hover{background:#ffffff80}
 .language a:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
-html:lang(en) .signature{width:80%;bottom:4%}
+html:lang(en) .signature{bottom:4%}
 html:lang(en) .page-head h1{text-wrap:balance}
 
 @media(min-width:1024px) and (max-width:1250px){

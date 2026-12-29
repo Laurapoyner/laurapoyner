@@ -92,14 +92,14 @@ const projekter = [
     id: 'flagtraening',
     titel: 'Træningsplan til flag football',
     kategori: 'Webapps',
-    kort: 'En mobilvenlig webapp, hvor trænere kan gemme øvelser og sammensætte træningsplaner.',
+    kort: 'En mobilvenlig webapp, der hjælper nye spillere og trænere med at finde øvelser og planlægge deres første træning.',
     billede: 'billeder/flagtraening-computer.webp',
     mobil: 'billeder/flagtraening-mobil-hel.webp',
     alt: 'Forsiden af Flag Træningssystem med video fra banen og genveje til øvelser og træningsplaner',
     fag: ['JavaScript', 'Database', 'Mobil UX', 'QR-koder'],
-    opgave: 'En træner kan have en god plan hjemmefra, men pludselig står der kun otte spillere på banen. Så er det rart at kunne finde en øvelse, der passer til dem, der er mødt op.',
-    loesning: 'Jeg har koblet øvelsesbiblioteket til en database, så træneren kan oprette og gemme øvelser og bruge dem igen i flere træningsplaner. Træneren kan filtrere efter angreb, forsvar og antal spillere. På banen kan man holde styr på tiden, se videoklip med tidskoder og dele planen via en QR-kode.',
-    rolle: 'Jeg har udviklet systemet med udgangspunkt i min egen erfaring som spiller. Jeg har lavet en ny forside og tilpasset visningen til mobilen, så træneren kan bruge den direkte på banen. Systemet er stadig under udvikling.'
+    opgave: 'Mange vil gerne prøve flag football, men det kan være svært at komme i gang med en ny sport på egen hånd. Hvilke øvelser skal man starte med, og hvordan sætter man dem sammen til en hel træning?',
+    loesning: 'I øvelsesbiblioteket kan man finde øvelser til angreb og forsvar og filtrere efter, hvor mange spillere der er med. Man kan også oprette sine egne øvelser, gemme dem i en database og bruge dem igen i flere træningsplaner.',
+    rolle: 'Jeg har brugt min erfaring som spiller til at udvikle en webapp, der også er nem at bruge på mobilen. Ude på banen kan man se videoklip med tidskoder, holde styr på tiden og dele træningsplanen via en QR-kode. Systemet er stadig under udvikling.'
   }
 ];
 
