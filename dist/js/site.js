@@ -2,7 +2,16 @@
 
 const $ = selector => document.querySelector(selector);
 const side = document.body.dataset.side;
-const menu = [
+const english = document.documentElement.lang === 'en';
+const t = (da, en) => english ? en : da;
+const all = t('Alle', 'All');
+const menu = english ? [
+  ['forside', 'Home', 'en.html'],
+  ['projekter', 'Websites & web apps', 'websites.html'],
+  ['some-cases', 'Social media & graphics', 'social-media.html'],
+  ['billeder', 'Photography', 'photography.html'],
+  ['om', 'About me', 'about.html']
+] : [
   ['forside', 'Forside', 'index.html'],
   ['projekter', 'Hjemmesider & webapps', 'projekter.html'],
   ['some-cases', 'SoMe & grafik', 'some-cases.html'],
@@ -95,37 +104,67 @@ function profil(type, stil = 'footer-link') {
 }
 
 $('#top').innerHTML = `<div class="wrap bar">
-  <a class="brand" href="index.html" aria-label="Laura Poyner – Forside"><img width="94" height="64" src="ikoner/lp.svg" alt="LP"></a>
-  <nav aria-label="Hovedmenu" id="menu">${menu.map(([key,label,link]) =>
+  <a class="brand" href="${menu[0][2]}" aria-label="Laura Poyner – ${menu[0][1]}"><img width="94" height="64" src="ikoner/lp.svg" alt="LP"></a>
+  <nav aria-label="${t('Hovedmenu', 'Main navigation')}" id="menu">${menu.map(([key,label,link]) =>
     `<a href="${link}" ${key===side?'aria-current="page"':''}>${tekst(label)}<span class="menu-streg" aria-hidden="true"></span></a>`).join('')}</nav>
-  <a class="button contact" href="#kontakt">${ikon('mail')}Kontakt</a>
-  <button type="button" class="menu-toggle" aria-label="Åbn menu" aria-controls="menu" aria-expanded="false">${ikon('menu')}</button>
+  <div class="top-actions">
+    <a class="button contact" href="#kontakt">${ikon('mail')}${t('Kontakt','Contact')}</a>
+    <div class="language" role="group" aria-label="${t('Vælg sprog','Choose language')}">
+      <a lang="da" hreflang="da" aria-label="Dansk">DA</a>
+      <a lang="en" hreflang="en" aria-label="English">EN</a>
+    </div>
+  </div>
+  <button type="button" class="menu-toggle" aria-label="${t('Åbn menu', 'Open menu')}" aria-controls="menu" aria-expanded="false">${ikon('menu')}</button>
 </div>`;
+
+// Sprogskift beholder samme underside, eventuelt afsnit og delbare case-id.
+const languageLinks = document.querySelectorAll('.language a');
+function setLanguageLinks() {
+  for (const link of languageLinks) {
+    const target = new URL(document.querySelector('link[hreflang="' + link.lang + '"]').href);
+    target.search = location.search;
+    target.hash = location.hash;
+    link.href = target.href;
+  }
+}
+setLanguageLinks();
+window.addEventListener('hashchange', setLanguageLinks);
+window.addEventListener('pageshow', setLanguageLinks);
+for (const link of languageLinks) {
+  const active = link.lang === document.documentElement.lang;
+  if (active) link.setAttribute('aria-current', 'page');
+  link.addEventListener('click', event => {
+    setLanguageLinks();
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (active) event.preventDefault();
+    try { localStorage.setItem('lp-language', link.lang); } catch {}
+  });
+}
 
 $('#kontakt').innerHTML = `<div class="strandfelt">
     <video class="strandfilm" muted playsinline loop preload="none" aria-hidden="true"></video>
-    ${glasKnap('Afspil strandvideo')}
+    ${glasKnap(t('Afspil strandvideo', 'Play beach video'))}
     <div class="wrap contact-grid">
       <div>
-        <h2>Kontakt</h2>
-        <p>Har du et projekt i tankerne eller lyst til at mødes over en kop kaffe?</p>
+        <h2>${t('Kontakt','Contact')}</h2>
+        <p>${t('Har du et projekt i tankerne eller lyst til at mødes over en kop kaffe?', 'Have a project in mind or want to meet for coffee?')}</p>
       </div>
       <div class="contact-right">
         <a class="email" href="mailto:${kontakt.email}">${kontakt.email}</a>
-        <button type="button" id="kopier">${ikon('del')}<span aria-live="polite">Kopiér mailadresse</span></button>
+        <button type="button" id="kopier">${ikon('del')}<span aria-live="polite">${t('Kopiér mailadresse','Copy email address')}</span></button>
       </div>
     </div>
   </div>
   <div class="wrap">
     <div class="colophon">
       <span>© ${new Date().getFullYear()} Laura Poyner</span>
-      <span>${ikon('sted')}Hvide Sande, Danmark</span>
+      <span>${ikon('sted')}Hvide Sande, ${t('Danmark', 'Denmark')}</span>
       <div class="profiler">
         ${profil('instagram')}
         ${profil('github')}
         ${profil('linkedin')}
       </div>
-      <a class="footer-link" href="#top">${ikon('op')}Til toppen</a>
+      <a class="footer-link" href="#top">${ikon('op')}${t('Til toppen', 'Back to top')}</a>
     </div>
   </div>`;
 if ($('#foto-profil')) $('#foto-profil').insertAdjacentHTML('afterbegin', profil('instagram','button'));
@@ -134,7 +173,7 @@ if ($('#cv-profil')) $('#cv-profil').innerHTML = profil('linkedin','textlink');
 
 // Lad stregen flytte sig fra den forrige menuplacering uden at forsinke navigationen.
 const aktiv = $('#menu a[aria-current]');
-if (aktiv && document.referrer && matchMedia('(min-width:861px) and (prefers-reduced-motion:no-preference)').matches) {
+if (aktiv && document.referrer && matchMedia('(min-width:1024px) and (prefers-reduced-motion:no-preference)').matches) {
   const fra = new URL(document.referrer);
   const sti = fra.pathname.endsWith('/') ? fra.pathname+'index.html' : fra.pathname;
   const forrige = [...document.querySelectorAll('#menu a')].find(a => a.origin === fra.origin && a.pathname === sti);
@@ -152,7 +191,7 @@ if (aktiv && document.referrer && matchMedia('(min-width:861px) and (prefers-red
 const menuKnap = $('.menu-toggle');
 function visMenu(open) {
   menuKnap.setAttribute('aria-expanded', open);
-  menuKnap.setAttribute('aria-label', open?'Luk menu':'Åbn menu');
+  menuKnap.setAttribute('aria-label', open?t('Luk menu', 'Close menu'):t('Åbn menu', 'Open menu'));
   menuKnap.innerHTML = ikon(open?'luk':'menu');
   $('#menu').classList.toggle('open', open);
 }
@@ -170,16 +209,16 @@ $('#kopier').addEventListener('click', async () => {
   const label = $('#kopier span');
   try {
     await navigator.clipboard.writeText(kontakt.email);
-    label.textContent = 'Mailadresse kopieret';
+    label.textContent = t('Mailadresse kopieret', 'Email address copied');
   } catch {
     const range = document.createRange();
     range.selectNodeContents($('.email'));
     const selection = window.getSelection();
     selection.removeAllRanges();
     selection.addRange(range);
-    label.textContent = 'Adressen er markeret. Vælg Kopiér.';
+    label.textContent = t('Adressen er markeret. Vælg Kopiér.', 'Email address selected. Choose Copy.');
   }
-  window.setTimeout(() => { label.textContent='Kopiér mailadresse'; }, 3500);
+  window.setTimeout(() => { label.textContent=t('Kopiér mailadresse', 'Copy email address'); }, 3500);
 });
 
 // Samme portræt på forsiden og i afspilleren. Teksten forbliver skarp i alle størrelser.
@@ -282,7 +321,7 @@ function fotokarrusel(felt) {
 function bindSidemotiv(felt) {
   const film = felt.querySelector('video');
   const roter = film ? null : fotokarrusel(felt);
-  const navn = film ? 'forsidevideo' : 'billedserie';
+  const navn = film ? t('forsidevideo', 'website preview') : t('billedserie', 'slideshow');
   const knap = document.createElement('button');
   knap.type = 'button';
   knap.className = 'motivknap';
@@ -291,7 +330,7 @@ function bindSidemotiv(felt) {
   let valgt;
   function visStatus(koerer) {
     knap.classList.toggle('stoppet', !koerer);
-    knap.setAttribute('aria-label', koerer ? 'Sæt ' + navn + ' på pause' : 'Afspil ' + navn);
+    knap.setAttribute('aria-label', koerer ? t('Sæt ' + navn + ' på pause', 'Pause ' + navn) : t('Afspil ', 'Play ') + navn);
     const sti = koerer ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M6 3l15 9-15 9Z';
     knap.innerHTML = '<svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="' + sti + '"/></svg>';
   }
@@ -350,7 +389,7 @@ function strandvideo() {
   }
   function visStatus() {
     film.classList.toggle('spiller', !film.paused);
-    knap.setAttribute('aria-label', film.paused ? 'Afspil strandvideo' : 'Sæt strandvideo på pause');
+    knap.setAttribute('aria-label', film.paused ? t('Afspil strandvideo', 'Play beach video') : t('Sæt strandvideo på pause', 'Pause beach video'));
   }
   film.addEventListener('playing', visStatus);
   film.addEventListener('pause', visStatus);
@@ -462,7 +501,7 @@ function bindWebfilm(rod) {
         v.pause();
         v.classList.remove('klar');
       });
-      knap?.setAttribute('aria-label', 'Afspil video');
+      knap?.setAttribute('aria-label', t('Afspil video', 'Play video'));
     }
     function afspil(v) {
       if (!v.src) v.src = v.dataset.fil;
@@ -475,7 +514,7 @@ function bindWebfilm(rod) {
     function start() {
       if (par.classList.contains('spiller')) return;
       par.classList.add('spiller');
-      knap?.setAttribute('aria-label', 'Sæt video på pause');
+      knap?.setAttribute('aria-label', t('Sæt video på pause', 'Pause video'));
       if (!par.querySelector('.klar')) videoer.forEach(v => { if (v.src) v.currentTime = 0; });
       afspil(videoer[aktiv]);
     }
@@ -499,7 +538,7 @@ function bindWebfilm(rod) {
         clearTimeout(skift);
         videoer.forEach(v => v.pause());
         par.classList.remove('spiller');
-        knap.setAttribute('aria-label', 'Fortsæt video');
+        knap.setAttribute('aria-label', t('Fortsæt video', 'Resume video'));
       };
     }
     if (!knap || forside) {
@@ -522,10 +561,10 @@ mindreBevaegelse.addEventListener('change', () => { stopEksempler(); planlaegFok
 function enheder(item, aabn = false) {
   const film = webfilm.has(item.id);
   function skaerm(type, fil, navn) {
-    const foto = `<img loading="${aabn ? 'eager' : 'lazy'}" src="${tekst(fil)}" alt="${tekst(item.alt)} på ${navn.toLowerCase()}">`;
+    const foto = `<img loading="${aabn ? 'eager' : 'lazy'}" src="${tekst(fil)}" alt="${tekst(item.alt)} ${t('på ' + navn.toLowerCase(), type === 'computer' ? 'on desktop' : 'on mobile')}">`;
     const billede = film ? `<span class="skaerm">${foto}<video data-fil="video/${item.id}-${navn.toLowerCase()}.mp4" muted playsinline preload="none" aria-hidden="true"></video></span>` : foto;
     if (!aabn) return `<span class="${type}">${billede}</span>`;
-    return `<a class="${type}" href="${tekst(fil)}" aria-haspopup="dialog" aria-label="${navn} i fuld størrelse">${billede}</a>`;
+    return `<a class="${type}" href="${tekst(fil)}" aria-haspopup="dialog" aria-label="${t(navn + ' i fuld størrelse', type === 'computer' ? 'Full-size desktop view' : 'Full-size mobile view')}">${billede}</a>`;
   }
   return `<div class="enheder ${tekst(item.id)}${film?' med-webfilm':''}">
     ${skaerm('computer', item.billede, 'Computer')}
@@ -535,9 +574,9 @@ function enheder(item, aabn = false) {
 
 // Fiktive tal. Ingen skærmbilleder fra det interne analysesystem.
 function lagerIllustration() {
-  const stock = `<div class="stock"><strong>Salg & lager</strong><div><b>Omsætning<br>178.430 kr.</b><b>Varer solgt<br>462</b><b>Lager<br>1.085 stk.</b></div>
+  const stock = `<div class="stock"><strong>${t('Salg & lager', 'Sales & inventory')}</strong><div><b>${t('Omsætning<br>178.430 kr.', 'Revenue<br>DKK 178,430')}</b><b>${t('Varer solgt', 'Units sold')}<br>462</b><b>${t('Lager<br>1.085 stk.', 'Stock<br>1,085 units')}</b></div>
     <svg viewBox="0 0 280 60"><path d="M0 10H280M0 30H280 M0 50H280" stroke="#e2e8f4"/><path d="M0 52L24 45 47 48 78 22 110 33 130 23 165 27 210 8 233 16 268 6" stroke="#3e5f9d" stroke-width="2.5" fill="none"/></svg>
-    <div class="columns"><span>Modeller</span><span>Solgt</span><span>På lager</span><span>Skjorter</span><span>147</span><span>276</span></div></div>`;
+    <div class="columns"><span>${t('Modeller', 'Styles')}</span><span>${t('Solgt', 'Sold')}</span><span>${t('På lager', 'In stock')}</span><span>${t('Skjorter', 'Shirts')}</span><span>147</span><span>276</span></div></div>`;
   return `<div aria-hidden="true" class="mock lager"><div class="laptop">${stock}</div></div>`;
 }
 
@@ -546,11 +585,11 @@ function motiv(item) {
     const [fil, navn] = item.serie[0];
     return `<div class="annoncecover">
       <div><strong>Meta Ads</strong>
-        <img loading="lazy" src="${tekst(fil)}" alt="Facebook-annonce for ${tekst(navn.toLowerCase())}">
+        <img loading="lazy" src="${tekst(fil)}" alt="${t('Facebook-annonce for', 'Facebook ad for')} ${tekst(navn.toLowerCase())}">
       </div>
       <div><strong>Google Ads</strong>
-        <div class="soegefelt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>${tekst(navn.toLowerCase())} til kvinder</div>
-        <div class="annonceudsnit"><small>Fiktiv søgeannonce</small>
+        <div class="soegefelt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>${tekst(navn.toLowerCase())}${t(' til kvinder', ' for women')}</div>
+        <div class="annonceudsnit"><small>${t('Fiktiv søgeannonce', 'Sample search ad')}</small>
           <span>${tekst(item.soegeeksempel.titel)}</span>
           ${tekst(item.soegeeksempel.beskrivelse)}
         </div>
@@ -561,7 +600,7 @@ function motiv(item) {
   if (item.fil) return `<img loading="lazy" class="photo" src="${tekst(item.fil)}" alt="${tekst(item.alt)}">`;
   if (item.film) return item.film.length === 1
     ? videoforside(item.film[0])
-    : videoforside(item.film[0], item.forside || item.titel.split(' · ')[0], `${item.film.length} videoer`);
+    : videoforside(item.film[0], item.forside || item.titel.split(' · ')[0], `${item.film.length}${t(' videoer', ' videos')}`);
   if (item.mobil) return enheder(item);
   if (item.format === 'plukliste') return `<div class="plukliste"><img loading="lazy" src="${tekst(item.billede)}" alt="${tekst(item.alt)}"></div>`;
   if (item.billede) {
@@ -572,7 +611,7 @@ function motiv(item) {
   }
 }
 
-function glasKnap(navn = 'Afspil video') {
+function glasKnap(navn = t('Afspil video', 'Play video')) {
   return `<button type="button" class="vis-webfilm" aria-label="${tekst(navn)}">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M6 4.9a1.6 1.6 0 0 1 2.4-1.4l12 7.1a1.6 1.6 0 0 1 0 2.8l-12 7.1A1.6 1.6 0 0 1 6 19.1Z"/>
@@ -648,14 +687,18 @@ function bindFotoglimt(felt) {
 
 if ($('#udvalg')) {
   const reel = cases.find(c => c.id === 'talentcamp');
-  const felter = [
+  const felter = english ? [
+    ['web','Websites & web apps','View projects','Web development, integrations and automation',projekter[0],'websites'],
+    ['video','Social media & graphics','View case studies','Video, campaigns and graphic design',reel,'social-media'],
+    ['foto','Photography','View photos','Photography, photo editing and video',fotos[0],'photography']
+  ] : [
     ['web','Hjemmesider & webapps','Se projekter','Webudvikling, integrationer og automatisering',projekter[0],'projekter'],
     ['video','SoMe & grafik','Se cases','Video, kampagner og grafisk design',reel,'some-cases'],
     ['foto','Billeder','Se billeder','Fotografering, billedredigering og video',fotos[0],'billeder']
   ];
   $('#udvalg').innerHTML = felter.filter(f=>f[4]).map(([icon,titel,handling,beskrivelse,item,url]) =>
     `<article class="feature">
-      <div class="media">${motiv(item)}${item.film || webfilm.has(item.id) ? glasKnap('Afspil ' + item.titel) : ''}</div>
+      <div class="media">${motiv(item)}${item.film || webfilm.has(item.id) ? glasKnap(t('Afspil ', 'Play ') + item.titel) : ''}</div>
       <h3>${ikon(icon)}${tekst(titel)}</h3>
       <p>${beskrivelse}</p>
       <a class="read" href="${url}.html">${handling}${ikon('frem')}</a>
@@ -668,9 +711,9 @@ if ($('#udvalg')) {
     const dialog = document.createElement('dialog');
     dialog.className = 'forside-film';
     dialog.setAttribute('aria-label', reel.titel);
-    dialog.innerHTML = `<button type="button" autofocus>Luk ${ikon('luk')}</button>
+    dialog.innerHTML = `<button type="button" autofocus>${t('Luk','Close')} ${ikon('luk')}</button>
       ${filmvisning(reel.film[0])}
-      <a class="button videre" href="some-cases.html#talentcamp">Læs om videoen</a>`;
+      <a class="button videre" href="${t('some-cases.html#talentcamp', 'social-media.html#talentcamp')}">${t('Læs om videoen', 'About this video')}</a>`;
     document.body.append(dialog);
     const film = dialog.querySelector('video');
     $('#udvalg .film button').onclick = () => {
@@ -687,18 +730,18 @@ if ($('#udvalg')) {
 if (side === 'billeder') {
   const klip = cases.find(c => c.id === 'rookie-day')?.film[2];
   if (klip) {
-    $('#foto-profil .genvej').insertAdjacentHTML('beforebegin', `<a class="button outline" href="#rookie-video" aria-label="Videoeksempel fra Rookie Day">
+    $('#foto-profil .genvej').insertAdjacentHTML('beforebegin', `<a class="button outline" href="#rookie-video" aria-label="${t('Videoeksempel fra Rookie Day', 'Rookie Day video')}">
       <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.4a1 1 0 0 1 1.5-.86l9.3 5.6a1 1 0 0 1 0 1.72l-9.3 5.6A1 1 0 0 1 3 13.6Z"/></svg>
-      <span>Video<span class="lang-tekst">eksempel</span></span>
+      <span>Video<span class="lang-tekst">${t('eksempel',' example')}</span></span>
     </a>`);
     $('.collection').insertAdjacentHTML('afterend', `<section class="foto-film wrap" id="rookie-video" aria-labelledby="film-titel">
       ${filmvisning(klip)}
       <div>
         <p class="film-type">${ikon('video')} Flag Football Danmark · ${tekst(klip.tid)}</p>
         <h2 id="film-titel">Rookie Day</h2>
-        <p>Hvordan spiller man flag football? Til Rookie Day lod jeg spillerne forklare det. Jeg klippede deres svar sammen med nærbilleder fra banen og droneoptagelser, så man kan følge både bolden og spillernes løb.</p>
-        <p>Jeg filmede, klippede og udgav alle fire videoer i serien.</p>
-        <a class="button videre" href="some-cases.html#videoer">Se flere videoer under SoMe &amp; grafik</a>
+        <p>${t('Hvordan spiller man flag football? Til Rookie Day lod jeg spillerne forklare det. Jeg klippede deres svar sammen med nærbilleder fra banen og droneoptagelser, så man kan følge både bolden og spillernes løb.', 'How do you play flag football? For Rookie Day, I let the players explain. I paired their answers with close-ups from the field and drone footage so you can follow the ball and see the routes the players run.')}</p>
+        <p>${t('Jeg filmede, klippede og udgav alle fire videoer i serien.', 'I filmed, edited and published all four videos in the series.')}</p>
+        <a class="button videre" href="${t('some-cases.html#videoer', 'social-media.html#videoer')}">${t('Se flere videoer under SoMe &amp; grafik', 'See more videos in Social media &amp; graphics')}</a>
       </div>
     </section>`);
     const film = $('.foto-film video');
@@ -706,48 +749,21 @@ if (side === 'billeder') {
   }
 }
 
-// Den aktuelle live-shopping-case og collagen vises sammen på SoMe-siden.
-const livesalg = {
-  id: 'huset-live',
-  titel: 'Live-shopping hos HUSET',
-  kategori: 'E-commerce',
-  kort: 'Jeg var vært på Facebook Live og stod for teknikken bag salget i Sprii og Shopify.',
-  format: 'livesalg',
-  billede: 'billeder/huset-live-collage.webp',
-  alt: 'Laura viser tøj på Facebook Live. Ved siden af nederdelen med koden “ja tak 177” ses HUSETs svar om en udsolgt top og to seere, der skriver “Goodiebag”.',
-  fag: ['Facebook Live', 'Værtsrolle', 'Sprii', 'Shopify'],
-  opgave: 'Hvordan sidder blusen, og hvilken størrelse skal jeg vælge? Vi ville give kunderne derhjemme mulighed for at se tøjet i bevægelse og stille de samme spørgsmål som i butikken.',
-  loesning: 'Jeg viste tøjet på Facebook Live og svarede på spørgsmål undervejs. For at bestille denimnederdelen på billedet kunne kunderne skrive “ja tak 177” og deres størrelse i kommentarfeltet. Efter udsendelsen delte vi en story om, at man stadig kunne bestille via optagelsen.',
-  rolle: 'Som medejer af HUSET Hvide Sande var jeg vært på udsendelserne. Jeg stod også for annonceringen og koblede Sprii til vores Shopify-webshop. Senere byggede jeg et filter i vores analyseværktøj, så vi kunne sammenligne salget fra live-shopping med det øvrige webshopsalg.',
-  relateret: 'projekter.html#lageranalyse',
-  henvisning: 'Læs om salgs- og lageranalysen'
-};
-
-const husetRedesign = {
-  kort: 'Jeg redesignede HUSETs hjemmeside, så man kan vælge mellem de to butikker direkte fra forsiden.',
-  alt: 'HUSETs nye forside med teksten ”Klædt på til Vestkysten”, bølger i baggrunden og links til HUSET og Husets Outlet',
-  fag: ['Redesign', 'Webudvikling', 'Tre sprog'],
-  loesning: 'Jeg gav HUSET og Husets Outlet hver sin knap på forsiden. Herfra kan man se, hvilke mærker den enkelte butik fører, og få vist vej til døren. Med bølgerne i baggrunden og overskriften ”Klædt på til Vestkysten” ville jeg give besøgende en fornemmelse af Hvide Sande, allerede inden de kommer til byen.',
-  rolle: 'Jeg stod for design, udvikling og opsætning på butikkens eget domæne. Jeg tilpassede siden til både mobil og computer og gjorde den tilgængelig på dansk, tysk og engelsk.'
-};
-
 // Delbare links som projekter.html#lageranalyse åbner den rigtige case.
 if ($('#oversigt')) startOversigt();
 
 function startOversigt() {
   const erFoto = side==='billeder';
-  const liste = erFoto ? fotos : side==='projekter'
-    ? projekter.map(item => item.id === 'huset' ? {...item, ...husetRedesign} : item)
-    : cases.map(item => item.id === livesalg.id ? livesalg : item);
+  const liste = erFoto ? fotos : side === 'projekter' ? projekter : cases;
   const dialog = $('dialog');
   if (!liste.length) {
-    $('#oversigt').textContent = erFoto ? 'Galleriet er på vej. Følg med på Instagram imens.' : 'Der er nye projekter på vej.';
+    $('#oversigt').textContent = erFoto ? t('Galleriet er på vej. Følg med på Instagram imens.', 'Gallery coming soon. Follow me on Instagram in the meantime.') : t('Der er nye projekter på vej.', 'New projects coming soon.');
     $('.toolbar').hidden = true;
     return;
   }
   const grid = $('#oversigt');
   const kategorierFor = item => [item.kategori, ...(item.ogsaa || [])];
-  const kategorier = ['Alle', ...new Set(liste.flatMap(kategorierFor))];
+  const kategorier = [all, ...new Set(liste.flatMap(kategorierFor))];
   const note = $('.note');
   let synlige = liste;
   let index = 0;
@@ -766,30 +782,32 @@ function startOversigt() {
   function filtrer(kategori) {
     stopEksempler();
     document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed', b.textContent===kategori));
-    synlige = liste.filter(i=>kategori==='Alle' || kategorierFor(i).includes(kategori));
+    synlige = liste.filter(i=>kategori===all || kategorierFor(i).includes(kategori));
     const antal = synlige.length;
-    const navne = erFoto ? ['billede','billeder'] : side==='projekter' ? ['projekt','projekter'] : ['case','cases'];
+    const navne = english
+      ? (erFoto ? ['photo','photos'] : side==='projekter' ? ['project','projects'] : ['case study','case studies'])
+      : erFoto ? ['billede','billeder'] : side==='projekter' ? ['projekt','projekter'] : ['case','cases'];
     $('.result').textContent = antal+' '+navne[antal===1?0:1];
     note.hidden = true;
     grid.innerHTML = synlige.map(i=>`<a href="#${i.id}" class="item" aria-haspopup="dialog">
       <div class="media">${motiv(i)}${i.illustration ? '<span class="sample">Illustration</span>' : ''}</div>
-      ${erFoto?'':`<div class="description"><span>${tekst(kategorierFor(i).join(' · '))}</span><h2>${tekst(i.titel)}</h2><p>${tekst(i.kort)}</p><span class="read">${side==='projekter'?'Se projekt':'Læs case'}${ikon('frem')}</span></div>`}
+      ${erFoto?'':`<div class="description"><span>${tekst(kategorierFor(i).join(' · '))}</span><h2>${tekst(i.titel)}</h2><p>${tekst(i.kort)}</p><span class="read">${side==='projekter'?t('Se projekt', 'View project'):t('Læs case', 'Read case study')}${ikon('frem')}</span></div>`}
     </a>`).join('');
     bindWebfilm(grid);
   }
 
   function afspiller(klip) {
     return `<video hidden controls playsinline preload="none" aria-label="${tekst(klip.titel)}" src="${tekst(klip.video)}"></video>
-      <button class="afspil" type="button" aria-label="Afspil video · ${tekst(klip.titel)}">${videoforside(klip)}</button>`;
+      <button class="afspil" type="button" aria-label="${t('Afspil video ·', 'Play video ·')} ${tekst(klip.titel)}">${videoforside(klip)}</button>`;
   }
 
   function filmnavn(film,n) {
-    return `${n+1} af ${film.length} · ${film[n].titel}`;
+    return `${n+1} ${t('af','of')} ${film.length} · ${film[n].titel}`;
   }
 
   function annonceeksempler(eksempler) {
     return `<div class="annoncepar">${eksempler.map(([sti,navn])=>
-      `<a href="${tekst(sti)}" aria-haspopup="dialog" aria-label="Åbn annoncevisning for ${tekst(navn)} i fuld størrelse">
+      `<a href="${tekst(sti)}" aria-haspopup="dialog" aria-label="${t('Åbn annoncevisning for', 'Open ad for')} ${tekst(navn)} ${t('i fuld størrelse','at full size')}">
         <img src="${tekst(sti)}" alt="${tekst(navn)}"><span>${tekst(navn)}</span>
       </a>`).join('')}</div>`;
   }
@@ -797,9 +815,9 @@ function startOversigt() {
   // Skriv eksemplet som tekst, så der aldrig skal bruges et skærmbillede fra en annoncekonto.
   function soegeannonce(eksempel) {
     return `<figure class="soegeannonce">
-      <figcaption>Google Ads · Fiktiv søgeannonce</figcaption>
+      <figcaption>Google Ads · ${t('Fiktiv søgeannonce', 'Sample search ad')}</figcaption>
       <div class="soegeresultat">
-        <small>Sponsoreret</small>
+        <small>${t('Sponsoreret', 'Sponsored')}</small>
         <div class="afsender"><b aria-hidden="true">H</b><span>HUSET Hvide Sande<small>husethvs.dk</small></span></div>
         <strong>${tekst(eksempel.titel)}</strong>
         <p>${tekst(eksempel.beskrivelse)}</p>
@@ -816,14 +834,14 @@ function startOversigt() {
   function caseMedie(item) {
     if (item.format === 'livesalg') return `<a href="${tekst(item.billede)}" aria-haspopup="dialog" class="original" style="grid-template-columns: minmax(0, 1fr)">
       <div class="media livefoto" style="width:100%">${motiv(item)}</div>
-      <span>Se livekommentarerne i større format</span>
+      <span>${t('Se livekommentarerne i større format', 'Enlarge the live comments')}</span>
     </a>`;
     if (item.format === 'annoncer') {
       return annonceeksempler([[item.billede, item.alt], ...item.serie]);
     }
     if (item.illustration === 'lager') return `<figure>
       <div class="media analysefoto">${lagerIllustration()}</div>
-      <figcaption class="example-caption">Illustration med fiktive tal</figcaption>
+      <figcaption class="example-caption">${t('Illustration med fiktive tal', 'Illustration using sample data')}</figcaption>
     </figure>`;
     if (item.mobil) return webVisning(item);
     if (item.film) {
@@ -831,8 +849,8 @@ function startOversigt() {
       const player = `<div class="film-player">${afspiller(film[0])}</div>`;
       if (film.length === 1) return player;
       return `<div class="filmserie">${player}
-        <div class="miniaturer" role="group" aria-label="Vælg video">
-          ${film.map((klip,n)=>`<button type="button" data-klip="${n}" aria-pressed="${n===0}" aria-label="Vælg video ${tekst(filmnavn(film,n))}">
+        <div class="miniaturer" role="group" aria-label="${t('Vælg video', 'Choose video')}">
+          ${film.map((klip,n)=>`<button type="button" data-klip="${n}" aria-pressed="${n===0}" aria-label="${t('Vælg video', 'Choose video')} ${tekst(filmnavn(film,n))}">
             <img src="${tekst(klip.billede)}" alt=""><span>${tekst(klip.tid)}</span>
           </button>`).join('')}
         </div>
@@ -842,9 +860,9 @@ function startOversigt() {
     const fotoserie = [[item.billede, item.alt || item.titel], ...(item.serie || [])];
     return `<a class="original${item.format==='opslag'?' grafik':item.format==='plukliste'?' plukfoto':''}" href="${tekst(item.billede)}" aria-haspopup="dialog">
         <img src="${tekst(item.billede)}" alt="${tekst(item.alt || item.titel)}">
-        <span>Åbn i fuld størrelse</span>
+        <span>${t('Åbn i fuld størrelse', 'Open full size')}</span>
       </a>
-      ${item.serie ? `<div class="miniaturer" role="group" aria-label="Vælg grafik">
+      ${item.serie ? `<div class="miniaturer" role="group" aria-label="${t('Vælg grafik', 'Choose graphic')}">
         ${fotoserie.map(([fil,alt],n)=>`<button type="button" aria-pressed="${n===0}"><img src="${tekst(fil)}" alt="${tekst(alt)}"></button>`).join('')}
       </div><p class="grafiknavn" aria-live="polite">${tekst(item.alt || item.titel)}</p>` : ''}`;
   }
@@ -870,7 +888,7 @@ function startOversigt() {
         if (film.error && film.isConnected) {
           const link = document.createElement('a');
           link.href = film.src;
-          link.textContent = 'Åbn videoen direkte ↗';
+          link.textContent = t('Åbn videoen direkte ↗', 'Open video directly ↗');
           link.className = 'button';
           film.after(link);
         }
@@ -911,19 +929,19 @@ function startOversigt() {
       : `<article class="case-content">
           <div class="case-visual">
             ${caseMedie(item)}
-            ${item.link?`<a class="button" href="${tekst(item.link)}" target="_blank" rel="noopener noreferrer">${tekst(item.linktekst||'Se mere')}</a>`:''}
+            ${item.link?`<a class="button" href="${tekst(item.link)}" target="_blank" rel="noopener noreferrer">${tekst(item.linktekst||t('Se mere', 'See more'))}</a>`:''}
           </div>
           <div class="case-text" tabindex="0" role="region" aria-labelledby="modal-heading">
             <h2 id="modal-heading">${tekst(item.titel)}</h2>
             <ul class="tags">${item.fag.map(f=>`<li>${tekst(f)}</li>`).join('')}</ul>
-            <h3>Opgaven</h3><p>${tekst(item.opgave)}</p>
+            <h3>${t('Opgaven', 'The challenge')}</h3><p>${tekst(item.opgave)}</p>
             ${item.google ? `
-              <h3>Min rolle</h3><p>${tekst(item.rolle)}</p>
+              <h3>${t('Min rolle', 'My role')}</h3><p>${tekst(item.rolle)}</p>
               <h3>Meta Ads</h3><p>${tekst(item.loesning)}</p>
               <h3>Google Ads</h3><p>${tekst(item.google)}</p>` : `
-              <h3>Min løsning</h3><p>${tekst(item.loesning)}</p>
-              <h3>Min rolle</h3><p>${tekst(item.rolle)}</p>`}
-            ${item.illustration === 'lager' ? `<dl class="indsigt"><dt>Salg</dt><dd>${tekst(item.salg)}</dd><dt>Lager</dt><dd>${tekst(item.lager)}</dd></dl>` : ''}
+              <h3>${t('Min løsning', 'My approach')}</h3><p>${tekst(item.loesning)}</p>
+              <h3>${t('Min rolle', 'My role')}</h3><p>${tekst(item.rolle)}</p>`}
+            ${item.illustration === 'lager' ? `<dl class="indsigt"><dt>${t('Salg','Sales')}</dt><dd>${tekst(item.salg)}</dd><dt>${t('Lager','Inventory')}</dt><dd>${tekst(item.lager)}</dd></dl>` : ''}
             ${item.soegeeksempel ? soegeannonce(item.soegeeksempel) : ''}
             ${item.analytics ? `<h3>Google Analytics 4</h3><p>${tekst(item.analytics)}</p>` : ''}
             ${item.film && item.serie ? annonceeksempler(item.serie) : ''}
@@ -932,7 +950,7 @@ function startOversigt() {
           </div>
         </article>`;
     bindWebfilm(dialog);
-    $('#nummer').textContent=`${index+1} af ${synlige.length}`;
+    $('#nummer').textContent=`${index+1} ${t('af','of')} ${synlige.length}`;
     dialog.classList.toggle('lightbox',erFoto);
     $('.viewer-nav').hidden = synlige.length<2;
     if (!dialog.open) dialog.showModal();
@@ -971,7 +989,7 @@ function startOversigt() {
       aabnetHer = false;
       return;
     }
-    if (!synlige.some(i=>i.id===id)) filtrer('Alle');
+    if (!synlige.some(i=>i.id===id)) filtrer(all);
     vis(synlige.findIndex(i=>i.id===id));
   }
   function skift(retning) {
@@ -993,7 +1011,7 @@ function startOversigt() {
     fraAdresse();
   });
   const lukKnap = $('[data-action="close"]');
-  lukKnap.innerHTML = 'Luk '+ikon('luk');
+  lukKnap.innerHTML = t('Luk ', 'Close ')+ikon('luk');
   lukKnap.addEventListener('click',luk);
   dialog.addEventListener('cancel',e=>{ e.preventDefault(); luk(); });
   dialog.addEventListener('click',e=>{ if(e.target===dialog) luk(); });
@@ -1023,25 +1041,25 @@ function startOversigt() {
     },{passive:true});
   }
   window.addEventListener('hashchange',fraAdresse);
-  filtrer('Alle');
+  filtrer(all);
   fraAdresse();
 }
 
 function bindCasefoto(casen) {
   const lag = document.createElement('dialog');
   lag.className = 'casefoto lightbox';
-  lag.setAttribute('aria-label', 'Billedvisning');
+  lag.setAttribute('aria-label', t('Billedvisning', 'Image viewer'));
   lag.innerHTML = `<div class="viewer">
     <div class="viewer-bar">
       <div class="bladre" hidden>
-        <button type="button" aria-label="Forrige billede">${ikon('op')}</button>
+        <button type="button" aria-label="${t('Forrige billede', 'Previous image')}">${ikon('op')}</button>
         <span aria-live="polite"></span>
-        <button type="button" aria-label="Næste billede">${ikon('op')}</button>
+        <button type="button" aria-label="${t('Næste billede', 'Next image')}">${ikon('op')}</button>
       </div>
-      <button type="button" autofocus>Luk billede ${ikon('luk')}</button>
+      <button type="button" autofocus>${t('Luk billede', 'Close image')} ${ikon('luk')}</button>
     </div>
     <div class="fotofelt"><img alt=""></div>
-    <p role="status" hidden>Billedet kunne ikke indlæses.</p>
+    <p role="status" hidden>${t('Billedet kunne ikke indlæses.', 'The image could not be loaded.')}</p>
   </div>`;
   document.body.append(lag);
   const img = lag.querySelector('img');
@@ -1057,7 +1075,7 @@ function bindCasefoto(casen) {
     img.hidden = false;
     img.alt = alt;
     img.src = fil;
-    bladre.querySelector('span').textContent = `${nummer + 1} af ${serie.length}`;
+    bladre.querySelector('span').textContent = `${nummer + 1} ${t('af','of')} ${serie.length}`;
   }
   function aabn(link) {
     const id = link.dataset.eksempel;

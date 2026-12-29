@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photography – Laura Poyner</title>
+  <meta name="description" content="Explore a selection of my photos in natural and studio light. I shoot and edit my own photos and videos.">
+  <meta name="theme-color" content="#ededed">
+  <link rel="alternate" hreflang="da" href="billeder.html">
+  <link rel="alternate" hreflang="en" href="photography.html">
+  <link rel="icon" href="ikoner/lp.svg" type="image/svg+xml">
+  <link rel="preload" href="fonte/dm-sans-400.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="css/stil.css?v=lang27">
+  <script defer src="js/indhold.js?v=lang27"></script>
+  <script defer src="js/english.js?v=lang27"></script>
+  <script defer src="js/site.js?v=lang27"></script>
+</head>
+<body data-side="billeder">
+  <a class="skip" href="#indhold">Skip to content</a>
+  <header id="top"></header>
+  <main id="indhold">
+    <section class="page-head">
+      <div class="wrap">
+        <h1>Photography</h1>
+        <div class="sidestykke fotomotiv">
+          <span class="fotokort"><img src="billeder/hvalp-i-graes.webp" alt="" width="1024" height="1536"></span>
+          <span class="fotokort"><img src="billeder/spillerportraet.webp" alt="" width="1024" height="1536"></span>
+          <span class="fotokort"><img src="billeder/razorbacks.webp" alt="" width="1023" height="1536"></span>
+        </div>
+        <div class="side-intro">
+          <p class="lead">I got into photography when a sports injury led me to bring a camera to the sidelines. I soon discovered how much I could do with a camera and how much joy a photo could bring someone.</p>
+          <p class="web-drift">That interest has since grown to include video. I love experimenting, learning new techniques and finding creative ways to capture a moment or tell a story through photos and video.</p>
+          <div id="foto-profil">
+            <a class="button outline genvej" href="#udstyr" data-tegning="kamera"><span class="lang-tekst">My gear</span><span class="kort-tekst">Gear</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="dark collection" aria-label="Photography">
+      <div class="wrap">
+        <div class="toolbar">
+          <div class="filters" role="group" aria-label="Filter photos"></div>
+          <span class="result" aria-live="polite"></span>
+        </div>
+        <p class="note" hidden></p>
+        <div class="items gallery" id="oversigt"></div>
+        <details class="ekstra foto-udstyr" id="udstyr">
+          <summary data-tegning="kamera">My camera gear</summary>
+          <p>Here’s some of the gear I use for photography and video.</p>
+          <dl>
+            <div>
+              <dt data-tegning="kamera">Cameras</dt>
+              <dd>Sony A9, Sony A7 IV and Sony ZV-E10</dd>
+            </div>
+            <div>
+              <dt data-tegning="objektiv">Lenses</dt>
+              <dd>Sony FE 35 mm f/1.8<br>Sigma 85 mm f/1.4 DG DN Art<br>Samyang 24–70 mm f/2.8<br>Sony FE 70–200 mm f/2.8 GM OSS II</dd>
+            </div>
+            <div>
+              <dt data-tegning="lys">Lighting</dt>
+              <dd>Godox V1 Pro-S, Godox X3-S and softbox</dd>
+            </div>
+            <div>
+              <dt data-tegning="drone">Drone</dt>
+              <dd>DJI Mini 2</dd>
+            </div>
+          </dl>
+          <p>I edit my photos in Lightroom and Photoshop.</p>
+        </details>
+      </div>
+    </section>
+    <dialog aria-labelledby="modal-heading">
+      <div class="viewer">
+        <div class="viewer-bar">
+          <button type="button" data-action="close" autofocus>Close</button>
+        </div>
+        <div id="visning"></div>
+        <div class="viewer-nav">
+          <button type="button" data-action="prev">Previous</button>
+          <span id="nummer" aria-live="polite"></span>
+          <button type="button" data-action="next">Next</button>
+        </div>
+      </div>
+    </dialog>
+  </main>
+  <footer id="kontakt"></footer>
+  <noscript>Enable JavaScript to see all projects and photos. You can email me at <a href="mailto:laurapoyner@hotmail.com">laurapoyner@hotmail.com</a>.</noscript>
+</body>
+</html>

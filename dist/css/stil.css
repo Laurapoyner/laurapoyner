@@ -46,9 +46,9 @@ p{line-height:1.55;text-wrap:pretty}
 .textlink:hover{color:var(--navy)}
 .actions{display:flex;flex-wrap:wrap;gap:.85rem;align-items:center;margin-top:2.1rem}
 #top{position:relative;z-index:3}
-.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:clamp(5.2rem,7.45vw,7.5rem)}
+.bar{display:grid;grid-template-columns:1fr auto minmax(max-content,1fr);column-gap:1.35rem;align-items:center;height:clamp(5.2rem,7.45vw,7.5rem)}
 .brand{width:3.95rem;display:block;margin-left:-.14rem}
-nav{display:flex;align-items:center;gap:clamp(1.55rem,3vw,3rem)}
+nav{display:flex;white-space:nowrap;align-items:center;gap:clamp(1.55rem,3vw,3rem)}
 nav a{font-size:1.05rem;letter-spacing:-.025em;position:relative;padding:.6rem .03rem}
 .menu-streg{position:absolute;inset:auto 0 .23rem;height:2px;transform:scaleX(0);background:var(--blue);transition:transform .22s}
 nav a[aria-current]{font-weight:700;color:var(--blue)}
@@ -664,10 +664,7 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
   .about .intro{padding-block:1.8rem 3.5rem}
   .items{column-gap:1.6rem}
 }
-@media(min-width:861px) and (max-width:1110px){
-  .bar{grid-template-columns:auto 1fr auto;column-gap:1rem}
-  nav{justify-content:center;gap:2vw}
-}
+
 @media(max-width:940px){
   nav a{font-size:1rem}
   .brand{width:3.2rem}
@@ -687,7 +684,7 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
   .filters button{padding-inline:1rem}
   .gallery{gap:1rem}
 }
-@media(max-width:860px){
+@media(max-width:1023px){
   .bar{display:flex;justify-content:space-between;gap:1rem;height:4.7rem}
   .contact{margin-left:auto;font-size:.95rem;min-height:2.55rem;padding:.65rem 1.1rem}
   .menu-toggle{display:grid;place-items:center;min-height:2.75rem;width:2.75rem;margin-right:-.45rem;color:var(--blue)}
@@ -884,4 +881,41 @@ body[data-side="om"]{--overlap:clamp(5.5rem,8vw,8rem)}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
+}
+
+/* Sprogvalg ved siden af kontaktknappen på alle skærmstørrelser. */
+.top-actions{display:flex;align-items:center;justify-self:end;gap:clamp(.65rem,1.25vw,1.3rem)}
+.language{display:flex;align-items:center;border-radius:2rem;background:#dce3f0;color:var(--navy);padding:3px}
+.language a{display:grid;place-items:center;position:relative;min-width:2.5rem;height:2rem;font-size:.84rem;font-weight:700;letter-spacing:.015em;border-radius:2rem}
+.language a::after{content:"";position:absolute;inset:-6px 0}
+.language a[aria-current]{background:var(--blue);color:var(--cream)}
+.language a:not([aria-current]):hover{background:#ffffff80}
+.language a:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+html:lang(en) .signature{width:80%;bottom:4%}
+html:lang(en) .page-head h1{text-wrap:balance}
+
+@media(min-width:1024px) and (max-width:1250px){
+  .bar{grid-template-columns:auto 1fr auto;column-gap:1rem}
+  nav{gap:clamp(1rem, 8vw - 4.1rem, 2rem);justify-content:center}
+  nav a{font-size:clamp(.925rem,1.4vw,1.025rem)}
+  .contact{padding-inline:1rem}
+}
+@media(max-width:1023px){
+  .top-actions{margin-left:auto}
+  .bar{gap:.65rem}
+}
+@media(max-width:820px){
+  html:lang(en) body[data-side="billeder"] .page-head h1{font-size:clamp(1.65rem,8.6vw,4.35rem)}
+  html:lang(en) body[data-side="some-cases"] .page-head h1{font-size:clamp(1.55rem,8.2vw,4.35rem)}
+  html:lang(en) .om-top h1{font-size:clamp(2rem,10.7vw,4.6rem)}
+}
+@media(max-width:415px){
+  .bar{gap:.38rem}
+  .top-actions{gap:.55rem}
+  .contact{padding-inline:.88rem}
+  .language a{min-width:2.27rem;font-size:.8rem}
+}
+@media(max-width:365px){
+  .contact{gap:.35rem;padding-inline:.63rem;font-size:.88rem}
+  .brand{width:2.6rem}
 }

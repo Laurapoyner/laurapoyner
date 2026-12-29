@@ -3,14 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // Kun en direkte ankomst til roden bruger det gemte valg. Delte links beholder deres sprog.
+    try {
+      if (location.pathname === '/' && localStorage.getItem('lp-language') === 'en') {
+        location.replace('en.html' + location.search + location.hash);
+      }
+    } catch {}
+  </script>
   <title>Laura Poyner – Webudvikling, SoMe & fotografi</title>
   <meta name="description" content="Jeg er Laura Poyner, datamatiker og webudvikler fra Hvide Sande. Se mine hjemmesider, systemer, SoMe-cases, grafik og billeder.">
   <meta name="theme-color" content="#ededed">
+  <link rel="alternate" hreflang="da" href="index.html">
+  <link rel="alternate" hreflang="en" href="en.html">
   <link rel="icon" href="ikoner/lp.svg" type="image/svg+xml">
   <link rel="preload" href="fonte/dm-sans-400.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="css/stil.css?v=kode14">
-  <script defer src="js/indhold.js"></script>
-  <script defer src="js/site.js?v=boelge12"></script>
+  <link rel="stylesheet" href="css/stil.css?v=lang27">
+  <script defer src="js/indhold.js?v=lang27"></script>
+  <script defer src="js/site.js?v=lang27"></script>
 </head>
 <body data-side="forside">
   <a class="skip" href="#indhold">Gå til indhold</a>
