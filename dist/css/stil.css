@@ -109,6 +109,20 @@ nav a:not([aria-current]):hover .menu-streg{transform:scaleX(1);opacity:.3}
 .skills,.life,.resume{padding-block:clamp(4rem,7vw,7rem)}
 .skills-grid,.contact-grid,.resume-grid{display:grid;grid-template-columns:1fr 1fr;gap:10%}
 .skills p,.life p,.about p:not(.lead){margin-block:1.2rem;font-size:1.125rem;max-width:46ch}
+.skills .baggrund{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;container-type:inline-size}
+.mini-pc{position:relative;container-type:inline-size;flex:1 0 7rem;max-width:17rem;aspect-ratio:1.58}
+.mini-pc .baerbar{position:absolute}
+.mini-pc img{border-radius:.7cqw}
+@container (max-width:25rem){
+  .baggrund .button.videre{font-size:.92rem;padding-inline:.85rem}
+  .baggrund .videre::after{display:none}
+}
+@container (max-width:20.5rem){
+  .mini-pc{flex-basis:100%;max-width:14rem;margin-inline:auto}
+}
+@media(min-width:781px){
+  .skills .accordions summary{padding-block:2rem}
+}
 .accordions details{border-top:1px solid var(--rule)}
 .accordions details:last-child{border-bottom:1px solid var(--rule)}
 summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.2rem 0;font-size:clamp(1.15rem,1.5vw,1.5rem);list-style:none;font-weight:bold;letter-spacing:-.035em}
