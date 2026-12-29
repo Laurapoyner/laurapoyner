@@ -197,56 +197,78 @@ function videoforside(item, titel = item.titel, tid = item.tid) {
 const webfilm = new Set(['huset', 'west-coast-combat', 'copenhagen-bowl']);
 const mindreBevaegelse = matchMedia('(prefers-reduced-motion: reduce)');
 
-// De tre første fotos står i HTML. Skift ét ad gangen i samme rækkefølge som i galleriet.
+// Tre pladser i samme bevægelse. Det bageste foto skiftes først, når det har været i midten.
 function fotokarrusel(felt) {
   const kort = [...felt.querySelectorAll('.fotokort')];
-  const start = kort.map(k => k.querySelector('img').getAttribute('src'));
-  const alle = [...new Set(fotos.map(foto => foto.fil))];
-  const serie = [...alle.filter(fil => !start.includes(fil)), ...start.filter(fil => alle.includes(fil))];
-  let plads = 0, indeks = 0, timer, aktiv = false, henter = false;
+  const [venstre, midten, hoejre] = kort.map(k => k.querySelector('img').getAttribute('src'));
+  const serie = [...new Set([midten, hoejre, venstre, ...fotos.map(f => f.fil)])];
+  let indeks = 2, aktiv = false, timer, henter = false, animationer = [];
+  const rytme = {duration: 1850, easing: 'cubic-bezier(.42,0,.32,1)', fill: 'both'};
+
   function planlaeg() {
     clearTimeout(timer);
-    if (aktiv && !henter && !felt.querySelector(".vender") && serie.length > kort.length) timer = setTimeout(skift, 5000);
+    if (aktiv && !henter && !animationer.length) timer = setTimeout(skift, 4200);
   }
+
   async function skift() {
-    // Hent kun næste foto, og behold det nuværende, hvis det ikke kan hentes.
-    const vist = kort.map(k => k.firstElementChild.getAttribute('src'));
-    while (vist.includes(serie[indeks])) indeks = (indeks + 1) % serie.length;
-    henter = true;
-    const nyt = new Image();
-    nyt.alt = '';
-    nyt.src = serie[indeks];
-    try {
-      await nyt.decode();
-    } catch {
-      henter = false;
-      indeks = (indeks + 1) % serie.length;
-      planlaeg();
-      return;
-    }
-    henter = false;
-    if (!aktiv) return;
-    const ramme = kort[plads];
-    const forrige = ramme.firstElementChild;
-    ramme.append(nyt);
-    ramme.classList.add('vender');
-    nyt.addEventListener('animationend', () => {
-      forrige.remove();
-      ramme.classList.remove('vender');
-      planlaeg();
-    }, {once:true});
+    const [bag, ud, ind] = kort;
+    const fil = serie[indeks];
     indeks = (indeks + 1) % serie.length;
-    plads = (plads + 1) % kort.length;
+    let nyt;
+    if (bag.firstElementChild.getAttribute('src') !== fil) {
+      // Spring en manglende fil over uden at vise en tom plads.
+      if (kort.some(k => k.firstElementChild.getAttribute('src') === fil)) return planlaeg();
+      henter = true;
+      nyt = new Image();
+      nyt.alt = '';
+      nyt.src = fil;
+      try {
+        await nyt.decode();
+      } catch {
+        henter = false;
+        return planlaeg();
+      }
+      henter = false;
+      if (!aktiv) {
+        indeks = serie.indexOf(fil);
+        return;
+      }
+    }
+
+    // De to forreste passerer hinanden uden overlap, mens det tredje glider bagom.
+    const bane = (x, skala, lag) => ({
+      transform: 'translateX(' + x + '%) scale(' + skala + ')', zIndex: lag
+    });
+    const foran = (retning) => [
+      bane(0,1,4), bane(25*retning,.97,4),
+      {...bane(45*retning,.90,4),offset:.5},
+      {...bane(45*retning,.90,2),offset:.5},
+      bane(59*retning,.8,2), bane(64*retning,.72,2)
+    ];
+    animationer = [
+      ud.animate(foran(-1), rytme),
+      ind.animate(foran(1).reverse(), rytme),
+      bag.animate([bane(-64,.72,1), bane(-36,.62,1), bane(0,.57,1), bane(36,.62,1), bane(64,.72,1)], rytme)
+    ];
+    if (nyt) {
+      bag.append(nyt);
+      animationer.push(nyt.animate([{opacity:0},{opacity:0,offset:.21},{opacity:1,offset:.4},{opacity:1}],rytme));
+    }
+    await Promise.all(animationer.map(a => a.finished));
+    if (nyt) bag.replaceChildren(nyt);
+    ind.after(bag);
+    kort.push(kort.shift());
+    animationer.forEach(a => a.cancel());
+    animationer = [];
+    planlaeg();
   }
+
   return koerer => {
     aktiv = koerer;
-    if (!aktiv) {
-      for (const ramme of kort) {
-        if (ramme.classList.contains('vender')) {
-          ramme.firstElementChild.remove();
-          ramme.classList.remove('vender');
-        }
-      }
+    for (const a of animationer) {
+      if (mindreBevaegelse.matches) a.finish();
+      else if (aktiv) a.play();
+      else a.pause();
     }
     planlaeg();
   };

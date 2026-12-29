@@ -257,14 +257,16 @@ dialog.forside-film{width:min(90vw,42dvh);text-align:center;overflow:auto;paddin
   box-shadow:inset 0 -.9cqw .6cqw #32394859,0 1.8cqw 2.1cqw -.55cqw #14284c45
 }
 .baerbar .bund::before{content:"";display:block;width:15%;height:44%;margin:auto;border-radius:0 0 1cqw 1cqw;background:linear-gradient(#89929d,#bec4cc)}
-.fotomotiv{aspect-ratio:1.6;max-width:28rem;margin-top:0}
-.fotomotiv .fotokort{
-  top:20%;width:28%;aspect-ratio:2/3;border-radius:2cqw;
-  border:.7cqw solid white;box-shadow:0 1.5cqw 3cqw -.8cqw #14284c30
+.fotomotiv{aspect-ratio:1.26;margin-top:0;align-self:center;isolation:isolate}
+.fotokort{
+  width:49%;left:25.5%;top:3.7%;aspect-ratio:2/3;overflow:hidden;
+  border:.75cqw solid white;border-radius:2.4cqw;background:var(--paper);
+  box-shadow:0 2cqw 4cqw -.9cqw #14284c45,0 .4cqw 1cqw #14284c12
 }
-.fotomotiv .fotokort:first-child{left:1%;rotate:-5deg}
-.fotomotiv .fotokort:nth-child(2){left:33%;width:34%;top:6%}
-.fotomotiv .fotokort:nth-child(3){right:1%;rotate:5deg}
+.fotokort:first-child{transform:translateX(-64%) scale(.72);z-index:2}
+.fotokort:nth-child(2){z-index:4}
+.fotokort:nth-child(3){transform:translateX(64%) scale(.72);z-index:2}
+.fotomotiv .motivknap{z-index:5}
 .sidestykke .motivknap{
   inset:0;margin:auto;pointer-events:auto;display:grid;place-items:center;
   width:88%;height:80%;border-radius:1rem;color:var(--navy)
@@ -275,18 +277,8 @@ dialog.forside-film{width:min(90vw,42dvh);text-align:center;overflow:auto;paddin
 }
 .motivknap:focus-visible svg,.motivknap.stoppet svg{opacity:1}
 @media(hover:hover){.motivknap:hover svg{opacity:1}}
-.fotokort{overflow:hidden;background:var(--paper)}
 .fotokort img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .fotokort img[src$="/smil.webp"]{object-position:center top}
-@media(prefers-reduced-motion:no-preference){
-  .fotokort.vender{animation:vend-foto 1.15s ease-in-out}
-  .fotokort.vender img+img{animation:nyt-foto 1.15s ease-in-out}
-}
-@keyframes vend-foto{
-  0%,100%{transform:perspective(45cqw) rotateY(0) rotateZ(0)}
-  50%{transform:perspective(45cqw) rotateY(-27deg) rotateZ(2.5deg) scale(.97)}
-}
-@keyframes nyt-foto{0%,27%{opacity:0}73%,100%{opacity:1}}
 .kampagne>img{width:39%;top:19%;box-shadow:0 2cqw 5cqw #15244130;border-radius:2cqw}
 .opslag-venstre{left:4%;rotate:-11deg}
 .opslag-hoejre{right:4%;rotate:11deg}
@@ -796,9 +788,7 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
   .case-dialog .viewer{padding-bottom:.3rem}
 }
 @media(min-width:821px){
-  .fotomotiv{align-self:center;width:109%;max-width:35rem;aspect-ratio:1.55}
-  .fotomotiv .fotokort{top:14%;aspect-ratio:3/5}
-  .fotomotiv .fotokort:nth-child(2){top:4%;width:35%;left:32.5%}
+  .fotomotiv{width:105%;max-width:32.5rem}
 }
 @media(max-width:370px){
   body[data-side="billeder"] .filters,body[data-side="projekter"] .filters{display:grid;width:100%;grid-template-columns:1fr 1fr}
