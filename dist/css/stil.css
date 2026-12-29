@@ -47,7 +47,8 @@ p{line-height:1.55;text-wrap:pretty}
 .actions{display:flex;flex-wrap:wrap;gap:.85rem;align-items:center;margin-top:2.1rem}
 #top{position:relative;z-index:3}
 .bar{display:grid;grid-template-columns:1fr auto minmax(max-content,1fr);column-gap:1.35rem;align-items:center;height:clamp(5.2rem,7.45vw,7.5rem)}
-.brand{width:3.95rem;display:block;margin-left:-.14rem}
+.brand{width:4.4rem;display:block;margin-left:-.14rem;flex:none}
+.brand img{width:100%;height:auto}
 nav{display:flex;white-space:nowrap;align-items:center;gap:clamp(1.55rem,3vw,3rem)}
 nav a{font-size:1.05rem;letter-spacing:-.025em;position:relative;padding:.6rem .03rem}
 .menu-streg{position:absolute;inset:auto 0 .23rem;height:2px;transform:scaleX(0);background:var(--blue);transition:transform .22s}
@@ -687,7 +688,7 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
 
 @media(max-width:940px){
   nav a{font-size:1rem}
-  .brand{width:3.2rem}
+  .brand{width:3.55rem}
   .bar{height:5.1rem}
   .contact{padding:.68rem 1rem}
   .cutout{height:119%;top:auto;bottom:-24%;left:58%}
@@ -940,5 +941,5 @@ html:lang(en) .page-head h1{text-wrap:balance}
 }
 @media(max-width:365px){
   .contact{gap:.35rem;padding-inline:.63rem;font-size:.88rem}
-  .brand{width:2.6rem}
+  .brand{width:2.95rem}
 }

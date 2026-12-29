@@ -104,7 +104,7 @@ function profil(type, stil = 'footer-link') {
 }
 
 $('#top').innerHTML = `<div class="wrap bar">
-  <a class="brand" href="${menu[0][2]}" aria-label="Laura Poyner – ${menu[0][1]}"><img width="94" height="64" src="ikoner/lp.svg" alt="LP"></a>
+  <a class="brand" href="${menu[0][2]}" aria-label="Laura Poyner – ${menu[0][1]}"><img width="256" height="256" src="billeder/laura-logo.png" alt="Laura Poyner – LP"></a>
   <nav aria-label="${t('Hovedmenu', 'Main navigation')}" id="menu">${menu.map(([key,label,link]) =>
     `<a href="${link}" ${key===side?'aria-current="page"':''}>${tekst(label)}<span class="menu-streg" aria-hidden="true"></span></a>`).join('')}</nav>
   <div class="top-actions">
