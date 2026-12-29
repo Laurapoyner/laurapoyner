@@ -64,8 +64,8 @@
   css.textContent=`
     #hv-settings{display:block;color:inherit;background:none;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit;font-size:13px;padding:8px 0}
     #hv-choice,#hv-choice *{box-sizing:border-box;letter-spacing:normal;text-transform:none;text-align:left}
-    #hv-choice{--ink:${accent};position:fixed;inset:auto max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) auto;z-index:2147483600;width:min(276px,calc(100vw - 24px));max-height:80dvh;overflow:auto;background:rgba(251,253,255,.94);border:1px solid #ffffffcf;box-shadow:0 6px 25px #0a162628,0 1px 3px #0a16261a;color:var(--ink);border-radius:18px;padding:12px 14px;margin:0;font:400 14px/1.35 "DM Sans",Arial,sans-serif}
-    @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#hv-choice{background:rgba(249,252,255,.8);-webkit-backdrop-filter:blur(19px) saturate(140%);backdrop-filter:blur(19px) saturate(140%)}}
+    #hv-choice{--ink:${accent};position:fixed;inset:auto max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) auto;z-index:2147483600;width:min(276px,calc(100vw - 24px));max-height:80dvh;overflow:auto;background:rgba(251,253,255,.94);border:1px solid rgba(255,255,255,.66);box-shadow:0 8px 26px #0a16262b,inset 0 1px 1px #ffffff95;color:var(--ink);border-radius:18px;padding:12px 14px;margin:0;font:400 14px/1.35 "DM Sans",Arial,sans-serif}
+    @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#hv-choice{background:rgba(248,252,255,.60);-webkit-backdrop-filter:blur(28px) saturate(160%);backdrop-filter:blur(28px) saturate(160%)}}
     #hv-choice[hidden],#hv-choice [hidden]{display:none!important}
     #hv-choice p{font:inherit;margin:0 0 4px;color:inherit}
 
@@ -77,6 +77,12 @@
     #hv-choice div button:hover{filter:brightness(1.25)}
     #hv-choice :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
     @media(prefers-reduced-transparency:reduce){#hv-choice{background:white}}
+    #hv-choice #hv-title{font:700 14px/1.3 "DM Sans",Arial,sans-serif;letter-spacing:normal;text-transform:none;text-align:left;margin:0 0 3px;color:inherit}
+    #hv-choice .cookie-meta{font:400 12px/1.35 "DM Sans",Arial,sans-serif;letter-spacing:normal;text-transform:none;text-align:left;margin:0 0 4px;color:inherit}
+    #hv-choice a{font-size:12px;color:inherit;text-decoration:underline;text-underline-offset:2px}
+    #hv-choice div{gap:8px;margin:9px 0 0}
+    #hv-choice div button{min-height:36px;font:700 13px/1.2 "DM Sans",Arial,sans-serif;padding:9px 4px;text-align:center;border-radius:26px;cursor:pointer}
+    @media(prefers-reduced-transparency:reduce){#hv-choice{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}}
   `;
   document.head.append(css);
   const box=document.createElement('aside');
@@ -89,8 +95,9 @@
     privacy.style.cssText='display:inline-block;font-size:13px;text-decoration:underline;text-underline-offset:3px;margin:6px 16px 0 0';
     settings.before(privacy);
   }
-  const notice=t('Må jeg måle besøg med cookies fra Google Analytics?','','May I measure visits with Google Analytics cookies?');
-  box.innerHTML=`<p id="hv-title">${notice} <a href="${href}">${t('Læs mere','Mehr erfahren','Learn more')}</a></p><div><button type="button">${t('Afvis','Ablehnen','Decline')}</button><button type="button">${t('Acceptér','Akzeptieren','Accept')}</button></div>`;
+  const notice=t('Må vi bruge cookies?','Dürfen wir Cookies verwenden?','May we use cookies?');
+  const purpose=t('Besøgsstatistik (Google Analytics) · klik og browserinfo. Du kan fortryde.','Besuchsstatistik (Google Analytics) · Klicks und Browserdaten. Du kannst widerrufen.','Visit statistics (Google Analytics) · clicks and browser info. You can withdraw consent.');
+  box.innerHTML=`<p id="hv-title"><strong>${notice}</strong></p><p class="cookie-meta">${purpose}</p><a href="${href}">${label}</a><div><button type="button">${t('Afvis','Ablehnen','Decline')}</button><button type="button">${t('Acceptér','Akzeptieren','Accept')}</button></div>`;
   document.body.append(box);
   const buttons=box.querySelectorAll('div button');
   settings.onclick=()=>{box.hidden=false;buttons[0].focus();};
