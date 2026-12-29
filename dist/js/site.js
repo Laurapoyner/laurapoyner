@@ -6,17 +6,17 @@ const english = document.documentElement.lang === 'en';
 const t = (da, en) => english ? en : da;
 const all = t('Alle', 'All');
 const menu = english ? [
-  ['forside', 'Home', 'en.html'],
-  ['projekter', 'Websites & web apps', 'websites.html'],
-  ['some-cases', 'Social media & graphics', 'social-media.html'],
-  ['billeder', 'Photography', 'photography.html'],
-  ['om', 'About me', 'about.html']
+  ['forside', 'Home', 'en'],
+  ['projekter', 'Websites & web apps', 'websites'],
+  ['some-cases', 'Social media & graphics', 'social-media'],
+  ['billeder', 'Photography', 'photography'],
+  ['om', 'About me', 'about']
 ] : [
-  ['forside', 'Forside', 'index.html'],
-  ['projekter', 'Hjemmesider & webapps', 'projekter.html'],
-  ['some-cases', 'SoMe & grafik', 'some-cases.html'],
-  ['billeder', 'Billeder', 'billeder.html'],
-  ['om', 'Om mig', 'om-mig.html']
+  ['forside', 'Forside', '/'],
+  ['projekter', 'Hjemmesider & webapps', 'projekter'],
+  ['some-cases', 'SoMe & grafik', 'some-cases'],
+  ['billeder', 'Billeder', 'billeder'],
+  ['om', 'Om mig', 'om-mig']
 ];
 
 // Begge lag ligger bag overskriften.
@@ -175,7 +175,7 @@ if ($('#cv-profil')) $('#cv-profil').innerHTML = profil('linkedin','textlink');
 const aktiv = $('#menu a[aria-current]');
 if (aktiv && document.referrer && matchMedia('(min-width:1024px) and (prefers-reduced-motion:no-preference)').matches) {
   const fra = new URL(document.referrer);
-  const sti = fra.pathname.endsWith('/') ? fra.pathname+'index.html' : fra.pathname;
+  const sti = fra.pathname.replace(/(?:index)?\.html$/, '');
   const forrige = [...document.querySelectorAll('#menu a')].find(a => a.origin === fra.origin && a.pathname === sti);
   const streg = aktiv.querySelector('.menu-streg');
   if (forrige && forrige !== aktiv && streg.animate) {
@@ -762,7 +762,7 @@ if ($('#udvalg')) {
       <div class="media">${motiv(item)}${item.film || webfilm.has(item.id) ? glasKnap(t('Afspil ', 'Play ') + item.titel) : ''}</div>
       <h3>${ikon(icon)}${tekst(titel)}</h3>
       <p>${beskrivelse}</p>
-      <a class="read" href="${url}.html">${handling}${ikon('frem')}</a>
+      <a class="read" href="${url}">${handling}${ikon('frem')}</a>
     </article>`).join('');
   bindWebfilm($('#udvalg'));
   const foto = $('#udvalg .photo');
@@ -774,7 +774,7 @@ if ($('#udvalg')) {
     dialog.setAttribute('aria-label', reel.titel);
     dialog.innerHTML = `<button type="button" autofocus>${t('Luk','Close')} ${ikon('luk')}</button>
       ${filmvisning(reel.film[0])}
-      <a class="button videre" href="${t('some-cases.html#talentcamp', 'social-media.html#talentcamp')}">${t('Læs om videoen', 'About this video')}</a>`;
+      <a class="button videre" href="${t('some-cases#talentcamp', 'social-media#talentcamp')}">${t('Læs om videoen', 'About this video')}</a>`;
     document.body.append(dialog);
     const film = dialog.querySelector('video');
     $('#udvalg .film button').onclick = () => {
@@ -802,7 +802,7 @@ if (side === 'billeder') {
         <h2 id="film-titel">Rookie Day</h2>
         <p>${t('Hvordan spiller man flag football? Til Rookie Day lod jeg spillerne forklare det. Jeg klippede deres svar sammen med nærbilleder fra banen og droneoptagelser, så man kan følge både bolden og spillernes løb.', 'How do you play flag football? For Rookie Day, I let the players explain. I paired their answers with close-ups from the field and drone footage so you can follow the ball and see the routes the players run.')}</p>
         <p>${t('Jeg filmede, klippede og udgav alle fire videoer i serien.', 'I filmed, edited and published all four videos in the series.')}</p>
-        <a class="button videre" href="${t('some-cases.html#videoer', 'social-media.html#videoer')}">${t('Se flere videoer under SoMe &amp; grafik', 'See more videos in Social media &amp; graphics')}</a>
+        <a class="button videre" href="${t('some-cases#videoer', 'social-media#videoer')}">${t('Se flere videoer under SoMe &amp; grafik', 'See more videos in Social media &amp; graphics')}</a>
       </div>
     </section>`);
     const film = $('.foto-film video');
@@ -810,7 +810,7 @@ if (side === 'billeder') {
   }
 }
 
-// Delbare links som projekter.html#lageranalyse åbner den rigtige case.
+// Delbare links som projekter#lageranalyse åbner den rigtige case.
 if ($('#oversigt')) startOversigt();
 
 function startOversigt() {

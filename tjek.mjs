@@ -9,6 +9,7 @@ const laes = sti => readFileSync(resolve(rod, sti), 'utf8');
 const filer = new Set();
 
 function tjekFil(sti, fra = rod) {
+  if (fra === rod && /^\/?[a-z-]*$/.test(sti)) sti = (sti.replace(/^\//, '') || 'index') + '.html';
   const fil = resolve(fra, sti);
   assert(fil.startsWith(rod + sep), 'Fil uden for dist: ' + sti);
   const info = statSync(fil, {throwIfNoEntry:false});
@@ -75,7 +76,7 @@ for (const [type, liste] of Object.entries(data)) {
       if (i.relateret) {
         const [sti, id] = i.relateret.split('#');
         tjekFil(sti);
-        const maal = { 'projekter.html': data.projekter, 'some-cases.html': data.cases, 'billeder.html': data.fotos };
+        const maal = { 'projekter': data.projekter, 'some-cases': data.cases, 'billeder': data.fotos };
         assert(maal[sti]?.some(j=>j.id===id), 'Ugyldigt link i ' + i.id + ' til ' + i.relateret);
       }
       if (i.link) assert.equal(new URL(i.link).protocol, 'https:', 'Brug HTTPS i ' + i.id);

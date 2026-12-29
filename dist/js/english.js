@@ -229,7 +229,7 @@
       if (serie) item.serie.forEach((image,i) => {
         if (serie[i]) image[1] = serie[i];
       });
-      if (item.relateret) item.relateret = item.relateret.replace('projekter.html','websites.html').replace('some-cases.html','social-media.html');
+      if (item.relateret) item.relateret = item.relateret.replace('projekter','websites').replace('some-cases','social-media');
     }
   }
   translate(projekter, projects);

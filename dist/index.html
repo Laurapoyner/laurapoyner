@@ -8,21 +8,21 @@
     // Kun en direkte ankomst til roden bruger det gemte valg. Delte links beholder deres sprog.
     try {
       if (location.pathname === '/' && localStorage.getItem('lp-language') === 'en') {
-        location.replace('en.html' + location.search + location.hash);
+        location.replace('en' + location.search + location.hash);
       }
     } catch {}
   </script>
   <title>Laura Poyner – Webudvikling, SoMe & fotografi</title>
   <meta name="description" content="Jeg er Laura Poyner, datamatiker og webudvikler fra Hvide Sande. Se mine hjemmesider, systemer, SoMe-cases, grafik og billeder.">
   <meta name="theme-color" content="#ededed">
-  <link rel="alternate" hreflang="da" href="index.html">
-  <link rel="alternate" hreflang="en" href="en.html">
+  <link rel="alternate" hreflang="da" href="/">
+  <link rel="alternate" hreflang="en" href="en">
   <link rel="icon" href="ikoner/lp.svg" type="image/svg+xml">
   <link rel="preload" href="fonte/dm-sans-400.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="css/stil.css?v=logo35">
-  <script defer src="js/indhold.js?v=mobil29"></script>
-  <script defer src="js/site.js?v=logo35"></script>
-  <script defer src="js/statistik.js?v=glass6"></script>
+  <script defer src="js/indhold.js?v=clean1"></script>
+  <script defer src="js/site.js?v=clean1"></script>
+  <script defer src="js/statistik.js?v=clean1"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -39,6 +39,12 @@
     ]
   }
   </script>
+<link rel="canonical" href="https://laurapoyner.dk/">
+<script>
+  if (location.protocol.startsWith('http') && location.pathname === '/index.html') {
+    history.replaceState(history.state, '', '/' + location.search + location.hash);
+  }
+</script>
 </head>
 <body data-side="forside">
   <a class="skip" href="#indhold">Gå til indhold</a>
@@ -52,7 +58,7 @@
           <p class="lead">Jeg er datamatiker og webudvikler fra Hvide Sande. Jeg bygger hjemmesider og webapps, laver grafik og indhold til sociale medier og tager billeder.</p>
           <div class="actions">
             <a class="button" href="#arbejde">Se mit arbejde</a>
-            <a class="button outline" href="om-mig.html">Mere om mig</a>
+            <a class="button outline" href="om-mig">Mere om mig</a>
           </div>
         </div>
         <div class="art">
@@ -87,7 +93,7 @@ if (company.needs(candidate.skills)) {
           <p>Med min baggrund i programmering, webudvikling, e&#8209;commerce og digital markedsføring ser jeg en løsning fra flere sider. Som tidligere medejer af en tøjbutik med webshop ved jeg, hvad der skal fungere i praksis for både virksomheden og dens kunder.</p>
           <p>Jeg kan godt lide at kombinere det tekniske med det kreative, lige fra kode og data til design og visuelt indhold.</p>
           <div class="baggrund">
-            <a class="button videre" href="om-mig.html">Læs om min baggrund</a>
+            <a class="button videre" href="om-mig">Læs om min baggrund</a>
             <div class="mini-pc">
               <div class="baerbar">
                 <img src="billeder/portfolio-forside.jpg" alt="" width="1280" height="720" loading="lazy">

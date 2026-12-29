@@ -84,7 +84,7 @@
     #hv-choice div button{min-height:36px;font:700 13px/1.2 "DM Sans",Arial,sans-serif;padding:9px 4px;text-align:center;border-radius:26px;cursor:pointer}
     @media(prefers-reduced-transparency:reduce){#hv-choice{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}}
   `;
-  if(lang==='da') css.textContent+=`
+  if(lang==='da' || lang==='en') css.textContent+=`
     #hv-choice{padding:11px 14px;line-height:1.3}
     #hv-choice #hv-title{font:400 14px/1.3 "DM Sans",Arial,sans-serif;margin:0}
     #hv-choice .cookie-meta{margin:2px 0 5px}
@@ -96,15 +96,15 @@
   box.id='hv-choice';
   box.setAttribute('aria-labelledby','hv-title');
   const label=t('Privatlivspolitik','Datenschutz','Privacy policy');
-  const href=personal?t('/privatlivspolitik.html','','/privacy.html'):t('/privatlivspolitik/','/de/datenschutz/','/en/privacy/')+'#analytics';
+  const href=personal?t('/privatlivspolitik','','/privacy'):t('/privatlivspolitik/','/de/datenschutz/','/en/privacy/')+'#analytics';
   if(personal && !document.body.hasAttribute('data-privacy')){
     const privacy=document.createElement('a');privacy.href=href;privacy.textContent=label;
     privacy.style.cssText='display:inline-block;font-size:13px;text-decoration:underline;text-underline-offset:3px;margin:6px 16px 0 0';
     settings.before(privacy);
   }
-  const notice=t('Må jeg bruge cookies til statistik?','Darf ich Cookies verwenden?','May I use cookies?');
-  const purpose=t('Jeg byder på hjemmebag næste gang 🍪','Besuchsstatistik (Google Analytics) · Klicks und Browserdaten. Du kannst widerrufen.','Visit statistics (Google Analytics) · clicks and browser info. You can withdraw consent.');
-  box.innerHTML=`<p id="hv-title">${notice}</p><p class="cookie-meta">${purpose}</p>${lang==='da'?'<span class="cookie-note">Google Analytics · <a href="'+href+'">Læs mere</a></span>':'<a href="'+href+'">'+label+'</a>'}<div><button type="button">${t('Afvis','Ablehnen','Decline')}</button><button type="button">${t('Acceptér','Akzeptieren','Accept')}</button></div>`;
+  const notice=t('Må jeg bruge cookies til statistik?','Darf ich Cookies verwenden?','May I use cookies for analytics?');
+  const purpose=t('Jeg byder på hjemmebag næste gang 🍪','Besuchsstatistik (Google Analytics) · Klicks und Browserdaten. Du kannst widerrufen.','I’ll bake the next batch 🍪');
+  box.innerHTML=`<p id="hv-title">${notice}</p><p class="cookie-meta">${purpose}</p>${lang!=='de'?'<span class="cookie-note">Google Analytics · <a href="'+href+'">'+t('Læs mere','','Learn more')+'</a></span>':'<a href="'+href+'">'+label+'</a>'}<div><button type="button">${t('Afvis','Ablehnen','Decline')}</button><button type="button">${t('Acceptér','Akzeptieren','Accept')}</button></div>`;
   document.body.append(box);
   const buttons=box.querySelectorAll('div button');
   settings.onclick=()=>{box.hidden=false;buttons[0].focus();};

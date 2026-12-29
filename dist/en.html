@@ -6,15 +6,15 @@
   <title>Laura Poyner – Web development, social media &amp; photography</title>
   <meta name="description" content="I’m Laura Poyner, a web developer based in Hvide Sande, Denmark. Explore my websites, web apps, social media projects, graphic design and photography.">
   <meta name="theme-color" content="#ededed">
-  <link rel="alternate" hreflang="da" href="index.html">
-  <link rel="alternate" hreflang="en" href="en.html">
+  <link rel="alternate" hreflang="da" href="/">
+  <link rel="alternate" hreflang="en" href="en">
   <link rel="icon" href="ikoner/lp.svg" type="image/svg+xml">
   <link rel="preload" href="fonte/dm-sans-400.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="css/stil.css?v=logo35">
-  <script defer src="js/indhold.js?v=mobil29"></script>
-  <script defer src="js/english.js?v=mobil29"></script>
-  <script defer src="js/site.js?v=logo35"></script>
-  <script defer src="js/statistik.js?v=glass6"></script>
+  <script defer src="js/indhold.js?v=clean1"></script>
+  <script defer src="js/english.js?v=clean1"></script>
+  <script defer src="js/site.js?v=clean1"></script>
+  <script defer src="js/statistik.js?v=clean1"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -31,6 +31,12 @@
     ]
   }
   </script>
+<link rel="canonical" href="https://laurapoyner.dk/en">
+<script>
+  if (location.protocol.startsWith('http') && location.pathname === '/en.html') {
+    history.replaceState(history.state, '', '/en' + location.search + location.hash);
+  }
+</script>
 </head>
 <body data-side="forside">
   <a class="skip" href="#indhold">Skip to content</a>
@@ -44,7 +50,7 @@
           <p class="lead">I’m a web developer with a degree in computer science, based in Hvide Sande, Denmark. I build websites and web apps, design graphics, create social media content and take photos.</p>
           <div class="actions">
             <a class="button" href="#arbejde">See my work</a>
-            <a class="button outline" href="about.html">About me</a>
+            <a class="button outline" href="about">About me</a>
           </div>
         </div>
         <div class="art">
@@ -79,7 +85,7 @@ if (company.needs(candidate.skills)) {
           <p>My background in programming, web development, e&#8209;commerce and digital marketing helps me see a project from different angles. As a former co-owner of a clothing store with an online shop, I know what needs to work day to day for both the business and its customers.</p>
           <p>I like bringing the technical and creative sides of my work together, from code and data to design and visual storytelling.</p>
           <div class="baggrund">
-            <a class="button videre" href="about.html">More about my background</a>
+            <a class="button videre" href="about">More about my background</a>
             <div class="mini-pc">
               <div class="baerbar">
                 <img src="billeder/portfolio-forside.jpg" alt="" width="1280" height="720" loading="lazy">

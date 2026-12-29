@@ -70,7 +70,7 @@ const projekter = [
     opgave: 'Da HUSET skiftede kassesystem, blev det svært at sammenligne nye salgstal med tidligere sæsoner. Før næste indkøb skulle vi kunne se, hvad der solgte godt, og hvor vi havde købt for meget hjem.',
     loesning: 'Systemet henter automatisk salgs- og lagerdata via kassesystemets API og samler dem med historiske data fra det tidligere system. Indkøberen kan gå fra et mærke til en enkelt model og se, om den sorte trøje skal genbestilles i alle størrelser eller kun i medium.',
     rolle: 'Jeg byggede integrationen og udviklede begge visninger. I lageranalysen sørgede jeg for, at også varer uden salg kommer med. De er nemme at overse, hvis man kun tager udgangspunkt i det, der er gået gennem kassen.',
-    relateret: 'projekter.html#opfyldning',
+    relateret: 'projekter#opfyldning',
     henvisning: 'Se, hvordan salget bliver til en plukliste'
   },
   {
@@ -159,7 +159,7 @@ const cases = [
       titel: 'Efterårsjakker til kvinder | HUSET Hvide Sande',
       beskrivelse: 'Se sæsonens jakker hos HUSET. Vælg mellem lette overgangsjakker og varme modeller til kolde dage.'
     },
-    relateret: 'some-cases.html#huset-live',
+    relateret: 'some-cases#huset-live',
     henvisning: 'Se, hvordan vi arbejdede med live-shopping'
   },
   {
@@ -252,7 +252,7 @@ const cases = [
     opgave: 'Med 110 hold til Copenhagen Bowl skulle deltagerne hurtigt kunne finde deres eget hold og se, hvem de skulle møde.',
     loesning: 'Jeg lavede skabeloner til holdlister og puljer, som jeg kunne genbruge på tværs af divisionerne. Flag viser, hvor holdene kommer fra, og hver pulje har sin egen boks, så den er nem at læse på mobilen.',
     rolle: 'Jeg deler ansvaret for turneringens sociale medier med andre frivillige. Her viser jeg et udpluk af min grafik til holdpræsentationer og puljeinddeling.',
-    relateret: 'projekter.html#copenhagen-bowl',
+    relateret: 'projekter#copenhagen-bowl',
     henvisning: 'Se hjemmesiden og integrationen med SportApp'
   },
   {
@@ -292,7 +292,7 @@ const cases = [
     opgave: 'Hvordan får man en nyhed om et lysanlæg og en optakt til en kamp til at ligne opslag fra den samme klub?',
     loesning: 'Jeg lavede skabeloner med røde felter, store hvide bogstaver og klubbens drage. Til hver kamp kunne jeg skifte spillerbilleder og kampinfo ud. De samme grafiske elementer gik igen i klubbens nyheder, som her i opslaget om det nye lysanlæg.',
     rolle: 'Jeg stod for Holstebro Dragons’ sociale medier. Her viser jeg et udpluk af den grafik, jeg lavede til blandt andet kampe, spillerkåringer og rekruttering.',
-    relateret: 'some-cases.html#dragons-proevetraening',
+    relateret: 'some-cases#dragons-proevetraening',
     henvisning: 'Se videoannoncen for ungdomsholdet'
   },
   {
@@ -325,7 +325,7 @@ const cases = [
     opgave: 'Hvordan sidder blusen, og hvilken størrelse skal jeg vælge? Vi ville give kunderne derhjemme mulighed for at se tøjet i bevægelse og stille de samme spørgsmål som i butikken.',
     loesning: 'Jeg viste tøjet på Facebook Live og svarede på spørgsmål undervejs. For at bestille denimnederdelen på billedet kunne kunderne skrive “ja tak 177” og deres størrelse i kommentarfeltet. Efter udsendelsen delte vi en story om, at man stadig kunne bestille via optagelsen.',
     rolle: 'Som medejer af HUSET Hvide Sande var jeg vært på udsendelserne. Jeg stod også for annonceringen og koblede Sprii til vores Shopify-webshop. Senere byggede jeg et filter i vores analyseværktøj, så vi kunne sammenligne salget fra live-shopping med det øvrige webshopsalg.',
-    relateret: 'projekter.html#lageranalyse',
+    relateret: 'projekter#lageranalyse',
     henvisning: 'Læs om salgs- og lageranalysen'
   }
 ];
