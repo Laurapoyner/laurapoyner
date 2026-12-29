@@ -445,7 +445,12 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
 .resume-grid span{display:block;color:#cadbf6;font-size:.95rem;line-height:1.44rem;font-variant-numeric:tabular-nums}
 .resume-grid h4{font-size:clamp(1.18rem,1.52vw,1.4rem);letter-spacing:-.03em;margin:.22rem 0 .46rem;line-height:1.2}
 .resume-grid p{color:#f1f3fa;font-size:1.025rem}
-.life blockquote{font-size:clamp(1.45rem,2.1vw,2.15rem);line-height:1.35;letter-spacing:-.04em;color:var(--blue);align-self:center}
+.frivillige-roller{margin:1.6rem 0 1.2rem;padding-left:1.2rem;font-size:1.06rem;max-width:48ch}
+.frivillige-roller li{padding-left:.28rem;text-wrap:pretty}
+.frivillige-roller li+li{margin-top:1rem}
+.frivillige-roller li::marker{color:var(--blue)}
+.frivillige-roller strong{display:block;font-size:1.08em}
+.life blockquote{font-size:clamp(1.45rem,2.1vw,2.15rem);line-height:1.35;letter-spacing:-.04em;color:var(--blue);align-self:center;text-wrap:balance}
 .life .videre{margin-top:.5rem}
 .resume{padding-bottom:clamp(2rem,4vw,4rem)}
 .glimt-fra-banen{background:linear-gradient(var(--navy) 50%,var(--paper) 50%)}
