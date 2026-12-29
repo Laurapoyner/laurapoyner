@@ -196,6 +196,50 @@ function videoforside(item, titel = item.titel, tid = item.tid) {
 const webfilm = new Set(['huset', 'west-coast-combat', 'copenhagen-bowl']);
 const mindreBevaegelse = matchMedia('(prefers-reduced-motion: reduce)');
 
+// Stop motivet uden for skærmen. Et manuelt valg bevares, når man scroller tilbage.
+function bindSidemotiv(felt) {
+  const film = felt.querySelector('video');
+  const navn = film ? 'forsidevideo' : 'billedserie';
+  const knap = document.createElement('button');
+  knap.type = 'button';
+  knap.className = 'motivknap';
+  felt.append(knap);
+  let synlig = false;
+  let valgt;
+  function visStatus(koerer) {
+    knap.classList.toggle('stoppet', !koerer);
+    knap.setAttribute('aria-label', koerer ? 'Sæt ' + navn + ' på pause' : 'Afspil ' + navn);
+    const sti = koerer ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M6 3l15 9-15 9Z';
+    knap.innerHTML = '<svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="' + sti + '"/></svg>';
+  }
+  function opdater() {
+    const aktiv = valgt ?? (!mindreBevaegelse.matches && !navigator.connection?.saveData);
+    const koerer = synlig && !document.hidden && aktiv;
+    if (!film) {
+      knap.hidden = mindreBevaegelse.matches;
+      visStatus(koerer);
+    } else if (koerer) {
+      film.muted = true;
+      film.play().then(() => visStatus(true)).catch(() => visStatus(false));
+    } else {
+      film.pause();
+      visStatus(false);
+    }
+  }
+  knap.addEventListener('click', () => {
+    valgt = knap.classList.contains('stoppet');
+    opdater();
+  });
+  film?.addEventListener('error', () => { knap.hidden = true; });
+  mindreBevaegelse.addEventListener('change', () => { valgt = undefined; opdater(); });
+  document.addEventListener('visibilitychange', opdater);
+  new IntersectionObserver(([post]) => {
+    synlig = post.isIntersecting;
+    opdater();
+  }).observe(felt);
+}
+document.querySelectorAll('.webmotiv,.fotomotiv').forEach(bindSidemotiv);
+
 // Start først ved stranden, og husk en pause, når man scroller væk og tilbage.
 function strandvideo() {
   const film = $('.strandfilm');
