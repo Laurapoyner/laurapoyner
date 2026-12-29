@@ -95,7 +95,7 @@
     privacy.style.cssText='display:inline-block;font-size:13px;text-decoration:underline;text-underline-offset:3px;margin:6px 16px 0 0';
     settings.before(privacy);
   }
-  const notice=t('Må jeg bruge cookies?','Darf ich Cookies verwenden?','May I use cookies?');
+  const notice=t('Må jeg bruge dine cookies?','Darf ich Cookies verwenden?','May I use cookies?');
   const purpose=t('Besøgsstatistik (Google Analytics) · klik og browserinfo. Du kan fortryde.','Besuchsstatistik (Google Analytics) · Klicks und Browserdaten. Du kannst widerrufen.','Visit statistics (Google Analytics) · clicks and browser info. You can withdraw consent.');
   box.innerHTML=`<p id="hv-title"><strong>${notice}</strong></p><p class="cookie-meta">${purpose}</p><a href="${href}">${label}</a><div><button type="button">${t('Afvis','Ablehnen','Decline')}</button><button type="button">${t('Acceptér','Akzeptieren','Accept')}</button></div>`;
   document.body.append(box);
