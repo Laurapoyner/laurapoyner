@@ -80,15 +80,15 @@
       serie: ['Player profile · Agnete Kiørboe', 'Final score · Denmark beat Poland 32–28', 'Denmark’s tournament roster', 'Group stage schedule', 'After the tournament · Head coach Lars Abrahamsen shares his highlight'],
       fag: ['Canva', 'Event coverage', 'Graphic design'],
       opgave: 'Fans following from home needed to know who made the team, when Denmark was playing and how the games went.',
-      loesning: 'Before the tournament, I introduced the roster and the players. For the game against Poland, I created a preview and a final score post. Afterwards, I shared the head coach’s reflections in a three-question carousel.',
-      rolle: 'I was responsible for Denmark’s social media coverage throughout the tournament. These are some of my posts about the women’s team. I created the graphics in Canva.'
+      loesning: 'Before the tournament, I introduced the squads and players. I posted a preview and a final score for every game Denmark’s women’s and men’s teams played. The women’s game against Poland is one example. After the tournament, I shared the head coach’s answers to three questions in a carousel.',
+      rolle: 'I managed Denmark’s social media coverage throughout the tournament and designed Canva templates I could adapt for each game. Here’s a selection of my posts about the women’s team.'
     },
     'huset-annoncer': {
       titel: 'Digital advertising for HUSET',
-      kort: 'As a co-owner of HUSET Hvide Sande, I managed advertising on Facebook and Google.',
+      kort: 'Two examples of my ads for HUSET Hvide Sande, featuring live shopping and fall jackets.',
       alt: 'Live shopping', serie: ['Fall jackets'],
       opgave: 'How could we introduce customers to our new jackets on Facebook and help them find the jackets in our online shop when searching on Google?',
-      rolle: 'As a co-owner, I managed HUSET’s Facebook and Google advertising. I set up new ads and regularly adjusted our existing campaigns.',
+      rolle: 'As a co-owner of HUSET Hvide Sande, I managed advertising on Facebook and Google. I created campaigns and adjusted them over time. Here are two examples of ads I made, one for live shopping and one for fall jackets.',
       loesning: 'I used Facebook videos and carousels to showcase fall jackets and bring customers to the shop. I also ran sales campaigns, retargeted previous visitors and promoted Reels and live shopping events.',
       google: 'I ran search ads for the store’s name and worked with Google Shopping and Performance Max. I organized campaigns by brand and product category.',
       analytics: 'I use Google Analytics 4 to see how customers find the store and where they drop out of the buying process.',
@@ -109,12 +109,12 @@
       rolle: 'I filmed and edited all four videos and published them on Flag Football Danmark’s social media channels.'
     },
     segway: {
-      kort: 'I designed business cards and thank-you cards with QR codes in Danish, German and English.',
+      kort: 'I designed business cards and thank-you cards in three languages. The thank-you cards take guests straight to Tripadvisor to review their tour.',
       alt: 'Guided Segway tours in Danish',
       serie: ['Thank-you card in Danish', 'Guided Segway tours in German', 'Thank-you card in German', 'Guided Segway tours in English', 'Thank-you card in English'],
       fag: ['Layout', 'Image editing', 'QR codes'],
-      opgave: 'Before their tour, guests want to know where they can ride, which languages the guide speaks and how long the trip takes. Afterwards, leaving a review should be easy.',
-      loesning: 'I used a wave to separate the beach photo from the practical details. The icons are consistent across languages, and a QR code on the thank-you card takes guests to Tripadvisor.',
+      opgave: 'The owner of Segway Hvide Sande wanted to encourage more guests to review their tours on Tripadvisor. Guests also needed to know where they could ride, how long the tours lasted and which languages the guide spoke.',
+      loesning: 'I designed a thank-you card with a QR code that takes guests straight to Tripadvisor after their tour. On the business card, I used a wave to separate the beach photo from the tour details and kept the icons consistent across all three languages.',
       rolle: 'I designed the layout, composed the images and created all six versions in Danish, German and English.'
     },
     'dragons-proevetraening': {
@@ -129,13 +129,13 @@
       henvisning: 'See examples of the graphics'
     },
     'aarhus-tigers': {
-      kort: 'Four posts about game days, results and recruitment in the club’s signature green.',
+      kort: 'A selection of my game day, results and recruitment posts for Aarhus Tigers.',
       alt: 'Game week · Opponents and game times in Odense',
       serie: ['Roster · April 11', 'Results from two games', 'Players wanted for Copenhagen Bowl'],
       fag: ['Canva', 'Sports graphics', 'Recruitment'],
       opgave: 'Who’s playing, where are we heading and how did we do? Those questions come up every time Aarhus Tigers take the field.',
-      loesning: 'I created reusable templates with the club’s green and action shots of players. Before each game, I highlighted opponents, game times and the roster. Afterwards, the scores took center stage.',
-      rolle: 'I designed the graphics in Canva for Aarhus Tigers Flag Football. I also made a post to recruit extra players for Copenhagen Bowl.'
+      loesning: 'I designed templates in the club’s signature green so I could update the photos, opponents, game times and roster for each game. Afterwards, I used a separate template that put the scores front and center.',
+      rolle: 'I designed the templates in Canva. The examples here include game day posts and a call for extra players for Copenhagen Bowl.'
     },
     'copenhagen-bowl': {
       kort: 'Instagram graphics for international teams at Copenhagen Bowl 2026.',
@@ -143,8 +143,8 @@
       serie: ['Teams in the Elite division', 'Competitive · Groups A to D'],
       fag: ['Canva', 'Instagram', 'Graphic design'],
       opgave: 'With 110 teams at Copenhagen Bowl, players needed a quick way to find their own team and see who they were up against.',
-      loesning: 'I split the posts by division and used flags to show where teams came from. Once the groups were confirmed, I gave each group its own box to keep the lists easy to read on a phone.',
-      rolle: 'I share responsibility for the tournament’s social media with other volunteers. I designed the graphics for the team announcements and group draws.',
+      loesning: 'I created templates for team lists and groups that I could reuse across divisions. Flags show where the teams come from, and each group has its own box so it’s easy to read on a phone.',
+      rolle: 'I share responsibility for the tournament’s social media with other volunteers. Here are some of the graphics I designed for team announcements and group draws.',
       henvisning: 'See the website and SportApp integration'
     },
     herrelandsholdet: {
@@ -167,12 +167,12 @@
       serie: ['Dragons and Razorbacks partnership in 2025', 'Funding for new lights from the Municipality of Holstebro', 'Senior offensive player of the year · Lasse Paibjerg', 'The club is looking for a social media manager'],
       fag: ['Graphic design', 'Club communications', 'Social media'],
       opgave: 'How do you make a post about new floodlights and a game preview look like they come from the same club?',
-      loesning: 'I used red panels, large white lettering and the dragon throughout. For game day, I put two players in the foreground. For the lighting announcement, I used a photo of the club sign and placed the grant amount right below the headline.',
-      rolle: 'I managed Holstebro Dragons’ social media and created graphics for games, player awards and recruitment.',
+      loesning: 'I designed templates featuring red panels, bold white lettering and the club’s dragon. I could swap out player photos and game details for each matchup. I used the same design elements for club news, including the post about the new lights.',
+      rolle: 'I managed Holstebro Dragons’ social media. Here’s a selection of my graphics for games, player awards and recruitment.',
       henvisning: 'Watch the youth team video ad'
     },
     'stuttgart-scorpions': {
-      kort: 'Three English-language posts for the women’s flag football team in Stuttgart.',
+      kort: 'Three examples of my English-language posts for the women’s flag football team in Stuttgart.',
       alt: 'Join the Team · An invitation to new players',
       serie: ['Signed · Freja Overby joins as quarterback', 'National Team · Carla Törner and Anne Streil on the German national team'],
       fag: ['Graphic design', 'Image composition', 'Recruitment'],

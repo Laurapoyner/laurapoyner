@@ -136,22 +136,22 @@ const cases = [
     ],
     fag: ['Canva', 'Eventdækning', 'Grafisk design'],
     opgave: 'De, der fulgte med hjemmefra, skulle kunne se, hvem der var udtaget, hvornår Danmark spillede, og hvordan kampene gik.',
-    loesning: 'Før EM præsenterede jeg truppen og spillerne. Til kampen mod Polen lavede jeg både en optakt og et opslag med resultatet. Efter EM gav jeg plads til cheftrænerens egne ord i en karrusel med tre spørgsmål.',
-    rolle: 'Jeg havde ansvaret for Danmarks samlede dækning på sociale medier under EM. Her viser jeg et udvalg af de opslag, jeg lavede om kvindelandsholdet. Grafikken lavede jeg i Canva.'
+    loesning: 'Før EM præsenterede jeg trupperne og spillerne. Jeg lavede en optakt og et resultatopslag til hver eneste kamp, både for kvinde- og herrelandsholdet. Kvindernes kamp mod Polen er ét eksempel. Efter EM delte jeg cheftrænerens svar på tre spørgsmål i en karrusel.',
+    rolle: 'Jeg stod for Danmarks samlede dækning på sociale medier under EM. Jeg designede skabeloner i Canva, som jeg tilpassede fra kamp til kamp. Her viser jeg et udpluk af opslagene om kvindelandsholdet.'
   },
   {
     id: 'huset-annoncer',
     titel: 'Digital annoncering for HUSET',
     kategori: 'Annoncering',
     ogsaa: ['SoMe', 'E-commerce'],
-    kort: 'Som medejer af HUSET Hvide Sande stod jeg for annonceringen på Facebook og Google.',
+    kort: 'To eksempler på mine annoncer for HUSET Hvide Sande – live-shopping og efterårsjakker.',
     format: 'annoncer',
     billede: 'billeder/huset-preblack.webp',
     alt: 'Live-shopping',
     serie: [['billeder/huset-jakker.webp', 'Efterårsjakker']],
     fag: ['Meta Ads', 'Google Ads', 'E-commerce'],
     opgave: 'Hvordan får vi kunder til at opdage vores nye jakker på Facebook og finde dem i webshoppen, når de søger på Google?',
-    rolle: 'Som medejer af HUSET Hvide Sande havde jeg ansvaret for annonceringen på Facebook og Google. Jeg satte nye annoncer op og justerede løbende de kampagner, vi allerede havde i gang.',
+    rolle: 'Som medejer af HUSET Hvide Sande stod jeg for annonceringen på Facebook og Google. Jeg oprettede og justerede løbende kampagnerne. Her viser jeg to af de annoncer, jeg lavede – én for live-shopping og én for efterårsjakker.',
     loesning: 'På Facebook brugte jeg video og karruseller til at vise efterårsjakker og lede kunderne videre til webshoppen. Jeg kørte også salgskampagner, brugte retargeting til at nå tidligere besøgende og promoverede Reels og live-shopping.',
     google: 'Jeg kørte søgeannoncer på butikkens navn og arbejdede med Google Shopping og Performance Max. Her var kampagnerne blandt andet opdelt efter mærker og varegrupper.',
     analytics: 'I Google Analytics 4 kan jeg følge, hvordan kunderne finder webshoppen, og se, hvor i købsforløbet de falder fra.',
@@ -183,7 +183,7 @@ const cases = [
     id: 'segway',
     titel: 'Segway Hvide Sande',
     kategori: 'Grafisk design',
-    kort: 'Jeg designede visitkort og takkekort med QR-koder på dansk, tysk og engelsk.',
+    kort: 'Jeg designede visitkort og takkekort på tre sprog. Fra takkekortet kan gæsterne gå direkte til Tripadvisor og anmelde turen.',
     billede: 'billeder/segway-tur-da.webp',
     alt: 'Guidede Segway-ture på dansk',
     format: 'kort',
@@ -195,8 +195,8 @@ const cases = [
       ['billeder/segway-tak-en.webp', 'Tak for turen på engelsk']
     ],
     fag: ['Layout', 'Billedbehandling', 'QR-koder'],
-    opgave: 'Før turen vil gæsterne vide, hvor de kan køre, hvilke sprog guiden taler, og hvor lang tid turen tager. Efter turen skal det være nemt at give en anmeldelse.',
-    loesning: 'Jeg lod en bølge skille strandbilledet fra de praktiske oplysninger. Ikonerne går igen på tværs af sprog, og QR-koden på takkekortet leder gæsten til Tripadvisor.',
+    opgave: 'Ejeren af Segway Hvide Sande ville gerne have flere gæster til at anmelde deres tur på Tripadvisor. Gæsterne skulle også nemt kunne se, hvor turene gik hen, hvor længe de varede, og hvilke sprog guiden talte.',
+    loesning: 'Jeg lavede et takkekort med en QR-kode, så gæsterne kunne gå direkte til Tripadvisor efter turen. På visitkortet brugte jeg en bølge til at adskille strandbilledet fra de praktiske oplysninger. De samme ikoner går igen på alle tre sprog.',
     rolle: 'Jeg lavede layout, billedkomposition og de seks versioner på dansk, tysk og engelsk.'
   },
   {
@@ -221,7 +221,7 @@ const cases = [
     titel: 'Aarhus Tigers Flag Football',
     kategori: 'SoMe',
     ogsaa: ['Grafisk design'],
-    kort: 'Fire opslag om kampdage, resultater og rekruttering i klubbens grønne farver.',
+    kort: 'Et udpluk af mine opslag om kampdage, resultater og rekruttering for Aarhus Tigers.',
     billede: 'billeder/tigers-gameweek.webp',
     alt: 'Kampuge · modstandere og spilletider i Odense',
     format: 'opslag',
@@ -232,8 +232,8 @@ const cases = [
     ],
     fag: ['Canva', 'Sportsgrafik', 'Rekruttering'],
     opgave: 'Hvem er med på holdet, hvor spiller vi, og hvordan gik det? De spørgsmål går igen, hver gang Aarhus Tigers skal i kamp.',
-    loesning: 'Jeg lavede en serie skabeloner med klubbens grønne farve og billeder af spillerne i aktion. Før kampene fremhævede jeg modstandere, spilletider og holdopstilling. Bagefter fik resultaterne den største plads.',
-    rolle: 'Jeg designede grafikken i Canva til Aarhus Tigers Flag Football. Jeg lavede også et opslag for at finde ekstra spillere til Copenhagen Bowl.'
+    loesning: 'Jeg lavede skabeloner i klubbens grønne farver. Fra kamp til kamp kunne jeg skifte billederne ud og opdatere modstandere, spilletider og holdopstilling. Efter kampene brugte jeg en fast skabelon, hvor resultaterne fyldte mest.',
+    rolle: 'Jeg designede skabelonerne i Canva. Her viser jeg eksempler fra en kampdag og et opslag, jeg lavede for at finde ekstra spillere til Copenhagen Bowl.'
   },
   {
     id: 'copenhagen-bowl',
@@ -250,8 +250,8 @@ const cases = [
     ],
     fag: ['Canva', 'Instagram', 'Grafisk design'],
     opgave: 'Med 110 hold til Copenhagen Bowl skulle deltagerne hurtigt kunne finde deres eget hold og se, hvem de skulle møde.',
-    loesning: 'Jeg delte opslagene op efter division. På holdlisterne viser flag, hvor holdene kommer fra. Da puljerne var klar, fik hver pulje sin egen boks, så man kan aflæse den på en telefon.',
-    rolle: 'Jeg deler ansvaret for turneringens sociale medier med andre frivillige. Jeg har lavet grafikken til både holdpræsentationer og puljeinddeling.',
+    loesning: 'Jeg lavede skabeloner til holdlister og puljer, som jeg kunne genbruge på tværs af divisionerne. Flag viser, hvor holdene kommer fra, og hver pulje har sin egen boks, så den er nem at læse på mobilen.',
+    rolle: 'Jeg deler ansvaret for turneringens sociale medier med andre frivillige. Her viser jeg et udpluk af min grafik til holdpræsentationer og puljeinddeling.',
     relateret: 'projekter.html#copenhagen-bowl',
     henvisning: 'Se hjemmesiden og integrationen med SportApp'
   },
@@ -290,8 +290,8 @@ const cases = [
     ],
     fag: ['Grafisk design', 'Klubkommunikation', 'SoMe'],
     opgave: 'Hvordan får man en nyhed om et lysanlæg og en optakt til en kamp til at ligne opslag fra den samme klub?',
-    loesning: 'Jeg lod de røde felter, de store hvide bogstaver og dragen gå igen. Til kampdagen satte jeg to spillere i forgrunden. Til nyheden om lysanlægget brugte jeg et billede af klubbens skilt og gav beløbet en plads lige under overskriften.',
-    rolle: 'Jeg stod for Holstebro Dragons’ sociale medier og lavede grafikken til blandt andet kampe, spillerkåringer og rekruttering.',
+    loesning: 'Jeg lavede skabeloner med røde felter, store hvide bogstaver og klubbens drage. Til hver kamp kunne jeg skifte spillerbilleder og kampinfo ud. De samme grafiske elementer gik igen i klubbens nyheder, som her i opslaget om det nye lysanlæg.',
+    rolle: 'Jeg stod for Holstebro Dragons’ sociale medier. Her viser jeg et udpluk af den grafik, jeg lavede til blandt andet kampe, spillerkåringer og rekruttering.',
     relateret: 'some-cases.html#dragons-proevetraening',
     henvisning: 'Se videoannoncen for ungdomsholdet'
   },
@@ -300,7 +300,7 @@ const cases = [
     titel: 'Stuttgart Scorpions',
     kategori: 'SoMe',
     ogsaa: ['Grafisk design'],
-    kort: 'Tre engelsksprogede opslag for kvindernes flag football-hold i Stuttgart.',
+    kort: 'Tre eksempler på engelsksprogede opslag for kvindernes flag football-hold i Stuttgart.',
     billede: 'billeder/stuttgart-hold.webp',
     alt: 'Join the Team · invitation til nye spillere',
     format: 'opslag',
