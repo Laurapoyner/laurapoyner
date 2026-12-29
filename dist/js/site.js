@@ -147,7 +147,7 @@ $('#kontakt').innerHTML = `<div class="strandfelt">
     <div class="wrap contact-grid">
       <div>
         <h2>${t('Kontakt','Contact')}</h2>
-        <p>${t('Har du et projekt i tankerne eller lyst til at mødes over en kop kaffe?', 'Have a project in mind or want to meet for coffee?')}</p>
+        <p>${t('Jeg søger job og vil gerne være en del af et team, hvor jeg kan kombinere webudvikling og kreativitet. Mangler I en ny kollega, eller har I et projekt i tankerne? Lad os tage en kop kaffe.', 'I’m looking for a role where I can combine web development and creativity as part of a team. Looking for a new colleague or have a project in mind? Let’s grab a coffee.')}</p>
       </div>
       <div class="contact-right">
         <a class="email" href="mailto:${kontakt.email}">${kontakt.email}</a>
@@ -362,6 +362,62 @@ function bindSidemotiv(felt) {
   }).observe(felt);
 }
 document.querySelectorAll('.webmotiv,.fotomotiv').forEach(bindSidemotiv);
+
+// Vis de to glimt én gang på skift, når billedrækken kommer i syne.
+function baneglimt() {
+  const raekke = $('.glimt-fra-banen .wrap');
+  if (!raekke || navigator.connection?.saveData) return;
+  const klip = [3, 4].map(n => {
+    const film = document.createElement('video');
+    film.muted = film.defaultMuted = film.playsInline = true;
+    film.preload = 'none';
+    film.setAttribute('aria-hidden', 'true');
+    film.dataset.fil = 'video/rookie-' + n + '-glimt.mp4';
+    raekke.append(film);
+    return film;
+  });
+  let synlig = false;
+  let aktiv = false;
+  let timer;
+  let runde = 0;
+  async function afspil(i, id) {
+    const film = klip[i];
+    if (!film.src) film.src = film.dataset.fil;
+    else film.currentTime = 0;
+    function naeste() {
+      if (id !== runde) return;
+      film.classList.remove('spiller');
+      film.onended = film.onerror = null;
+      if (klip[i + 1]) timer = setTimeout(() => afspil(i + 1, id), 400);
+    }
+    try {
+      await film.play();
+      if (id !== runde) return;
+      film.classList.add('spiller');
+      film.onended = film.onerror = naeste;
+    } catch { naeste(); }
+  }
+  function opdater() {
+    const spil = synlig && !document.hidden && !mindreBevaegelse.matches;
+    if (aktiv === spil) return;
+    aktiv = spil;
+    runde++;
+    clearTimeout(timer);
+    if (aktiv) return afspil(0, runde);
+    for (const film of klip) {
+      film.onended = film.onerror = null;
+      film.classList.remove('spiller');
+      film.pause();
+    }
+  }
+  mindreBevaegelse.addEventListener('change', opdater);
+  document.addEventListener('visibilitychange', opdater);
+  new IntersectionObserver(([post]) => {
+    synlig = post.intersectionRatio >= .35;
+    opdater();
+  }, { threshold: .35 }).observe(raekke);
+}
+baneglimt();
 
 // Start først ved stranden, og husk en pause, når man scroller væk og tilbage.
 function strandvideo() {
