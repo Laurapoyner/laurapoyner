@@ -62,6 +62,7 @@
     @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#hv-choice{background:rgba(249,252,255,.8);-webkit-backdrop-filter:blur(19px) saturate(140%);backdrop-filter:blur(19px) saturate(140%)}}
     #hv-choice[hidden],#hv-choice [hidden]{display:none!important}
     #hv-choice p{font:inherit;margin:0 0 4px;color:inherit}
+    #hv-choice .cookie-meta{font-size:12px;line-height:1.35}
     #hv-choice a,#hv-choice button{font:inherit;cursor:pointer;background:none;color:inherit;border:0;padding:0;margin:0;min-width:0;min-height:0}
     #hv-choice a,#hv-choice .info{font-size:13px;text-decoration:underline;text-underline-offset:2px;color:inherit}
     #hv-choice section{display:block;position:static;background:none;padding:8px 0;margin:0;font-size:13px;min-height:0}
@@ -82,9 +83,9 @@
     privacy.style.cssText='display:inline-block;font-size:13px;text-decoration:underline;text-underline-offset:3px;margin:6px 16px 0 0';
     settings.before(privacy);
   }
-  const notice=t(personal?'Må jeg bruge cookies?':'Må vi bruge cookies?','Dürfen wir Cookies verwenden?',personal?'May I use cookies?':'May we use cookies?');
-  const purpose=t('Google Analytics måler besøg, klik og enhedsdata med dit samtykke. Dit valg kan ændres.','Mit deiner Einwilligung misst Google Analytics Besuche, Klicks und Gerätedaten. Du kannst deine Wahl ändern.','With your consent, Google Analytics measures visits, clicks and device data. You can change your choice.');
-  box.innerHTML=`<p id="hv-title"><strong>${notice}</strong></p><p>${purpose}</p><a href="${href}">${label}</a><div><button type="button">${t('Afvis','Ablehnen','Decline')}</button><button type="button">${t('Acceptér','Akzeptieren','Accept')}</button></div>`;
+  const notice=t(personal?'Må jeg bruge cookies til at måle besøg?':'Må vi bruge cookies til at måle besøg?','Dürfen wir Cookies zur Besuchsmessung verwenden?',personal?'May I use cookies to measure visits?':'May we use cookies to measure visits?');
+  const purpose=t('Google Analytics · Besøgs-, klik- og enhedsdata. Du kan altid fortryde.','Google Analytics · Besuchs-, Klick- und Gerätedaten. Du kannst jederzeit widerrufen.','Google Analytics · Visit, click and device data. You can withdraw consent at any time.');
+  box.innerHTML=`<p id="hv-title"><strong>${notice}</strong></p><p class="cookie-meta">${purpose}</p><a href="${href}">${label}</a><div><button type="button">${t('Afvis','Ablehnen','Decline')}</button><button type="button">${t('Acceptér','Akzeptieren','Accept')}</button></div>`;
   document.body.append(box);
   const buttons=box.querySelectorAll('div button');
   settings.onclick=()=>{box.hidden=false;buttons[0].focus();};
