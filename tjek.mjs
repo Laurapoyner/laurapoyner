@@ -19,7 +19,7 @@ for (const side of ['index', 'projekter', 'some-cases', 'billeder', 'om-mig']) {
   const html = laes(side + '.html');
   assert.equal((html.match(/<h1>/g) ?? []).length, 1, 'Kontrollér overskriften i ' + side);
   for (const [,url] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
-    if (!/^(?:#|https:|mailto:)/.test(url)) tjekFil(url.split('#')[0]);
+    if (!/^(?:#|https:|mailto:)/.test(url)) tjekFil(url.split(/[?#]/, 1)[0]);
   }
 }
 for (const [,sti] of laes('css/stil.css').matchAll(/url\(["']?([^)"']+)["']?\)/g)) {
