@@ -258,13 +258,13 @@ dialog.forside-film{width:min(90vw,42dvh);text-align:center;overflow:auto;paddin
 }
 .baerbar .bund::before{content:"";display:block;width:15%;height:44%;margin:auto;border-radius:0 0 1cqw 1cqw;background:linear-gradient(#89929d,#bec4cc)}
 .fotomotiv{aspect-ratio:1.6;max-width:28rem;margin-top:0}
-.fotomotiv img{
-  top:20%;width:28%;aspect-ratio:2/3;object-fit:cover;border-radius:2cqw;
+.fotomotiv .fotokort{
+  top:20%;width:28%;aspect-ratio:2/3;border-radius:2cqw;
   border:.7cqw solid white;box-shadow:0 1.5cqw 3cqw -.8cqw #14284c30
 }
-.fotomotiv img:first-child{left:1%;rotate:-5deg}
-.fotomotiv img:nth-child(2){left:33%;width:34%;top:6%}
-.fotomotiv img:nth-child(3){right:1%;rotate:5deg}
+.fotomotiv .fotokort:first-child{left:1%;rotate:-5deg}
+.fotomotiv .fotokort:nth-child(2){left:33%;width:34%;top:6%}
+.fotomotiv .fotokort:nth-child(3){right:1%;rotate:5deg}
 .sidestykke .motivknap{
   inset:0;margin:auto;pointer-events:auto;display:grid;place-items:center;
   width:88%;height:80%;border-radius:1rem;color:var(--navy)
@@ -275,7 +275,18 @@ dialog.forside-film{width:min(90vw,42dvh);text-align:center;overflow:auto;paddin
 }
 .motivknap:focus-visible svg,.motivknap.stoppet svg{opacity:1}
 @media(hover:hover){.motivknap:hover svg{opacity:1}}
-.fotomotiv:has(.stoppet) img{animation-play-state:paused}
+.fotokort{overflow:hidden;background:var(--paper)}
+.fotokort img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fotokort img[src$="/smil.webp"]{object-position:center top}
+@media(prefers-reduced-motion:no-preference){
+  .fotokort.vender{animation:vend-foto 1.15s ease-in-out}
+  .fotokort.vender img+img{animation:nyt-foto 1.15s ease-in-out}
+}
+@keyframes vend-foto{
+  0%,100%{transform:perspective(45cqw) rotateY(0) rotateZ(0)}
+  50%{transform:perspective(45cqw) rotateY(-27deg) rotateZ(2.5deg) scale(.97)}
+}
+@keyframes nyt-foto{0%,27%{opacity:0}73%,100%{opacity:1}}
 .kampagne>img{width:39%;top:19%;box-shadow:0 2cqw 5cqw #15244130;border-radius:2cqw}
 .opslag-venstre{left:4%;rotate:-11deg}
 .opslag-hoejre{right:4%;rotate:11deg}
@@ -292,9 +303,6 @@ dialog.forside-film{width:min(90vw,42dvh);text-align:center;overflow:auto;paddin
 .kampagne .like{top:12%;right:19%;width:15.5%;rotate:10deg;color:#d84252;filter:drop-shadow(0 1cqw 1.4cqw #28112533)}
 @media(prefers-reduced-motion:no-preference){
   .mobilramme{animation:svaev 6s ease-in-out infinite}
-  .fotomotiv img{animation:svaev 8s ease-in-out infinite}
-  .fotomotiv img:nth-child(2){animation-delay:-2s}
-  .fotomotiv img:nth-child(3){animation-delay:-4s}
   .like{animation:hjerte 5.2s ease-in-out infinite}
 }
 @keyframes svaev{50%{transform:translateY(-1.6cqw)}}
@@ -353,16 +361,27 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
 .viewer button{display:inline-flex;gap:.45rem;align-items:center;min-height:2.75rem;padding:.4rem 1rem;border-radius:3rem;border:1px solid var(--rule)}
 .viewer button:hover{color:var(--cream);background:var(--blue)}
 .viewer-nav:not([hidden]){display:flex;justify-content:space-between;align-items:center;gap:1rem;border-top:1px solid var(--rule);padding-top:.95rem;margin-top:1.5rem}
-.case-content{display:grid;grid-template-columns:.94fr 1.06fr;gap:2.4rem;padding:1rem 0}
-.case-visual{align-self:start;position:sticky;top:5rem}
+/* Faste kontroller og billede. Kun beskrivelsen ruller mellem dem. */
+.case-dialog{overflow:hidden;height:min(92dvh,52rem)}
+.case-dialog .viewer{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.case-dialog .viewer-nav:not([hidden]){margin-top:.9rem}
+.case-dialog #visning,.case-content>*{min-width:0;min-height:0}
+.case-content{
+  display:grid;height:100%;grid-template-columns:.94fr 1.06fr;grid-template-rows:minmax(0,1fr);
+  gap:clamp(1rem,3vw,2.4rem);padding-top:.6rem
+}
+.case-text{overflow:auto;overscroll-behavior:contain;padding:0 1rem .75rem .25rem;overflow-wrap:anywhere}
+.case-text:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.case-visual{container-type:size;display:flex;flex-direction:column;align-items:center}
+.case-visual>.web-par{width:min(100%,calc((100cqh - 4.5rem) * 1.48));flex:none}
+.case-visual>.button{margin-top:1rem;max-width:100%;text-align:center;flex:none}
+.case-visual>figure{width:min(100%,calc((100cqh - 2.8rem) * 1.55))}
 .case-visual .media{aspect-ratio:1.12}
 .case-visual .photo{object-fit:contain}
-.case-text{padding-right:1rem}
 .case-text h2{font-size:clamp(2rem,3vw,2.8rem)}
 .case-text h3{margin:1.5rem 0 .45rem;font-size:1.2rem}
 .case-text .button{margin-top:1.5rem}
 .case-text button.eksempel{display:flex;align-items:center;justify-content:center;gap:.55rem;max-width:100%;margin-top:1.4rem;padding:.7rem 1.15rem;border:1px solid transparent;background:#dbe4f3;color:var(--navy);font-size:.97rem;font-weight:700;line-height:1.3;transition:background .2s,color .2s}
-.case-text .button+.eksempel{margin-top:.75rem}
 .case-text button.eksempel:is(:hover,:focus-visible){background:var(--navy);color:var(--cream)}
 .case-text button.eksempel:focus-visible{outline-color:var(--blue)}
 .tags{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.5rem;margin-block:1.2rem}
@@ -522,13 +541,6 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
 .afsender small{display:block;color:#575c60}
 .afsender b{display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:#f8eeee;color:#a52725;font-size:1.05rem}
 .soegeresultat strong{display:block;font-size:1.22rem;font-weight:400;color:#1a3797;line-height:1.25;margin-bottom:.32rem}
-.case-visual:has(.soegeannonce){position:static}
-@media(max-width:940px){
-  .case-content:has(.soegeannonce) .case-visual,.case-content:has(.soegeannonce) .case-text{display:contents}
-  .case-content:has(.soegeannonce){gap:0}
-  .case-content:has(.soegeannonce) .annoncepar{grid-row:9;margin-top:1rem}
-  .case-content:has(.soegeannonce) .soegeannonce{grid-row:12}
-}
 .case-text .annoncepar{padding:1rem;margin-top:1.3rem;gap:8%}
 .case-text .annoncepar a{width:40%;font-size:.87rem}
 .case-text .annoncepar img{height:min(56cqw,12rem)}
@@ -566,7 +578,7 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
 .indsigt dt{margin-top:.7rem;font-weight:bold}
 .indsigt dd{margin:.15rem 0 0}
 .case-visual .media.livefoto{aspect-ratio:1.52}
-.case-content>*{min-width:0}
+
 
 .original{display:grid;justify-items:center;gap:.7rem;cursor:zoom-in}
 .original img{max-height:46dvh;border-radius:.6rem;box-shadow:0 .4rem 1.4rem #203a6917}
@@ -598,7 +610,7 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
 .afspil .play{font-size:5.5cqw;gap:4cqw}
 .afspil .play svg{width:16cqw;padding:3cqw;transition:transform .2s ease}
 .afspil:hover .play svg,.afspil:focus-visible .play svg{transform:scale(1.1)}
-@media(min-width:941px) and (max-height:760px){.case-visual{position:static}}
+
 @media(max-width:1110px){
   :root{--gutter:5.3vw}
   .hero-grid{min-height:27rem}
@@ -632,10 +644,6 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
   .feature p{font-size:1rem}
   .feature h3{margin-top:.95rem;gap:.45rem}
   .portfolio-sections{gap:1rem}
-  .case-content{grid-template-columns:1fr}
-  .case-visual{position:static}
-  .case-visual .media{aspect-ratio:1.6}
-  .case-text{padding:0}
   .filters button{padding-inline:1rem}
   .gallery{gap:1rem}
 }
@@ -739,10 +747,58 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
   .gallery .media{border-radius:.6rem}
   .viewer{padding:0 1rem .85rem}
   .viewer-bar{padding:.6rem 0}
-  .case-content{gap:1rem;padding-top:0}
   .viewer-nav:not([hidden]){gap:.45rem}
   .viewer-nav button{padding:.42rem .77rem}
   .about .code{left:-8%}
+}
+/* Tilpas mediet til pladsen mellem Luk og navigationen. */
+.case-visual .original{
+  width:100%;min-height:0;grid-template-rows:minmax(0,1fr) auto;
+  grid-template-columns:minmax(0,1fr);align-items:center
+}
+.case-visual .original>img{max-height:100%;min-height:0;object-fit:contain}
+.case-visual .original .livefoto{max-width:calc((100cqh - 4.5rem) * 1.52)}
+.case-visual>.annoncepar{width:min(100%,calc(115cqh - 4rem));padding:4% 1% 3%;gap:2%}
+.case-visual>.annoncepar a{width:47%;font-size:clamp(.65rem,4.4cqw,.95rem)}
+.case-visual>.annoncepar img{height:min(64cqw,42dvh);object-fit:contain}
+.case-visual>.annoncepar span{hyphens:auto}
+.case-visual .film-player{max-width:calc(100cqh * .5626);margin:0 auto}
+.case-visual .filmserie{width:100%;display:flex;min-height:0;flex-direction:column}
+.filmserie .film-player{min-height:0;max-width:calc((100cqh - 9rem) * .5626)}
+.case-visual :is(.miniaturer,.grafiknavn){flex:none}
+.case-visual .miniaturer{width:100%}
+@media(max-width:760px),(max-height:540px){
+  .case-dialog .viewer{padding:0 1rem .55rem}
+  .case-dialog .viewer-bar{padding:.45rem 0}
+  .case-dialog .viewer-nav:not([hidden]){margin-top:.5rem;padding-top:.5rem}
+  .case-content{gap:.9rem;padding-top:0}
+  .case-text{padding-right:.4rem}
+  .case-text h2{font-size:clamp(1.6rem,6.8vw,2rem)}
+  .case-text h3{margin-top:1.05rem}
+  .case-text .tags{margin:.8rem 0;gap:.35rem}
+  .case-text .tags li{padding:.15rem .55rem;font-size:.83rem}
+  .case-visual>.web-par{width:min(100%,calc((100cqh - 3.5rem) * 1.48))}
+  .case-visual>.button{margin-top:.6rem;min-height:44px;font-size:.94rem;padding:.65rem 1rem}
+  .case-visual .miniaturer{margin:.4rem auto .25rem}
+  .case-visual .miniaturer img{max-height:2.4rem}
+  .case-visual .grafiknavn{font-size:.82rem;line-height:1.25}
+  .case-visual .filmserie .film-player{max-width:calc((100cqh - 6.5rem) * .5626)}
+  .case-visual .original{gap:.4rem}
+}
+@media(max-width:760px) and (min-height:541px),(max-width:580px){
+  .case-content{grid-template-columns:minmax(0,1fr);grid-template-rows:min(35dvh,21rem) minmax(0,1fr)}
+  .case-visual{justify-content:center}
+}
+@media(max-height:540px){
+  .case-dialog{height:96dvh;max-height:96dvh}
+  .case-dialog .viewer-bar{padding:.18rem 0}
+  .case-dialog .viewer-nav:not([hidden]){margin-top:.3rem;padding-top:.25rem}
+  .case-dialog .viewer{padding-bottom:.3rem}
+}
+@media(min-width:821px){
+  .fotomotiv{align-self:center;width:109%;max-width:35rem;aspect-ratio:1.55}
+  .fotomotiv .fotokort{top:14%;aspect-ratio:3/5}
+  .fotomotiv .fotokort:nth-child(2){top:4%;width:35%;left:32.5%}
 }
 @media(max-width:370px){
   body[data-side="billeder"] .filters,body[data-side="projekter"] .filters{display:grid;width:100%;grid-template-columns:1fr 1fr}

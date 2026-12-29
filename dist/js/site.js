@@ -197,9 +197,65 @@ function videoforside(item, titel = item.titel, tid = item.tid) {
 const webfilm = new Set(['huset', 'west-coast-combat', 'copenhagen-bowl']);
 const mindreBevaegelse = matchMedia('(prefers-reduced-motion: reduce)');
 
+// De tre første fotos står i HTML. Skift ét ad gangen i samme rækkefølge som i galleriet.
+function fotokarrusel(felt) {
+  const kort = [...felt.querySelectorAll('.fotokort')];
+  const start = kort.map(k => k.querySelector('img').getAttribute('src'));
+  const alle = [...new Set(fotos.map(foto => foto.fil))];
+  const serie = [...alle.filter(fil => !start.includes(fil)), ...start.filter(fil => alle.includes(fil))];
+  let plads = 0, indeks = 0, timer, aktiv = false, henter = false;
+  function planlaeg() {
+    clearTimeout(timer);
+    if (aktiv && !henter && !felt.querySelector(".vender") && serie.length > kort.length) timer = setTimeout(skift, 5000);
+  }
+  async function skift() {
+    // Hent kun næste foto, og behold det nuværende, hvis det ikke kan hentes.
+    const vist = kort.map(k => k.firstElementChild.getAttribute('src'));
+    while (vist.includes(serie[indeks])) indeks = (indeks + 1) % serie.length;
+    henter = true;
+    const nyt = new Image();
+    nyt.alt = '';
+    nyt.src = serie[indeks];
+    try {
+      await nyt.decode();
+    } catch {
+      henter = false;
+      indeks = (indeks + 1) % serie.length;
+      planlaeg();
+      return;
+    }
+    henter = false;
+    if (!aktiv) return;
+    const ramme = kort[plads];
+    const forrige = ramme.firstElementChild;
+    ramme.append(nyt);
+    ramme.classList.add('vender');
+    nyt.addEventListener('animationend', () => {
+      forrige.remove();
+      ramme.classList.remove('vender');
+      planlaeg();
+    }, {once:true});
+    indeks = (indeks + 1) % serie.length;
+    plads = (plads + 1) % kort.length;
+  }
+  return koerer => {
+    aktiv = koerer;
+    if (!aktiv) {
+      for (const ramme of kort) {
+        if (ramme.classList.contains('vender')) {
+          ramme.firstElementChild.remove();
+          ramme.classList.remove('vender');
+        }
+      }
+    }
+    planlaeg();
+  };
+}
+
 // Stop motivet uden for skærmen. Et manuelt valg bevares, når man scroller tilbage.
 function bindSidemotiv(felt) {
   const film = felt.querySelector('video');
+  const roter = film ? null : fotokarrusel(felt);
   const navn = film ? 'forsidevideo' : 'billedserie';
   const knap = document.createElement('button');
   knap.type = 'button';
@@ -217,6 +273,7 @@ function bindSidemotiv(felt) {
     const aktiv = valgt ?? (!mindreBevaegelse.matches && !navigator.connection?.saveData);
     const koerer = synlig && !document.hidden && aktiv;
     if (!film) {
+      roter(koerer);
       knap.hidden = mindreBevaegelse.matches;
       visStatus(koerer);
     } else if (koerer) {
@@ -736,14 +793,12 @@ function startOversigt() {
       <span>Se livekommentarerne i større format</span>
     </a>`;
     if (item.format === 'annoncer') {
-      const opslag = annonceeksempler([[item.billede, item.alt], ...item.serie]);
-      return item.soegeeksempel ? opslag + soegeannonce(item.soegeeksempel) : opslag;
+      return annonceeksempler([[item.billede, item.alt], ...item.serie]);
     }
     if (item.illustration === 'lager') return `<figure>
       <div class="media analysefoto">${lagerIllustration()}</div>
       <figcaption class="example-caption">Illustration med fiktive tal</figcaption>
-    </figure>
-    <dl class="indsigt"><dt>Salg</dt><dd>${tekst(item.salg)}</dd><dt>Lager</dt><dd>${tekst(item.lager)}</dd></dl>`;
+    </figure>`;
     if (item.mobil) return webVisning(item);
     if (item.film) {
       const film = item.film;
@@ -768,7 +823,16 @@ function startOversigt() {
       </div><p class="grafiknavn" aria-live="polite">${tekst(item.alt || item.titel)}</p>` : ''}`;
   }
   // Behold casen og dens læseposition, mens billedet vises ovenpå.
-  if (!erFoto) bindCasefoto(dialog);
+  if (!erFoto) {
+    bindCasefoto(dialog);
+    // Musehjulet virker også, når markøren hviler over det faste billede.
+    dialog.addEventListener('wheel', e => {
+      if (e.ctrlKey || e.defaultPrevented || !e.deltaY || e.target.closest('.case-text')) return;
+      const felt = dialog.querySelector('.case-text');
+      const enhed = e.deltaMode === 1 ? 20 : e.deltaMode === 2 ? felt.clientHeight : 1;
+      felt.scrollTop += e.deltaY * enhed;
+    }, {passive:true});
+  }
   dialog.addEventListener('click', e=>{
     const start = e.target.closest('.afspil');
     if (start) {
@@ -819,8 +883,11 @@ function startOversigt() {
       ? `<figure><img src="${tekst(item.fil)}" alt="${tekst(item.alt)}">
         <figcaption id="modal-heading">${tekst(item.alt)}</figcaption></figure>`
       : `<article class="case-content">
-          <div class="case-visual">${caseMedie(item)}</div>
-          <div class="case-text">
+          <div class="case-visual">
+            ${caseMedie(item)}
+            ${item.link?`<a class="button" href="${tekst(item.link)}" target="_blank" rel="noopener noreferrer">${tekst(item.linktekst||'Se mere')}</a>`:''}
+          </div>
+          <div class="case-text" tabindex="0" role="region" aria-labelledby="modal-heading">
             <h2 id="modal-heading">${tekst(item.titel)}</h2>
             <ul class="tags">${item.fag.map(f=>`<li>${tekst(f)}</li>`).join('')}</ul>
             <h3>Opgaven</h3><p>${tekst(item.opgave)}</p>
@@ -830,9 +897,10 @@ function startOversigt() {
               <h3>Google Ads</h3><p>${tekst(item.google)}</p>` : `
               <h3>Min løsning</h3><p>${tekst(item.loesning)}</p>
               <h3>Min rolle</h3><p>${tekst(item.rolle)}</p>`}
+            ${item.illustration === 'lager' ? `<dl class="indsigt"><dt>Salg</dt><dd>${tekst(item.salg)}</dd><dt>Lager</dt><dd>${tekst(item.lager)}</dd></dl>` : ''}
+            ${item.soegeeksempel ? soegeannonce(item.soegeeksempel) : ''}
             ${item.analytics ? `<h3>Google Analytics 4</h3><p>${tekst(item.analytics)}</p>` : ''}
             ${item.film && item.serie ? annonceeksempler(item.serie) : ''}
-            ${item.link?`<a class="button" href="${tekst(item.link)}" target="_blank" rel="noopener noreferrer">${tekst(item.linktekst||'Se mere')}</a>`:''}
             ${item.foto || item.grafik ? `<button type="button" class="eksempel" aria-haspopup="dialog" data-eksempel="${tekst(item.foto || item.grafik)}">${ikon('foto')}${tekst(item.henvisning)}</button>` : ''}
             ${item.relateret?`<a class="button videre" href="${tekst(item.relateret)}">${tekst(item.henvisning)}</a>`:''}
           </div>
@@ -956,7 +1024,7 @@ function bindCasefoto(casen) {
     else if (link.href) serie = [[link.href, link.querySelector('img')?.alt || link.textContent.trim()]];
     else return false;
     kilde = link;
-    position = casen.scrollTop;
+    position = casen.querySelector('.case-text').scrollTop;
     bladre.hidden = serie.length < 2;
     visBillede(0);
     lag.showModal();
@@ -992,7 +1060,7 @@ function bindCasefoto(casen) {
   lag.onclose = () => {
     if (!casen.open || !kilde.isConnected) return;
     kilde.focus({preventScroll:true});
-    casen.scrollTop = position;
+    casen.querySelector('.case-text').scrollTop = position;
     if (history.state?.casefoto) history.back();
   };
   window.addEventListener('popstate', e => {
