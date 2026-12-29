@@ -79,7 +79,9 @@ const projekter = [
     kategori: 'Systemer',
     kort: 'En digital plukliste til de varer, der skal fra lageret ud i butikken.',
     format: 'plukliste',
-    billede: 'billeder/opfyldning.webp',
+    billede: 'billeder/opfyldning-mobil.webp',
+    varefoto: 'billeder/opfyldning-varer.webp',
+    mobilvideo: 'video/opfyldning-mobil.mp4',
     alt: 'HUSETs opfyldningsliste på mobilen med dagens status, produktfoto, farve, størrelse og antal',
     fag: ['REST API', 'Automatisering', 'Mobildesign'],
     opgave: 'Når den sidste trøje i en bestemt størrelse er solgt fra stativet, skal en ny findes på lageret. I en travl butik er den slags let at overse.',
@@ -90,16 +92,14 @@ const projekter = [
     id: 'flagtraening',
     titel: 'Træningsplan til flag football',
     kategori: 'Webapps',
-    kort: 'En webapp til at finde øvelser og holde styr på tiden ude på banen.',
-    billede: 'billeder/flag-computer.webp',
-    mobil: 'billeder/flag-mobil.webp',
-    alt: 'Træningssystemets forside med genveje til øvelser og træningsplaner',
-    fag: ['JavaScript', 'Mobil UX', 'QR-koder'],
+    kort: 'En mobilvenlig webapp, hvor trænere kan gemme øvelser og sammensætte træningsplaner.',
+    billede: 'billeder/flagtraening-computer.webp',
+    mobil: 'billeder/flagtraening-mobil-hel.webp',
+    alt: 'Forsiden af Flag Træningssystem med video fra banen og genveje til øvelser og træningsplaner',
+    fag: ['JavaScript', 'Database', 'Mobil UX', 'QR-koder'],
     opgave: 'En træner kan have en god plan hjemmefra, men pludselig står der kun otte spillere på banen. Så er det rart at kunne finde en øvelse, der passer til dem, der er mødt op.',
-    loesning: 'Jeg har lavet et øvelsesbibliotek, hvor træneren kan sortere efter blandt andet angreb, forsvar og antal spillere. Til selve træningen har jeg arbejdet med tidtagning, video med tidskoder og deling via QR-koder.',
-    rolle: 'Jeg har omsat min erfaring som spiller til en webapp, der kan bruges direkte fra telefonen.',
-    link: 'https://flagfootball-workoutplan.onrender.com/',
-    linktekst: 'Prøv træningssystemet'
+    loesning: 'Jeg har koblet øvelsesbiblioteket til en database, så træneren kan oprette og gemme øvelser og bruge dem igen i flere træningsplaner. Træneren kan filtrere efter angreb, forsvar og antal spillere. På banen kan man holde styr på tiden, se videoklip med tidskoder og dele planen via en QR-kode.',
+    rolle: 'Jeg har udviklet systemet med udgangspunkt i min egen erfaring som spiller. Jeg har lavet en ny forside og tilpasset visningen til mobilen, så træneren kan bruge den direkte på banen. Systemet er stadig under udvikling.'
   }
 ];
 

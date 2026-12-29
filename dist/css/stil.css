@@ -491,6 +491,8 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
 .copenhagen-bowl .telefon::after{content:"copenhagenbowl.com";bottom:3.65cqw;font-size:1cqw}
 .med-webfilm .skaerm video{opacity:0;transition:opacity .2s ease}
 .med-webfilm video.klar{opacity:1}
+.flagtraening .telefon::after{content:"Flag Træningssystem";font-size:1cqw}
+.flagtraening .telefon .skaerm :is(img,video){height:77.7%}
 .enheder.flagtraening{background:linear-gradient(137deg,#dde4dc,#92aaa2)}
 .enheder .computer,.enheder .telefon{display:block;position:absolute;box-shadow:0 3cqw 6cqw -2cqw #07132770}
 .enheder .computer{width:75%;left:6.5%;top:48%;transform:translateY(-50%);background:#17191c;padding:1.28cqw;border-radius:1.9cqw 1.9cqw .65cqw .65cqw}
@@ -597,9 +599,23 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
 .item[href="#stuttgart-scorpions"] .opslag{background:linear-gradient(140deg,#f1e7db,#aba6a0)}
 .item[href="#em-paris"] .opslag{background:linear-gradient(130deg,#f6dcd7,#bc6e6c)}
 .item[href="#aarhus-tigers"] .opslag{background:linear-gradient(130deg,#dce5cd,#719384)}
-.plukliste{height:100%;display:grid;justify-items:center;overflow:hidden;background:linear-gradient(140deg,#ece6dd,#bbada0)}
-.plukliste img{width:44%;border-radius:3.3cqw;border:1cqw solid #17191c;transform:translateY(6%) rotate(5deg);box-shadow:0 3cqw 6cqw #33271945}
-.original.plukfoto img{max-height:min(67dvh,35rem);border:.3rem solid #1b1b1b;border-radius:1.35rem}
+.plukliste{height:100%;display:flex;align-items:flex-start;justify-content:center;gap:3cqw;overflow:hidden;background:linear-gradient(140deg,#ece6dd,#bbada0)}
+.plukmobil{position:relative;box-sizing:border-box;overflow:hidden;flex:none;width:39%;background:#151619;padding:1.1cqw;border-radius:4cqw;box-shadow:0 0 0 .22cqw #989591,0 2cqw 4cqw #33271945}
+.plukmobil::before{content:"";display:block;width:27%;height:1.2cqw;border-radius:1cqw;margin:0 auto 1cqw;background:#35363a}
+.plukmobil::after{content:"";display:block;width:34%;height:.45cqw;border-radius:1cqw;margin:1cqw auto 0;background:#eee}
+.plukmobil :is(img,video){display:block;width:100%;aspect-ratio:392/660;border-radius:2cqw;object-fit:contain}
+.plukliste .plukmobil:first-child{margin-top:11cqw;width:35%}
+.plukliste .plukmobil:last-child{margin-top:4cqw}
+.plukliste video{position:absolute;inset:3.3cqw 1.1cqw auto;width:calc(100% - 2.2cqw);opacity:0;pointer-events:none}
+.plukvideo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;width:min(100%,calc((100cqh - 2.2rem) * .565));height:100%;container-type:inline-size}
+.plukvideo .plukmobil{width:100%;padding:2cqw;border-radius:9cqw}
+.plukvideo .plukmobil::before{height:2.5cqw;margin-bottom:2cqw}
+.plukvideo .plukmobil::after{height:1cqw;margin-top:2cqw}
+.plukvideo video{border-radius:5cqw;background:#f5f2ef}
+.plukvideo a{font-size:.875rem;font-weight:700;color:var(--blue);text-align:center;white-space:nowrap}
+@media(max-width:760px) and (min-height:541px){
+  .case-content:has(.plukvideo){grid-template-rows:clamp(35dvh,calc(100dvh - 25rem),min(49dvh,26rem)) minmax(0,1fr)}
+}
 .mock{position:relative;display:grid;place-items:center;overflow:hidden;isolation:isolate;color:#242321;letter-spacing:-.02em}
 .laptop{position:absolute;width:78%;height:auto;aspect-ratio:1.55;top:17%;background:white;border:1.5cqw solid #1c1c1c;border-radius:2.4cqw 2.4cqw .8cqw .8cqw;box-shadow:0 6cqw 9cqw -3cqw #25211e66}
 .laptop::after{content:"";position:absolute;background:linear-gradient(#eaeaea 20%,#96999b 74%,#474747);height:2.6cqw;width:119%;bottom:-3cqw;left:-9.5%;border-radius:.5cqw .5cqw 4cqw 4cqw}

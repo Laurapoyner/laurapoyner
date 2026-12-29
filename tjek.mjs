@@ -49,6 +49,14 @@ for (const [type, liste] of Object.entries(data)) {
         assert(i.billede && i.mobil && i.alt && i.billede !== i.mobil, 'Tjek computer- og mobilbillede i ' + i.id);
         tjekFil(i.mobil);
       }
+      if (i.format === 'plukliste') {
+        tjekFil(i.varefoto);
+        tjekFil(i.mobilvideo);
+      }
+      if (i.id === 'flagtraening') {
+        tjekFil('video/flagtraening-computer.mp4');
+        tjekFil('video/flagtraening-mobil.mp4');
+      }
       if (i.id === 'lageranalyse') {
         assert(i.illustration === 'lager' && i.salg && i.lager && !i.billede && !i.mobil, 'Brug kun illustrationen til Salg & lager');
       } else if (i.kategori === 'Video') {

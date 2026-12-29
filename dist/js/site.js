@@ -233,7 +233,7 @@ function videoforside(item, titel = item.titel, tid = item.tid) {
   </span>`;
 }
 
-const webfilm = new Set(['huset', 'west-coast-combat', 'copenhagen-bowl']);
+const webfilm = new Set(['huset', 'west-coast-combat', 'copenhagen-bowl', 'flagtraening']);
 const mindreBevaegelse = matchMedia('(prefers-reduced-motion: reduce)');
 
 // De tre synlige fotos er starten på serien. Næste foto kommer ind fra højre.
@@ -523,11 +523,11 @@ function bindWebfilm(rod) {
       v.onplaying = () => { if (!v.paused) v.classList.add('klar'); };
       v.onended = () => {
         if (!v.ended || !par.classList.contains('spiller')) return;
-        if (i === 1 && (!knap || forside) && touchVisning.matches) {
+        if (i === videoer.length - 1 && (!knap || forside) && touchVisning.matches) {
           skift = setTimeout(() => { stop(); naesteEksempel(par); }, 900);
           return;
         }
-        aktiv = 1 - i;
+        aktiv = (i + 1) % videoer.length;
         skift = setTimeout(() => afspil(videoer[aktiv]), i === 0 ? 350 : 900);
       };
     });
@@ -602,7 +602,12 @@ function motiv(item) {
     ? videoforside(item.film[0])
     : videoforside(item.film[0], item.forside || item.titel.split(' · ')[0], `${item.film.length}${t(' videoer', ' videos')}`);
   if (item.mobil) return enheder(item);
-  if (item.format === 'plukliste') return `<div class="plukliste"><img loading="lazy" src="${tekst(item.billede)}" alt="${tekst(item.alt)}"></div>`;
+  if (item.format === 'plukliste') return `<div class="plukliste med-webfilm">
+    <span class="plukmobil"><img loading="lazy" src="${tekst(item.varefoto)}" alt=""></span>
+    <span class="plukmobil"><img loading="lazy" src="${tekst(item.billede)}" alt="${tekst(item.alt)}">
+      <video data-fil="${tekst(item.mobilvideo)}" muted playsinline preload="none" aria-hidden="true"></video>
+    </span>
+  </div>`;
   if (item.billede) {
     const billeder = [item.billede, ...(item.serie || []).slice(0,2).map(([fil])=>fil)];
     return `<div class="cover ${tekst(item.format)}">
@@ -843,6 +848,10 @@ function startOversigt() {
       <div class="media analysefoto">${lagerIllustration()}</div>
       <figcaption class="example-caption">${t('Illustration med fiktive tal', 'Illustration using sample data')}</figcaption>
     </figure>`;
+    if (item.format === 'plukliste') return `<div class="plukvideo">
+      <div class="plukmobil">${filmvisning({titel:item.alt, video:item.mobilvideo, billede:item.billede})}</div>
+      <a href="${tekst(item.billede)}" aria-haspopup="dialog">${t('Se pluklisten i fuld størrelse','View full-size pick list')}</a>
+    </div>`;
     if (item.mobil) return webVisning(item);
     if (item.film) {
       const film = item.film;
@@ -858,7 +867,7 @@ function startOversigt() {
       </div>`;
     }
     const fotoserie = [[item.billede, item.alt || item.titel], ...(item.serie || [])];
-    return `<a class="original${item.format==='opslag'?' grafik':item.format==='plukliste'?' plukfoto':''}" href="${tekst(item.billede)}" aria-haspopup="dialog">
+    return `<a class="original${item.format==='opslag'?' grafik':''}" href="${tekst(item.billede)}" aria-haspopup="dialog">
         <img src="${tekst(item.billede)}" alt="${tekst(item.alt || item.titel)}">
         <span>${t('Åbn i fuld størrelse', 'Open full size')}</span>
       </a>

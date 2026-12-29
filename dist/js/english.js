@@ -54,13 +54,12 @@
     },
     flagtraening: {
       titel: 'Flag football practice planner',
-      kort: 'A web app for finding drills and keeping track of time on the field.',
-      alt: 'Practice planner with shortcuts to drills and practice plans',
-      fag: ['JavaScript', 'Mobile UX', 'QR codes'],
+      kort: 'A mobile-friendly web app where coaches can save drills and build practice plans.',
+      alt: 'Flag football practice planner homepage with game footage and shortcuts to drills and practice plans',
+      fag: ['JavaScript', 'Database', 'Mobile UX', 'QR codes'],
       opgave: 'A coach can have a great plan ready, only to find that eight players show up. That’s when it helps to find a drill that works for the players on the field.',
-      loesning: 'I built a drill library that coaches can filter by offense, defense and number of players. For practice itself, I worked on timers, videos with timestamps and sharing via QR codes.',
-      rolle: 'I drew on my experience as a player to build a web app coaches can use right from their phones.',
-      linktekst: 'Try the practice planner'
+      loesning: 'I connected the drill library to a database so coaches can create, save and reuse drills across practice plans. Coaches can filter drills by offense, defense and player count. On the field, they can track time, watch clips with timestamps and share the plan via a QR code.',
+      rolle: 'I drew on my experience as a player to build the app. I redesigned the homepage and adapted the layout for phones so coaches can use it on the field. The app is still in development.'
     }
   };
 
