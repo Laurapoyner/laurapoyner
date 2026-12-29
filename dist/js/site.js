@@ -10,6 +10,23 @@ const menu = [
   ['om', 'Om mig', 'om-mig.html']
 ];
 
+// Hold dekorationen sammen med sidste ord, også på to linjer.
+const titel = $('.page-head h1, .about h1');
+if (titel) {
+  const ord = titel.textContent.trim().split(' ');
+  const slut = document.createElement('span');
+  slut.className = 'titelslut';
+  slut.textContent = ord.pop();
+  slut.insertAdjacentHTML('beforeend', `<svg class="kreds" viewBox="-53 -53 106 106" aria-hidden="true">
+    <g transform="rotate(-32) scale(1 .5)">
+      <circle r="44" stroke="currentColor" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke" opacity=".48"/>
+      <g class="kredspunkt"><g transform="translate(44 0)"><ellipse class="kredsform" rx="5.6" ry="11.2" fill="currentColor"/></g></g>
+    </g>
+    <path d="M2-15Q3-2 14-1Q3 0 2 13Q1 0-10-1Q1-2 2-15" fill="currentColor"/>
+  </svg>`);
+  titel.replaceChildren(ord.length ? ord.join(' ')+' ' : '', slut);
+}
+
 const tegn = {
   mail: '<rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/>',
   instagram: '<g stroke-width="2.05"><rect x="1.8" y="1.8" width="20.4" height="20.4" rx="6"/><circle cx="12" cy="12" r="4.8"/></g><circle cx="18.05" cy="5.95" r="1.36" fill="currentColor" stroke="none"/>',
@@ -28,52 +45,27 @@ function ikon(name) {
   return `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${tegn[name]}</svg>`;
 }
 
-// Små illustrationer til fagområder, kurser og CV.
-const tegninger = {
-  kode: `<rect x="8" y="12" width="48" height="39" rx="5" fill="white"/>
-    <path fill="#90ade0" d="M8 22v-5q0-5 5-5h38q5 0 5 5v5Z"/>
-    <path d="M14 17h1m5 0h1m5 0h1M23 31l-6 5 6 5m18-10 6 5-6 5m-6-13-6 16"/>`,
-  data: `<path fill="white" d="M12 18v27a16 7 0 0 0 32 0V18"/>
-    <ellipse cx="28" cy="18" rx="16" ry="7" fill="#90ade0"/>
-    <path d="M12 27a16 7 0 0 0 32 0M12 36a16 7 0 0 0 32 0"/>
-    <circle cx="45" cy="42" r="12" fill="#fffae4"/>
-    <path d="M39 42a6 6 0 0 1 11-3m0-4v5h-5m6 3a6 6 0 0 1-11 3m0 4v-5h5"/>`,
-  butik: `<path fill="white" d="M13 25h38v27H13z"/>
-    <path fill="#90ade0" d="M15 12h34l6 12a6 6 0 0 1-12 0 5.5 6 0 0 1-11 0 5.5 6 0 0 1-11 0 6 6 0 0 1-12 0Z"/>
-    <path d="m21 24 3-12m8 12V12m11 12-3-12M20 52V36h10v16"/>
-    <rect x="36" y="36" width="9" height="9" rx="1" fill="#ffdf88"/>`,
-  medier: `<g transform="rotate(-12 29 28)"><rect x="11" y="12" width="36" height="32" fill="white" rx="3"/>
-    <circle cx="21" cy="21" r="4" fill="#ffdf88"/><path fill="#90ade0" d="m12 35 10-7 5 4 9-10 10 11v6H12z"/></g>
-    <rect x="26" y="30" width="31" height="23" rx="4" fill="#3e5f9d"/><path fill="white" d="M38 35v13l10-6.5z"/>`,
-  arbejde: `<path d="M24 20v-6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6"/>
-    <rect x="9" y="19" width="46" height="32" rx="5" fill="white"/>
-    <path fill="#90ade0" d="M9 29v-5q0-5 5-5h36q5 0 5 5v5q-22 13-46 0Z"/>
-    <rect x="28" y="32" width="8" height="8" rx="2" fill="#ffdf88"/>`,
-  uddannelse: `<path fill="white" d="M16 28v15q16 12 32 0V28Z"/>
-    <path fill="#90ade0" d="m5 25 27-12 27 12-27 12Z"/><path d="m32 25 21 3v15"/>
-    <path fill="#ffdf88" d="M50 49q3-14 6 0Z"/>`,
-  maal: `<circle cx="29" cy="35" r="21" fill="white"/><circle cx="29" cy="35" r="14" fill="#90ade0"/>
-    <circle cx="29" cy="35" r="7" fill="white"/><path d="m29 35 17-17"/>
-    <path fill="#ffdf88" d="M43 21v-6l9-8v6h6l-9 8z"/>`,
-  dialog: `<path fill="#90ade0" d="M26 27h23q7 0 7 7v9q0 6-7 6v6l-9-6H26q-6 0-6-6V33q0-6 6-6Z"/>
-    <path fill="white" d="M16 11h20q8 0 8 8v11q0 7-8 7H25l-10 7v-7q-7 0-7-7V19q0-8 8-8Z"/>
-    <path fill="#90ade0" d="M26 31q-15-9-7-13 4-2 7 2 3-4 7-2 8 4-7 13Z"/>`,
-  annonce: `<path fill="#90ade0" d="m16 34 6 17h8l-5-17Z"/>
-    <path fill="white" d="M14 23h10l20-11v34L24 36H14a6.5 6.5 0 0 1 0-13Z"/>
-    <path fill="#90ade0" d="M24 23h-9v13h9Z"/><path d="m50 20 5-4m-4 13h7m-8 9 5 4"/>`,
-  klik: `<rect x="8" y="12" width="43" height="32" rx="4" fill="white"/>
-    <path d="M15 20h23M15 27h13M15 34h7"/>
-    <path fill="#90ade0" d="m30 26 26 12-10 3 8 10-6 4-8-11-5 9Z"/>
-    <path d="m42 25 4-4m-9 1v-5"/>`,
-  analyse: `<rect x="11" y="37" width="10" height="15" rx="4" fill="#ffdf88"/>
-    <rect x="27" y="25" width="10" height="27" rx="4" fill="white"/>
-    <rect x="43" y="12" width="10" height="40" rx="4" fill="#90ade0"/>
-    <path d="m11 26 8-8 5 3 10-11m-7 0h7v7"/>`,
-  soeg: `<path fill="#90ade0" d="m37 42 13 13a4 4 0 0 0 6-6L43 36Z"/>
-    <circle cx="27" cy="27" r="18" fill="white"/><path d="m16 33 8-8 5 4 8-9m-7 0h7v7"/>`
-};
+// Ensfarvede stregikoner i samme stil som kompetencerne på CV'et.
+Object.assign(tegn, {
+  kode: tegn.web,
+  data: '<ellipse cx="12" cy="5.5" rx="8.5" ry="3.5"/><path d="M3.5 5.5v13c0 4.7 17 4.7 17 0v-13M3.5 12c0 4.7 17 4.7 17 0"/>',
+  butik: '<path d="M1.5 3H5l2.7 12.2a1.5 1.5 0 0 0 1.5 1.2h9.3M6 6.5h16L19.6 13H7.2"/><circle cx="9.5" cy="20" r="1.25"/><circle cx="18" cy="20" r="1.25"/>',
+  medier: tegn.foto,
+  arbejde: '<rect x="2" y="6" width="20" height="15" rx="2.5"/><path d="M8 6V4a1.5 1.5 0 0 1 1.5-1.5h5A1.5 1.5 0 0 1 16 4v2M2 11q10 5 20 0M12 12.5v2.7"/>',
+  uddannelse: '<path d="m1.5 9 10.5-5 10.5 5-10.5 5zM5 11v6q7 5 14 0v-6m3.3-2v7"/>',
+  maal: '<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.3"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
+  dialog: '<path d="M6 3h12a3.5 3.5 0 0 1 3.5 3.5V14a3.5 3.5 0 0 1-3.5 3.5h-7L5 22v-4.7A3.5 3.5 0 0 1 2.5 14V6.5A3.5 3.5 0 0 1 6 3Z"/><path d="M7.5 10.5h.1m4.4 0h.1m4.4 0h.1" stroke-width="2.4"/>',
+  annonce: '<path d="M9 8H5a3.5 3.5 0 0 0 0 7h4l10 4V4L9 8v7m-4 0 2 6h3l-2-6m14-5v3"/>',
+  klik: '<path d="m9 9 13 5-5 2-2 6zM5 5 3 3m7 1V1M4 10H1m14-5 2-2M5 15l-2 2"/>',
+  analyse: '<path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"/>',
+  soeg: '<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/>',
+  kamera: tegn.foto,
+  objektiv: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><path d="M9 12a3 3 0 0 1 3-3"/>',
+  lys: '<circle cx="12" cy="12" r="4.6"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1"/>',
+  drone: '<path d="M5 5l5 5m4 0 5-5M5 19l5-5m4 0 5 5"/><rect x="9" y="9" width="6" height="6" rx="2"/><circle cx="5" cy="5" r="3.5"/><circle cx="19" cy="5" r="3.5"/><circle cx="5" cy="19" r="3.5"/><circle cx="19" cy="19" r="3.5"/>'
+});
 document.querySelectorAll('[data-tegning]').forEach(felt => {
-  felt.insertAdjacentHTML('afterbegin', `<svg class="tegning" width="48" height="48" viewBox="0 0 64 64" aria-hidden="true">${tegninger[felt.dataset.tegning]}</svg>`);
+  felt.insertAdjacentHTML('afterbegin', ikon(felt.dataset.tegning));
 });
 if (side === 'om') {
   const visIkon = new IntersectionObserver(visninger => {
@@ -83,7 +75,7 @@ if (side === 'om') {
       visIkon.unobserve(target);
     }
   }, {threshold:.6});
-  document.querySelectorAll('.resume-grid .tegning').forEach(svg => visIkon.observe(svg));
+  document.querySelectorAll('.resume-grid .icon').forEach(svg => visIkon.observe(svg));
 }
 
 function tekst(s) {
@@ -137,6 +129,23 @@ $('#kontakt').innerHTML = `<div class="strandfelt">
 if ($('#foto-profil')) $('#foto-profil').innerHTML = profil('instagram','button');
 if ($('#kode-profil')) $('#kode-profil').innerHTML = profil('github','textlink');
 if ($('#cv-profil')) $('#cv-profil').innerHTML = profil('linkedin','textlink');
+
+// Lad stregen flytte sig fra den forrige menuplacering uden at forsinke navigationen.
+const aktiv = $('#menu a[aria-current]');
+if (aktiv && document.referrer && matchMedia('(min-width:861px) and (prefers-reduced-motion:no-preference)').matches) {
+  const fra = new URL(document.referrer);
+  const sti = fra.pathname.endsWith('/') ? fra.pathname+'index.html' : fra.pathname;
+  const forrige = [...document.querySelectorAll('#menu a')].find(a => a.origin === fra.origin && a.pathname === sti);
+  const streg = aktiv.querySelector('.menu-streg');
+  if (forrige && forrige !== aktiv && streg.animate) {
+    const start = forrige.getBoundingClientRect();
+    const slut = aktiv.getBoundingClientRect();
+    streg.animate([
+      {transform:'translateX(' + (start.left - slut.left) + 'px) scaleX(' + start.width/slut.width + ')'},
+      {transform:'none'}
+    ], {duration:540, delay:60, easing:'cubic-bezier(.3,.55,.2,1)', fill:'backwards'});
+  }
+}
 
 const menuKnap = $('.menu-toggle');
 function visMenu(open) {
