@@ -149,7 +149,7 @@ body[data-side="billeder"] #kontakt{--kyst:clamp(2rem,4.2vw,4.5rem)}
   linear-gradient(var(--sidefarve) 3%,transparent calc(var(--kyst) + 1.5rem)),
   linear-gradient(#12346636,#1e427980 var(--kyst),#203e72d9 61%,#3e5f9d56 68%,#3e5f9d54 90%,var(--blue))}
 .contact-grid{align-items:center;position:relative;bottom:clamp(.5rem,1vw,1.25rem)}
-.contact-grid p{margin-top:.85rem;font-size:1.11rem;max-width:37ch}
+.contact-grid p{margin-top:.85rem;font-size:1.11rem;max-width:46ch}
 .email{font-size:clamp(1.55rem,2.57vw,2.6rem);line-height:1.2;letter-spacing:-.055em;overflow-wrap:anywhere}
 .contact-right{display:grid;justify-items:start;gap:.9rem}
 #kopier,.colophon span,.footer-link{display:inline-flex;gap:.5rem;align-items:center;line-height:1.6}
@@ -715,7 +715,7 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
   .menu-streg{display:none}
 }
 @media(max-width:780px){
-  .strandfelt{padding-block:1.85rem 5.75rem}
+  .strandfelt{padding-block:1.65rem 3rem}
   .strandfelt .vis-webfilm{top:.75rem}
   .strandfilm{object-position:50% 80%}
   .strandfelt::after{background:
@@ -755,9 +755,10 @@ dialog::backdrop{background:rgb(8 19 41 / 78%)}
   .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
   .description p{font-size:1rem}
   .description{margin-top:1rem}
-  .contact-grid{gap:1rem}
-  .contact-grid p{margin-top:.55rem}
-  .contact-right{gap:.4rem}
+  .contact-grid{gap:.85rem}
+  .contact-grid h2{font-size:clamp(1.8rem,5.6vw,2.25rem)}
+  .contact-grid p{margin-top:.45rem;max-width:none;font-size:1rem;line-height:1.45}
+  .contact-right{gap:.25rem}
   .email{font-size:clamp(1.35rem,5.6vw,2.4rem)}
 }
 @media(max-width:690px){
