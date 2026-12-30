@@ -943,3 +943,9 @@ html:lang(en) .page-head h1{text-wrap:balance}
   .contact{gap:.35rem;padding-inline:.63rem;font-size:.88rem}
   .brand{width:2.95rem}
 }
+
+.enheder.holstebro-dragons{background:linear-gradient(137deg,#f3e8e7,#b78487)}
+.enheder.holstebro-dragons .telefon{width:24%}
+.holstebro-dragons .telefon .skaerm{aspect-ratio:1/1.6}
+.holstebro-dragons .telefon .skaerm :is(img,video){height:78.44%}
+.holstebro-dragons .telefon::after{content:"Holstebro Dragons";bottom:2.4cqw}

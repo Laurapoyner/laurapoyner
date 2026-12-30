@@ -3,6 +3,14 @@
 // Match the Danish entries by ID so media, ordering and links stay in sync.
 {
   const projects = {
+    'holstebro-dragons': {
+      kort: 'A club website in development. Holdsport keeps practice times up to date, and volunteers can add photos to the gallery straight from Google Drive.',
+      alt: 'Holstebro Dragons homepage featuring two players in the club’s red and black uniforms',
+      fag: ['Web design', 'Web development', 'Holdsport', 'Google Drive'],
+      opgave: 'If practice moves from Tuesday to Wednesday, should a volunteer have to update the schedule twice? I wanted to save the club that extra step and make it easy to share photos from the sidelines, even for someone who’s never edited a website.',
+      loesning: 'The site automatically pulls teams and practice times from Holdsport, so changes there show up on the website. The gallery works much the same way with Google Drive. A volunteer can create a folder for Sunday’s game and drop in the photos. They then appear in the gallery automatically.',
+      rolle: 'I designed and built the site and connected it to Holdsport and Google Drive so volunteers can manage content using tools they already know.'
+    },
     'west-coast-combat': {
       kort: 'I built the MMA club’s website, shot photos and video at practice and set up westcoastcombat.dk.',
       alt: 'West Coast Combat homepage with video from an MMA practice in Ringkøbing',

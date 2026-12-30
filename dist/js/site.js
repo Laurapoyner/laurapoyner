@@ -233,7 +233,7 @@ function videoforside(item, titel = item.titel, tid = item.tid) {
   </span>`;
 }
 
-const webfilm = new Set(['huset', 'west-coast-combat', 'copenhagen-bowl', 'flagtraening']);
+const webfilm = new Set(['holstebro-dragons', 'huset', 'west-coast-combat', 'copenhagen-bowl', 'flagtraening']);
 const mindreBevaegelse = matchMedia('(prefers-reduced-motion: reduce)');
 
 // De tre synlige fotos er starten på serien. Næste foto kommer ind fra højre.
