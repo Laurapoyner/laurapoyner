@@ -66,10 +66,10 @@ const projekter = [
     billede: 'billeder/holstebro-dragons-computer.webp',
     mobil: 'billeder/holstebro-dragons-mobil-hel.webp',
     alt: 'Holstebro Dragons’ forside med to spillere i klubbens røde og sorte farver',
-    fag: ['Webdesign', 'Webudvikling', 'Holdsport', 'Google Drev'],
+    fag: ['Webdesign', 'Webudvikling', 'Foto', 'Holdsport', 'Google Drev'],
     opgave: 'Når en træning flytter fra tirsdag til onsdag, skal en frivillig så rette tiden to steder? Det ville jeg gerne spare klubben for. Det skulle også være nemt at dele billeder fra sidelinjen, selv hvis man aldrig har redigeret en hjemmeside før.',
     loesning: 'Hjemmesiden henter automatisk hold og træningstider fra Holdsport. Når klubben ændrer noget dér, følger hjemmesiden med. Galleriet fungerer på samme måde med Google Drev. En frivillig kan oprette en mappe til søndagens kamp og lægge billederne i den. Så dukker de automatisk op i galleriet.',
-    rolle: 'Jeg har designet og udviklet hjemmesiden og koblet den sammen med Holdsport og Google Drev, så de frivillige kan vedligeholde indholdet i de værktøjer, de allerede bruger.'
+    rolle: 'Jeg har designet og udviklet hjemmesiden og selv taget alle billederne på den. Jeg har også koblet siden til Holdsport og Google Drev, så de frivillige kan opdatere indholdet i de værktøjer, de allerede bruger.'
   },
   {
     id: 'lageranalyse',

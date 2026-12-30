@@ -945,7 +945,9 @@ html:lang(en) .page-head h1{text-wrap:balance}
 }
 
 .enheder.holstebro-dragons{background:linear-gradient(137deg,#f3e8e7,#b78487)}
-.enheder.holstebro-dragons .telefon{width:24%}
-.holstebro-dragons .telefon .skaerm{aspect-ratio:1/1.6}
-.holstebro-dragons .telefon .skaerm :is(img,video){height:78.44%}
-.holstebro-dragons .telefon::after{content:"Holstebro Dragons";bottom:2.4cqw}
+.enheder.holstebro-dragons .telefon{width:19%}
+.holstebro-dragons .telefon .skaerm{background:linear-gradient(#101114 0 15%,#f4f4f5 15%)}
+.holstebro-dragons .telefon .skaerm::before{background:#000;box-shadow:0 0 0 .1cqw #333}
+.holstebro-dragons .telefon .skaerm :is(img,video){top:12%;height:62%;object-fit:cover;object-position:center top}
+.holstebro-dragons .telefon::after{content:"Holstebro Dragons";bottom:6.25cqw;font-size:1cqw}
+.holstebro-dragons .telefon::before{content:"‹　 ›　 ↻　 □";position:absolute;bottom:2.55cqw;inset-inline:0;text-align:center;z-index:1;font:1.9cqw/1 sans-serif;color:#325387;pointer-events:none}
