@@ -951,3 +951,39 @@ html:lang(en) .page-head h1{text-wrap:balance}
 .holstebro-dragons .telefon .skaerm :is(img,video){top:12%;height:62%;object-fit:cover;object-position:center top}
 .holstebro-dragons .telefon::after{content:"Holstebro Dragons";bottom:6.25cqw;font-size:1cqw}
 .holstebro-dragons .telefon::before{content:"‹　 ›　 ↻　 □";position:absolute;bottom:2.55cqw;inset-inline:0;text-align:center;z-index:1;font:1.9cqw/1 sans-serif;color:#325387;pointer-events:none}
+
+/* Kompetencer på Om mig */
+.kompetencer{margin-top:clamp(2.5rem,4vw,4rem)}
+.resume .evner{grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(1rem,1.5vw,1.4rem)}
+.evner>div{grid-column:span 2;padding:clamp(1.25rem,1.93vw,1.9rem)}
+.evner h3{margin:0 0 1.2rem;font-size:clamp(1.15rem,1.56vw,1.45rem);gap:.65rem;line-height:1.2}
+.evner .tags{margin:0;gap:.42rem}
+.evner .tags li{border-color:rgb(222 235 255 / 27%);color:#f1f3fa;line-height:1.5;padding:.19rem .68rem}
+@media (min-width:1061px){.evner>div:nth-last-child(-n+2){grid-column:span 3}}
+@media (max-width:1060px){.resume .evner{grid-template-columns:repeat(2,minmax(0,1fr))}.evner>div{grid-column:auto}}
+@media (max-width:640px){.resume .evner{grid-template-columns:1fr;gap:.8rem}.evner h3{margin-bottom:.8rem}.evner>div{padding:1.1rem}.evner .tags li{font-size:.88rem}}
+
+/* CV i samme opbygning som Mere end kode */
+.cv-intro{padding:0;--rule:var(--lightrule)}
+.cv-intro #cv-profil{order:0}
+.cv-intro .accordions summary{color:var(--cream)}
+.cv-intro .accordions summary>.icon{color:inherit}
+.cv-intro .accordions summary:is(:hover,:focus-visible),.cv-intro .accordions details[open] summary{color:#c3d9fa}
+.cv-intro .cv-info{margin:0 0 1.65rem calc(var(--ikon) + .9rem);color:#f1f3fa}
+.cv-info h4{font-size:1.13rem;line-height:1.28;letter-spacing:-.03em;color:var(--cream)}
+.cv-info .cv-meta{font-size:.98rem;color:#c7daf9;margin-top:.17rem}
+.cv-intro .accordions .cv-info p{margin:.48rem 0 0;max-width:48ch}
+.cv-info article+article{margin-top:1.5rem}
+.cv-info ul{margin:.7rem 0 0;padding-left:1.16rem;line-height:1.64}
+.cv-info li::marker{color:#c7daf9}
+.cv-intro .mini-pc{display:block}
+.cv-intro .stock{background:white;border-radius:.7cqw;aspect-ratio:16/9;padding:2.1cqw 4cqw;font-size:1.75cqw;line-height:1.25}
+.cv-intro .stock strong{display:flex;align-items:center;justify-content:space-between}
+.cv-intro .stock strong span{font-size:2cqw;color:var(--blue)}
+.cv-intro .stock div{margin:1cqw 0}
+.cv-intro .stock svg{width:100%;height:15.5cqw}
+.cv-intro .stock .columns{margin:0}
+.cv-intro .mini-pc:focus-visible{outline-color:var(--cream)}
+@media(max-width:480px){.cv-intro .cv-info{margin-left:0}}
+@media(max-width:368px){.cv-intro .baggrund .mini-pc{flex-basis:7rem;max-width:10rem;margin-left:auto;margin-right:0}}
+

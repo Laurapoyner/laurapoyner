@@ -59,6 +59,10 @@ function ikon(name) {
 // Ensfarvede stregikoner i samme stil som kompetencerne på CV'et.
 Object.assign(tegn, {
   kode: tegn.web,
+  server: '<rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h1M6 17.5h1"/>',
+  drift: '<path d="M5 8v8M19 8v2q0 3-5 3H9q-4 0-4 4"/><circle cx="5" cy="5" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="5" cy="19" r="3"/>',
+  ai: '<path d="M9 4c.9 5.9 2.1 7.1 8 8-5.9.9-7.1 2.1-8 8-.9-5.9-2.1-7.1-8-8 5.9-.9 7.1-2.1 8-8ZM19 1v6m-3-3h6m-3 12v5m-2.5-2.5h5"/>',
+  domaene: '<circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20M4 6.2q8 3.1 16 0M4 17.8q8-3.1 16 0"/>',
   data: '<ellipse cx="12" cy="5.5" rx="8.5" ry="3.5"/><path d="M3.5 5.5v13c0 4.7 17 4.7 17 0v-13M3.5 12c0 4.7 17 4.7 17 0"/>',
   butik: '<path d="M1.5 3H5l2.7 12.2a1.5 1.5 0 0 0 1.5 1.2h9.3M6 6.5h16L19.6 13H7.2"/><circle cx="9.5" cy="20" r="1.25"/><circle cx="18" cy="20" r="1.25"/>',
   medier: tegn.foto,

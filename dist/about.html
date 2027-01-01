@@ -10,10 +10,10 @@
   <link rel="alternate" hreflang="en" href="about">
   <link rel="icon" href="ikoner/lp.svg" type="image/svg+xml">
   <link rel="preload" href="fonte/dm-sans-400.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="css/stil.css?v=logo35">
+  <link rel="stylesheet" href="css/stil.css?v=omcv1">
   <script defer src="js/indhold.js?v=clean1"></script>
   <script defer src="js/english.js?v=clean1"></script>
-  <script defer src="js/site.js?v=clean1"></script>
+  <script defer src="js/site.js?v=omcv1"></script>
   <script defer src="js/statistik.js?v=clean1"></script>
   <script type="application/ld+json">
   {
@@ -97,21 +97,88 @@
     </section>
     <section class="dark resume" id="erfaring">
       <div class="wrap">
-        <div class="ruled"><h2>My CV</h2><div id="cv-profil"></div></div>
-        <div class="resume-grid">
-          <div>
-            <h3 data-tegning="arbejde">Work experience</h3>
-            <article><span>2020 – 2025</span><h4>Co-owner of HUSET Men &amp; Women</h4><p>I managed the online shop, digital marketing and the women’s department. I also hosted live shopping events and ran ads on Facebook and Google.</p></article>
-            <article><span>2007 – 2018</span><h4>Center manager at Beach Bowl</h4><p>I ran the day-to-day operations of the bowling alley, restaurant, event spaces and gym. I coordinated the team’s work and looked after our guests.</p></article>
-            <article><span>2016</span><h4>Substitute teacher at Holmsland Skole</h4><p>I taught classes, supported students and provided IT support at the school and its after-school program, Regnbuen.</p></article>
-          </div>
-          <div>
-            <h3 data-tegning="uddannelse">Education</h3>
-            <article><span>2025 – January 2027 (expected)</span><h4>Bachelor’s degree in Web Development</h4><p>IBA International Business Academy, Kolding. Web programming, frameworks, data security, user experience and data integration.</p></article>
-            <article><span>2025</span><h4>Digital marketing</h4><p>Courses at Kursusfabrikken covering social media, SEO, Google Analytics 4, Google Ads and Facebook advertising.</p></article>
-            <article><span>2016 – 2023</span><h4>AP degree in Computer Science</h4><p>Erhvervsakademi MidtVest.</p></article>
+        <div class="skills cv-intro">
+          <div class="skills-grid">
+            <div>
+              <h2>My CV</h2>
+              <p>I earned my AP degree in Computer Science in 2023 and am now working toward a bachelor’s degree in Web Development at IBA in Kolding.</p>
+              <p>As co-owner of HUSET, I often had to decide which items to reorder. To help with that, I built a tool that brought together sales and inventory data from our two point-of-sale systems.</p>
+              <div class="baggrund">
+                <div id="cv-profil"></div>
+                <a class="mini-pc" href="websites#lageranalyse" aria-label="View my sales and inventory analysis tool for HUSET">
+                  <div class="baerbar"><div class="stock" aria-hidden="true"><strong>Sales &amp; inventory <span>Illustration</span></strong><div><b>Revenue<br>DKK 178,430</b><b>Units sold<br>462</b><b>Stock<br>1,085 units</b></div>
+                    <svg viewBox="0 0 280 60"><path d="M0 10H280M0 30H280 M0 50H280" stroke="#e2e8f4"/><path d="M0 52L24 45 47 48 78 22 110 33 130 23 165 27 210 8 233 16 268 6" stroke="#3e5f9d" stroke-width="2.5" fill="none"/></svg>
+                    <div class="columns"><span>Styles</span><span>Sold</span><span>In stock</span><span>Shirts</span><span>147</span><span>276</span></div></div><span class="bund"></span></div>
+                </a>
+              </div>
+            </div>
+            <div class="accordions">
+              <details>
+                <summary data-tegning="arbejde">Work experience</summary>
+                <div class="cv-info">
+                  <article><h4>HUSET Men &amp; Women</h4><div class="cv-meta">Co-owner · 2020 – 2025</div><p>I managed the online shop, digital marketing and the women’s department. I also hosted live shopping events and ran ads on Facebook and Google.</p></article>
+                  <article><h4>Beach Bowl</h4><div class="cv-meta">Center manager · 2007 – 2018</div><p>I ran the day-to-day operations of the bowling alley, restaurant, event spaces and gym. I coordinated the team’s work and looked after our guests.</p></article>
+                  <article><h4>Holmsland Skole</h4><div class="cv-meta">Substitute teacher · 2016</div><p>I taught classes, supported students and provided IT support at the school and its after-school program, Regnbuen.</p></article>
+                </div>
+              </details>
+              <details>
+                <summary data-tegning="uddannelse">Bachelor’s degree in Web Development</summary>
+                <div class="cv-info">
+                  <article><h4>IBA International Business Academy, Kolding</h4><div class="cv-meta">2025 – January 2027 (expected)</div><ul><li>Web programming</li><li>Frameworks</li><li>Data security</li><li>User experience</li><li>Development environments</li><li>Data integration</li><li>Internship</li></ul></article>
+                </div>
+              </details>
+              <details>
+                <summary data-tegning="kode">AP degree in Computer Science</summary>
+                <div class="cv-info">
+                  <article><h4>Erhvervsakademi MidtVest</h4><div class="cv-meta">2016 – 2023</div><ul><li>Programming</li><li>Systems development</li><li>Technology and business</li><li>Web programming</li><li>IT security</li><li>Front-end web design</li><li>Internship at Apollo Web</li><li>Final project</li></ul></article>
+                </div>
+              </details>
+              <details>
+                <summary data-tegning="annonce">Digital marketing courses</summary>
+                <div class="cv-info">
+                  <article><h4>Kursusfabrikken</h4><div class="cv-meta">2025</div><ul><li>Digital Marketing Manager</li><li>Social Media Management</li><li>SEO</li><li>Google Analytics 4</li><li>Google Ads</li><li>Facebook advertising</li></ul></article>
+                </div>
+              </details>
+            </div>
           </div>
         </div>
+        <section class="kompetencer">
+          <div class="ruled"><h2>My skills</h2></div>
+          <div class="resume-grid evner">
+            <div>
+              <h3 data-tegning="kode">Frontend</h3>
+              <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Vue.js</li><li>Nuxt</li></ul>
+            </div>
+            <div>
+              <h3 data-tegning="server">Backend</h3>
+              <ul class="tags"><li>Node.js</li><li>C#</li><li>Java</li><li>ASP.NET</li></ul>
+            </div>
+            <div>
+              <h3 data-tegning="data">Data &amp; integrations</h3>
+              <ul class="tags"><li>SQL</li><li>SQLite</li><li>MongoDB</li><li>REST API</li><li>Automation</li></ul>
+            </div>
+            <div>
+              <h3 data-tegning="drift">Version control &amp; security</h3>
+              <ul class="tags"><li>Git</li><li>GitHub</li><li>IT security</li></ul>
+            </div>
+            <div>
+              <h3 data-tegning="butik">E-commerce &amp; marketing</h3>
+              <ul class="tags"><li>Shopify</li><li>WordPress</li><li>SEO</li><li>GA4</li><li>Google Ads</li><li>Meta Ads</li></ul>
+            </div>
+            <div>
+              <h3 data-tegning="medier">Design &amp; media</h3>
+              <ul class="tags"><li>UX/UI</li><li>Photoshop</li><li>Canva</li><li>CapCut</li><li>Photography</li></ul>
+            </div>
+            <div>
+              <h3 data-tegning="domaene">Hosting &amp; domains</h3>
+              <ul class="tags"><li>Render</li><li>Cloudflare</li><li>Domain setup</li><li>DNS</li><li>HTTPS</li></ul>
+            </div>
+            <div>
+              <h3 data-tegning="ai">AI in development</h3>
+              <ul class="tags"><li>ChatGPT</li><li>Prototyping</li><li>Code review</li><li>Debugging</li></ul>
+            </div>
+          </div>
+        </section>
       </div>
     </section>
     <div class="glimt-fra-banen">
